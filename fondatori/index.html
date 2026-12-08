@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Peretele Fondatorilor · ASFitness</title>
+  <meta name="description" content="Primii 100 de oameni care au crezut în ASFitness. Fiecare fondator alege cum apare: nume, alias, doar numărul sau anonim." />
+  <meta name="theme-color" content="#07060B" />
+  <link rel="icon" href="../img/icon-512.png" />
+  <link rel="canonical" href="https://asfitness.ro/fondatori/" />
+  <meta property="og:title" content="Peretele Fondatorilor · ASFitness" />
+  <meta property="og:description" content="Primii 100 care au crezut în ASFitness. 2027." />
+  <meta property="og:image" content="https://asfitness.ro/img/icon-512.png" />
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="96fd8a49-ad70-41f5-98e1-012f7d01f280" data-domains="asfitness.ro,www.asfitness.ro"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Exo+2:ital,wght@1,900&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root { --bg: #07060B; --card: #120F1C; --border: rgba(255,255,255,.09); --violet: #7C3AED; --violet-l: #A78BFA; --lav: #C4B5FD; --lav2: #EDE9FE; --text: #fff; --muted: #A6A2B8; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; background: var(--bg); color: var(--text); font-family: 'DM Sans', system-ui, sans-serif; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+    body::before { content: ''; position: fixed; inset: 0; z-index: -1; background: radial-gradient(60% 45% at 50% 0%, rgba(124,58,237,.35), transparent 70%), radial-gradient(40% 40% at 100% 100%, rgba(76,29,149,.25), transparent 70%); }
+    a { color: var(--lav); }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 0 18px; }
+    header { display: flex; align-items: center; justify-content: space-between; padding: 18px 0; }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: #fff; }
+    .brand img { width: 36px; height: 36px; border-radius: 50%; }
+    .brand b { font: 900 italic 20px/1 'Exo 2', sans-serif; letter-spacing: 2px; }
+    .lang a { color: var(--muted); text-decoration: none; font-weight: 700; font-size: 14px; margin-left: 12px; cursor: pointer; }
+    .lang a.on { color: var(--violet-l); }
+    .kicker { font: 700 12px/1 'DM Sans'; letter-spacing: .28em; color: var(--violet-l); text-transform: uppercase; margin-top: 28px; }
+    h1 { font: 900 clamp(46px, 9vw, 92px)/.9 'Barlow Condensed', sans-serif; text-transform: uppercase; margin: 12px 0 14px; }
+    h1 em { font-style: normal; background: linear-gradient(100deg,#8B5CF6,#EDE9FE 55%,#7C3AED); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .lead { color: var(--muted); font-size: 17px; max-width: 640px; margin: 0; }
+    .stats { display: flex; flex-wrap: wrap; gap: 10px; margin: 22px 0 6px; }
+    .pill { display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 999px; background: rgba(124,58,237,.18); border: 1px solid rgba(167,139,250,.4); font-weight: 700; font-size: 14px; color: var(--lav2); }
+    .pill b { font: 900 18px/1 'Barlow Condensed'; }
+    .cta { display: inline-block; margin-top: 4px; padding: 12px 20px; border-radius: 999px; background: linear-gradient(100deg,#6D28D9,#8B5CF6); color: #fff; font-weight: 700; text-decoration: none; box-shadow: 0 12px 40px rgba(124,58,237,.45); }
+    .wall { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin: 30px 0 40px; }
+    .t { position: relative; min-height: 78px; padding: 12px; border-radius: 14px; border: 1px solid var(--border); background: var(--card); display: flex; flex-direction: column; justify-content: space-between; gap: 6px; overflow: hidden; }
+    .t .n { font: 800 13px/1 'Barlow Condensed'; letter-spacing: 1.5px; color: var(--violet-l); }
+    .t .l { font: 800 20px/1.05 'Barlow Condensed', sans-serif; letter-spacing: .3px; overflow-wrap: anywhere; }
+    .t.big .l { font-size: 30px; color: var(--lav2); }
+    .t .line { height: 3px; width: 70%; border-radius: 3px; background: linear-gradient(90deg, rgba(167,139,250,.75), rgba(167,139,250,.1)); }
+    .t.on { border-color: rgba(167,139,250,.38); background: linear-gradient(160deg, rgba(109,40,217,.26), var(--card) 70%); }
+    .t.free { opacity: .35; border-style: dashed; }
+    .t.free .l { font: 500 13px/1.2 'DM Sans'; color: var(--muted); }
+    .t.on::after { content: ''; position: absolute; inset: 0; background: linear-gradient(120deg, transparent 30%, rgba(237,233,254,.10) 50%, transparent 70%); transform: translateX(-100%); animation: sh 6s ease-in-out infinite; animation-delay: calc(var(--i) * 60ms); }
+    @keyframes sh { 0%, 70% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
+    @media (prefers-reduced-motion: reduce) { .t.on::after { animation: none; } }
+    .how { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 18px 20px; margin-bottom: 40px; color: var(--muted); }
+    .how h2 { font: 800 24px/1 'Barlow Condensed'; text-transform: uppercase; color: #fff; margin: 0 0 8px; }
+    .how ul { margin: 0; padding-left: 18px; }
+    .how li { margin: 5px 0; }
+    footer { color: var(--muted); font-size: 13px; padding: 20px 0 40px; border-top: 1px solid var(--border); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="../"><img src="../img/icon-512.png" alt="" /><b>ASFITNESS</b></a>
+      <div class="lang"><a data-l="ro" class="on">RO</a><a data-l="en">EN</a></div>
+    </header>
+    <div class="kicker" data-ro="Luna Fondatorilor · ianuarie 2027" data-en="Founders' Month · January 2027"></div>
+    <h1 data-ro="Peretele <em>Fondatorilor</em>" data-en="The <em>Founders'</em> Wall"></h1>
+    <p class="lead" data-ro="Primii 100 de oameni care au crezut în ASFitness înainte de lansare. Fiecare fondator alege cum apare aici: cu numele, cu un alias, doar cu numărul sau anonim." data-en="The first 100 people who believed in ASFitness before launch. Every founder chooses how they appear here: by name, an alias, just their number, or anonymously."></p>
+    <div class="stats">
+      <span class="pill"><b id="taken">0</b> <span data-ro="fondatori" data-en="founders"></span></span>
+      <span class="pill"><b id="left">100</b> <span data-ro="locuri rămase" data-en="spots left"></span></span>
+    </div>
+    <p id="openNote" class="lead" style="font-size:15px; margin-top:10px"></p>
+    <a class="cta" id="cta" href="../#launch" data-ro="Rezervă-ți locul" data-en="Reserve your spot"></a>
+
+    <div class="wall" id="wall" aria-live="polite"></div>
+
+    <div class="how">
+      <h2 data-ro="Cum apari pe perete" data-en="How you appear on the wall"></h2>
+      <ul data-ro="<li>Numărul tău e fix, în ordinea rezervării: <b>#001</b> e primul.</li><li>Din aplicație (Profil → Fondator) alegi: <b>numele real</b>, <b>un alias</b>, <b>doar numărul</b> sau <b>anonim</b> (doar o linie).</li><li>Până alegi, apari anonim. Nu publicăm niciodată emailul tău.</li>" data-en="<li>Your number is fixed, in order of reservation: <b>#001</b> is the first.</li><li>In the app (Profile → Founder) you choose: <b>your real name</b>, <b>an alias</b>, <b>just the number</b> or <b>anonymous</b> (just a line).</li><li>Until you choose, you appear anonymously. We never publish your email.</li>"></ul>
+    </div>
+    <footer>© 2025–2026 ASFitness Performance · <a href="../">asfitness.ro</a> · <a href="../confidentialitate.html">Confidențialitate</a> · contact@asfitness.ro</footer>
+  </div>
+  <script>
+    (() => {
+      const SB = 'https://vrrnqkgukcdnykeobglj.supabase.co', SBK = 'sb_publishable_hi4OatsEILAoiIBSQzpNjg_jQbj4dUq';
+      const OPEN = Date.parse('2027-01-01T00:00:00+02:00'), CLOSE = Date.parse('2027-02-01T00:00:00+02:00'), SPOTS = 100;
+      let L = 'ro', rows = [];
+      try { L = new URLSearchParams(location.search).get('lang') || localStorage.getItem('asf.lang') || ((navigator.language || 'ro').toLowerCase().startsWith('ro') ? 'ro' : 'en'); } catch (e) {}
+      if (L !== 'en') L = 'ro';
+      const $ = (id) => document.getElementById(id);
+      const pad = (n) => '#' + String(n).padStart(3, '0');
+      function draw() {
+        const wall = $('wall');
+        wall.textContent = '';
+        const byNo = new Map(rows.map((r) => [r.no, r]));
+        for (let i = 1; i <= SPOTS; i++) {
+          const r = byNo.get(i);
+          const t = document.createElement('div');
+          t.style.setProperty('--i', i);
+          const n = document.createElement('div');
+          n.className = 'n';
+          n.textContent = pad(i);
+          t.appendChild(n);
+          if (!r) {
+            t.className = 't free';
+            const l = document.createElement('div');
+            l.className = 'l';
+            l.textContent = L === 'en' ? 'free spot' : 'loc liber';
+            t.appendChild(l);
+          } else if (r.mode === 'anon') {
+            t.className = 't on';
+            const line = document.createElement('div');
+            line.className = 'line';
+            t.appendChild(line);
+          } else {
+            t.className = 't on' + (r.mode === 'number' ? ' big' : '');
+            const l = document.createElement('div');
+            l.className = 'l';
+            l.textContent = r.mode === 'number' ? pad(i) : r.label || '';
+            t.appendChild(l);
+          }
+          wall.appendChild(t);
+        }
+        const taken = rows.length;
+        $('taken').textContent = taken;
+        $('left').textContent = Math.max(0, SPOTS - taken);
+        const now = Date.now();
+        $('openNote').textContent =
+          now < OPEN ? (L === 'en' ? 'Reservations open on 1 January 2027.' : 'Rezervările se deschid pe 1 ianuarie 2027.')
+          : now >= CLOSE || taken >= SPOTS ? (L === 'en' ? 'The Founders’ Wall is complete. Thank you!' : 'Peretele Fondatorilor e complet. Mulțumim!')
+          : (L === 'en' ? 'Reservations are open until 31 January.' : 'Rezervările sunt deschise până pe 31 ianuarie.');
+        $('cta').style.display = now >= OPEN && now < CLOSE && taken < SPOTS ? '' : 'none';
+      }
+      function apply() {
+        document.documentElement.lang = L;
+        document.querySelectorAll('[data-ro]').forEach((el) => (el.innerHTML = el.dataset[L] || el.dataset.ro));
+        document.querySelectorAll('.lang a').forEach((a) => a.classList.toggle('on', a.dataset.l === L));
+        document.title = L === 'en' ? 'The Founders’ Wall · ASFitness' : 'Peretele Fondatorilor · ASFitness';
+        draw();
+      }
+      document.querySelectorAll('.lang a').forEach((a) => a.addEventListener('click', () => { L = a.dataset.l; try { localStorage.setItem('asf.lang', L); } catch (e) {} apply(); }));
+      apply();
+      // doar la teste locale: /fondatori/?demo
+      if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) && location.search.includes('demo')) {
+        rows = [{ no: 1, mode: 'name', label: 'Andrei Popescu' }, { no: 2, mode: 'alias', label: 'Rapidul' }, { no: 3, mode: 'anon' }, { no: 4, mode: 'number' }, { no: 5, mode: 'anon' }, { no: 6, mode: 'alias', label: 'Coach Mihai' }, { no: 7, mode: 'anon' }];
+        draw();
+        return;
+      }
+      fetch(SB + '/rest/v1/rpc/founders_wall', { method: 'POST', headers: { apikey: SBK, 'Content-Type': 'application/json' }, body: '{}' })
+        .then((r) => (r.ok ? r.json() : []))
+        .then((d) => { rows = Array.isArray(d) ? d.filter((x) => x && x.no >= 1 && x.no <= SPOTS) : []; draw(); })
+        .catch(() => draw());
+    })();
+  </script>
+</body>
+</html>
