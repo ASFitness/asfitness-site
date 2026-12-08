@@ -1,0 +1,2128 @@
+<!doctype html>
+<html lang="ro">
+<script>document.documentElement.classList.add('js')</script>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ASFitness Performance · Mai bun decât ieri</title>
+  <meta name="description" content="ASFitness Performance: aplicația pentru sportivi și antrenori. Pregătire zilnică, antrenament, recuperare, nutriție și mindset într-un singur loc." />
+  <meta name="theme-color" content="#07060B" />
+  <meta property="og:title" content="ASFitness Performance" />
+  <meta property="og:description" content="Antrenament, recuperare, nutriție și mindset într-o singură aplicație. Mai bun decât ieri." />
+  <meta property="og:image" content="https://asfitness.ro/img/hero-logo.jpg" />
+  <meta property="og:url" content="https://asfitness.ro/" />
+  <link rel="canonical" href="https://asfitness.ro/" />
+  <link rel="alternate" hreflang="ro" href="https://asfitness.ro/" />
+  <link rel="alternate" hreflang="en" href="https://asfitness.ro/?lang=en" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"ASFitness Performance","url":"https://asfitness.ro","logo":"https://asfitness.ro/img/icon-512.png","email":"contact@asfitness.ro","foundingDate":"2025-07","sameAs":["https://instagram.com/asfitness1124"]}</script>
+  <link rel="icon" href="img/icon-512.png" />
+  <!-- statistici anonime, fără cookie-uri (Umami); se numără doar pe asfitness.ro, nu și la teste locale -->
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="96fd8a49-ad70-41f5-98e1-012f7d01f280" data-domains="asfitness.ro,www.asfitness.ro"></script>
+  <link rel="apple-touch-icon" href="img/icon-512.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,800;1,900&family=Exo+2:ital,wght@1,800;1,900&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #07060B; --bg2: #0D0B14; --card: rgba(22, 20, 32, .72); --card-solid: #15131F; --border: rgba(255,255,255,.08);
+      --violet: #7C3AED; --violet-d: #4C1D95; --violet-l: #A78BFA; --lav: #C4B5FD; --lav2: #EDE9FE;
+      --text: #fff; --muted: #A6A2B8;
+      --grad: linear-gradient(100deg, #8B5CF6 0%, #A78BFA 35%, #EDE9FE 55%, #A78BFA 75%, #7C3AED 100%);
+      --grad-btn: linear-gradient(100deg, #6D28D9, #8B5CF6);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; overflow-x: clip; }
+    section[id], #parteneri { scroll-margin-top: 90px; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: 'DM Sans', -apple-system, Helvetica, Arial, sans-serif; line-height: 1.55; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+    a { color: inherit; }
+    img { max-width: 100%; display: block; }
+    .wrap { max-width: 1320px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 48px); }
+    h1, h2, h3 { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; line-height: 1.02; margin: 0; letter-spacing: .3px; }
+    h2 { font-size: clamp(38px, 5.6vw, 64px); text-wrap: balance; }
+    .grad-text { background: var(--grad); background-size: 200% auto; -webkit-background-clip: text; background-clip: text; color: transparent; animation: shine 8s linear infinite; }
+    @keyframes shine { to { background-position: 200% center; } }
+    .kicker { display: inline-flex; align-items: center; gap: 8px; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; letter-spacing: 3px; color: var(--violet-l); font-size: 15px; text-transform: uppercase; margin-bottom: 14px; }
+    .kicker::before { content: ''; width: 22px; height: 2px; background: var(--grad); border-radius: 2px; }
+    .lead { color: var(--muted); font-size: 18.5px; max-width: 640px; margin: 18px 0 0; }
+    section { padding: 84px 0; position: relative; }
+    @media (max-width: 760px) { section { padding: 60px 0; } }
+
+    /* fundal viu: lumini care se mișcă încet */
+    .aurora { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+    .aurora i { position: absolute; border-radius: 50%; filter: blur(90px); opacity: .55; animation: drift 22s ease-in-out infinite alternate; }
+    .aurora i:nth-child(1) { width: 560px; height: 560px; background: #7C3AED; top: -160px; left: -120px; }
+    .aurora i:nth-child(2) { width: 460px; height: 460px; background: #A78BFA; top: 120px; right: -140px; animation-duration: 26s; opacity: .38; }
+    .aurora i:nth-child(3) { width: 380px; height: 380px; background: #4C1D95; bottom: -200px; left: 35%; animation-duration: 30s; opacity: .5; }
+    @keyframes drift { 0% { transform: translate(0, 0) scale(1); } 50% { transform: translate(60px, 40px) scale(1.12); } 100% { transform: translate(-40px, 70px) scale(.95); } }
+    .grain { position: absolute; inset: 0; pointer-events: none; z-index: 0; opacity: .5; background-image: radial-gradient(rgba(255,255,255,.06) 1px, transparent 1px); background-size: 3px 3px; mask-image: linear-gradient(#000, transparent 85%); -webkit-mask-image: linear-gradient(#000, transparent 85%); }
+
+    /* bara de sus */
+    header { position: fixed; top: 0; left: 0; right: 0; z-index: 50; transition: background .3s, border-color .3s; border-bottom: 1px solid transparent; }
+    header.scrolled { background: rgba(7, 6, 11, .78); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-color: var(--border); }
+    .nav { display: flex; align-items: center; gap: 20px; height: 80px; }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; margin-right: auto; }
+    .brand img { width: 52px; height: 52px; border-radius: 50%; box-shadow: 0 0 0 2px rgba(167,139,250,.6), 0 0 28px rgba(124,58,237,.75); }
+    .brand b { display: block; font-family: 'Exo 2', sans-serif; font-style: italic; font-weight: 900; font-size: 27px; letter-spacing: 1.5px; line-height: 1; }
+    .brand small { display: block; font-family: 'Barlow Condensed', sans-serif; font-style: italic; font-weight: 900; font-size: 11px; letter-spacing: 6px; color: var(--violet-l); margin-top: 3px; }
+    /* scris metalic, ca pe logo: argintiu cu o tentă de mov */
+    .chrome { background: linear-gradient(180deg, #FFFFFF 0%, #E9E5F5 38%, #9C95B2 50%, #F5F3FF 62%, #C4B5FD 100%); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 2px 0 rgba(76,29,149,.9)) drop-shadow(0 0 14px rgba(124,58,237,.45)); }
+    .links { display: flex; gap: 26px; }
+    .links a { text-decoration: none; color: var(--muted); font-weight: 500; font-size: 15px; transition: color .2s; }
+    .links a:hover { color: var(--text); }
+    .lang { display: flex; border: 1px solid var(--border); border-radius: 999px; overflow: hidden; background: rgba(255,255,255,.03); }
+    .lang button { background: none; border: 0; color: var(--muted); font: 700 13px 'DM Sans', sans-serif; padding: 8px 12px; cursor: pointer; }
+    .lang button.on { background: var(--grad-btn); color: #fff; }
+    @media (max-width: 860px) { .links { display: none; } }
+
+    /* butoane */
+    .btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+    .btn { position: relative; display: inline-flex; align-items: center; gap: 10px; padding: 16px 24px; border-radius: 16px; font-weight: 700; font-size: 16px; text-decoration: none; border: 1px solid var(--border); background: rgba(255,255,255,.04); transition: transform .2s, box-shadow .3s, background .3s; }
+    .btn:hover { transform: translateY(-2px); background: rgba(255,255,255,.08); }
+    .btn.primary { background: var(--grad-btn); border-color: transparent; box-shadow: 0 10px 34px rgba(124, 58, 237, .45); }
+    .btn.primary:hover { box-shadow: 0 16px 48px rgba(139, 92, 246, .65); }
+    .btn svg { width: 20px; height: 20px; flex-shrink: 0; }
+
+    /* ecranul mare */
+    .hero { min-height: 100vh; display: flex; align-items: center; padding: 120px 0 80px; overflow: hidden; }
+    .hero .wrap { position: relative; z-index: 1; display: grid; grid-template-columns: 1.1fr .9fr; gap: 50px; align-items: center; }
+    .hero h1 { font-family: 'Exo 2', sans-serif; font-size: clamp(50px, 8.4vw, 108px); font-style: italic; font-weight: 900; letter-spacing: .5px; line-height: .98; }
+    .rot { display: inline-grid; vertical-align: bottom; padding-right: .1em; }
+    .rot .w { grid-area: 1 / 1; white-space: nowrap; }
+    .rot .c { display: inline-block; opacity: 0; filter: blur(14px); transform: translateY(.32em) scale(.96); text-shadow: 0 0 28px rgba(139,92,246,.55);
+      transition: opacity .55s ease, filter .7s cubic-bezier(.2,.8,.2,1), transform .8s cubic-bezier(.2,.8,.2,1); transition-delay: calc(var(--i) * 45ms); }
+    .rot .w.on .c { opacity: 1; filter: blur(0); transform: none; transition-delay: calc(220ms + var(--i) * 45ms); }
+    .rot .w.out .c { opacity: 0; filter: blur(10px); transform: translateY(-.22em) scale(1.02); transition-duration: .4s, .45s, .5s; transition-delay: calc(var(--i) * 25ms); }
+    .sig { display: inline-flex; align-items: baseline; gap: 14px; margin-top: 22px; font-family: 'Exo 2', sans-serif; font-style: italic; font-weight: 900; font-size: clamp(30px, 4.2vw, 46px); letter-spacing: .5px; }
+    .sig .vs { font-size: .6em; color: var(--violet-l); }
+    .sig .me2 { color: #8A84A0; font-size: .82em; }
+    .sig::before { content: ''; width: 46px; height: 3px; background: var(--grad); border-radius: 3px; align-self: center; }
+    .pill { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px 7px 8px; border-radius: 999px; background: rgba(255,255,255,.05); border: 1px solid var(--border); font-size: 14px; color: var(--muted); margin-bottom: 22px; }
+    .pill b { background: var(--grad-btn); color: #fff; border-radius: 999px; padding: 3px 10px; font-size: 12px; letter-spacing: .5px; }
+    @media (max-width: 860px) { .hero .wrap { grid-template-columns: 1fr; } .stage { order: 2; } }
+
+    /* telefonul care plutește */
+    .stage { position: relative; height: 620px; display: grid; place-items: center; }
+    .stage::before { content: ''; position: absolute; width: 420px; height: 420px; max-width: 100%; border-radius: 50%; background: conic-gradient(from 0deg, #7C3AED, #C4B5FD, #4C1D95, #7C3AED); filter: blur(70px); opacity: .45; animation: spin 18s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .device { position: relative; width: 280px; border-radius: 42px; padding: 10px; background: linear-gradient(160deg, #2a2540, #121019); border: 1px solid rgba(255,255,255,.12); box-shadow: 0 40px 100px rgba(0,0,0,.6), inset 0 0 0 1px rgba(255,255,255,.04); animation: float 7s ease-in-out infinite; transition: transform .2s; }
+    .device img { border-radius: 33px; aspect-ratio: 780 / 1688; object-fit: cover; object-position: top; }
+    @keyframes float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -14px; } }
+    .chip { position: absolute; display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 16px; background: rgba(21, 19, 31, .82); border: 1px solid rgba(255,255,255,.1); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 18px 40px rgba(0,0,0,.45); font-size: 13.5px; animation: float 6s ease-in-out infinite; white-space: nowrap; }
+    .chip b { display: block; font-size: 15px; }
+    .chip small { color: var(--muted); }
+    .chip .dot { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; flex-shrink: 0; }
+    .chip svg { width: 18px; height: 18px; }
+    .c1 { top: 70px; left: -10px; animation-delay: -1s; }
+    .c2 { top: 290px; right: -20px; animation-delay: -3s; }
+    .c3 { bottom: 60px; left: 0; animation-delay: -5s; }
+    @media (max-width: 520px) { .stage { height: 540px; } .device { width: 236px; } .c1 { left: 0; top: 40px; } .c2 { right: 0; } .c3 { left: 4px; bottom: 30px; } }
+
+
+    /* cifre */
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 50px; }
+    @media (max-width: 760px) { .stats { grid-template-columns: repeat(2, 1fr); } }
+    .stat { padding: 22px; border-radius: 20px; background: var(--card); border: 1px solid var(--border); }
+    .stat b { display: block; font-family: 'Barlow Condensed', sans-serif; font-size: 52px; font-weight: 800; line-height: 1; }
+    .stat span { color: var(--muted); font-size: 15px; }
+
+    /* carduri cu lumină care urmărește mouse-ul */
+    .grid { display: grid; gap: 18px; margin-top: 44px; }
+    .g4 { grid-template-columns: repeat(4, 1fr); }
+    .g3 { grid-template-columns: repeat(3, 1fr); }
+    @media (max-width: 980px) { .g4 { grid-template-columns: repeat(2, 1fr); } .g3 { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 580px) { .g4, .g3 { grid-template-columns: 1fr; } }
+    .card { position: relative; background: var(--card); border: 1px solid var(--border); border-radius: 22px; padding: 26px; transition: transform .3s, border-color .3s; overflow: hidden; }
+    .card::before { content: ''; position: absolute; inset: 0; background: radial-gradient(400px circle at var(--mx, 50%) var(--my, 0%), rgba(167,139,250,.16), transparent 45%); opacity: 0; transition: opacity .3s; pointer-events: none; }
+    .card:hover { transform: translateY(-4px); border-color: rgba(167,139,250,.4); }
+    .card:hover::before { opacity: 1; }
+    .card h3 { font-size: 28px; margin: 18px 0 8px; }
+    .card p { color: var(--muted); margin: 0; font-size: 15.5px; }
+    .ic { width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; background: linear-gradient(135deg, rgba(124,58,237,.4), rgba(76,29,149,.3)); border: 1px solid rgba(255,255,255,.08); }
+    .ic svg { width: 26px; height: 26px; }
+
+    /* aplicația */
+    .phones { display: flex; gap: 22px; overflow-x: auto; padding: 14px 4px 26px; margin-top: 44px; scroll-snap-type: x mandatory; scrollbar-width: none; }
+    .phones::-webkit-scrollbar { display: none; }
+    .phone { flex: 0 0 250px; scroll-snap-align: start; margin: 0; border-radius: 36px; padding: 9px; background: linear-gradient(160deg, #2a2540, #121019); border: 1px solid rgba(255,255,255,.1); box-shadow: 0 24px 60px rgba(0,0,0,.55); transition: transform .35s; }
+    .phone:hover { transform: translateY(-8px) rotate(-1deg); }
+    .phone img { border-radius: 28px; aspect-ratio: 780 / 1688; object-fit: cover; object-position: top; }
+    .phone figcaption { text-align: center; color: var(--muted); font-size: 14px; padding: 12px 6px 4px; }
+    .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px 30px; margin-top: 40px; }
+    @media (max-width: 900px) { .features { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 580px) { .features { grid-template-columns: 1fr; } }
+    .feat { display: flex; gap: 14px; align-items: flex-start; }
+    .feat .ic { flex-shrink: 0; width: 44px; height: 44px; border-radius: 13px; }
+    .feat .ic svg { width: 22px; height: 22px; }
+    .feat b { display: block; font-size: 17px; margin-bottom: 2px; }
+    .feat span { color: var(--muted); font-size: 15px; }
+
+    /* piloni */
+    .pillars { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 44px; }
+    @media (max-width: 860px) { .pillars { grid-template-columns: repeat(2, 1fr); } }
+    .pil { position: relative; padding: 30px 18px; border-radius: 22px; text-align: center; background: var(--card); border: 1px solid var(--border); overflow: hidden; }
+    .pil::after { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: var(--grad); }
+    .pil svg { width: 40px; height: 40px; margin: 0 auto 14px; }
+    .pil b { display: block; font-family: 'Barlow Condensed', sans-serif; font-size: 24px; letter-spacing: 1.5px; }
+    .pil span { color: var(--muted); font-size: 14.5px; }
+
+    /* antrenori */
+    .split { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; }
+    @media (max-width: 900px) { .split { grid-template-columns: 1fr; } }
+    .mock { position: relative; border-radius: 24px; padding: 20px; background: var(--card-solid); border: 1px solid rgba(167,139,250,.45); box-shadow: 0 30px 80px rgba(124,58,237,.25); }
+    .mock-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; gap: 10px; }
+    .mock-head span { font-weight: 700; font-size: 13px; letter-spacing: 1.2px; color: var(--violet-l); }
+    .mock-head b { background: var(--violet); border-radius: 999px; padding: 2px 10px; font-size: 13px; }
+    .row { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid var(--border); }
+    .av { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 15px; flex-shrink: 0; }
+    .row .who { flex: 1; min-width: 0; }
+    .row .who b { display: block; font-size: 15px; }
+    .row .who small { color: var(--muted); font-size: 13px; display: flex; align-items: center; gap: 6px; }
+    .row .msg { width: 40px; height: 40px; border-radius: 50%; background: var(--grad-btn); display: grid; place-items: center; flex-shrink: 0; }
+    .row .msg svg { width: 18px; height: 18px; }
+    .checks { list-style: none; padding: 0; margin: 26px 0 0; display: grid; gap: 14px; }
+    .checks li { display: flex; gap: 12px; color: var(--muted); font-size: 16px; }
+    .checks li b { color: var(--text); }
+    .checks svg { width: 22px; height: 22px; flex-shrink: 0; margin-top: 2px; }
+
+    /* în curând */
+    .tag { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: 1px; padding: 4px 11px; border-radius: 999px; background: rgba(124,58,237,.28); color: var(--lav2); }
+
+    /* banda finală */
+    .cta { border-radius: 30px; padding: 60px 26px; text-align: center; position: relative; overflow: hidden; background: radial-gradient(ellipse at 50% 0%, #8B5CF6 0%, transparent 60%), linear-gradient(160deg, #4C1D95, #2E1065 60%, #0F0A1F); border: 1px solid rgba(196,181,253,.25); }
+    .cta h2 { font-style: italic; font-weight: 900; }
+    .cta p { color: var(--lav2); font-size: 18px; margin: 14px auto 0; max-width: 560px; }
+    .cta .btns { justify-content: center; }
+    .cta .btn { background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.25); }
+    .cta .btn.primary { background: #fff; color: #2E1065; box-shadow: 0 12px 34px rgba(0,0,0,.3); }
+
+    /* contact */
+    .contact { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 40px; }
+    @media (max-width: 760px) { .contact { grid-template-columns: 1fr; } }
+    .contact a { display: flex; align-items: center; gap: 14px; text-decoration: none; background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 20px; transition: border-color .3s, transform .3s; }
+    .contact a:hover { border-color: rgba(167,139,250,.5); transform: translateY(-3px); }
+    .contact svg { width: 30px; height: 30px; flex-shrink: 0; }
+    .contact b { display: block; }
+    .contact small { color: var(--muted); font-size: 14px; }
+
+    footer { border-top: 1px solid rgba(255,255,255,.05); padding: 34px 0 44px; color: var(--muted); font-size: 14px; }
+    footer .wrap { display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: center; justify-content: space-between; }
+    footer a { color: var(--muted); }
+    .foot-quote { font-family: 'Barlow Condensed', sans-serif; font-style: italic; font-weight: 900; font-size: 20px; letter-spacing: 1.5px; color: var(--text); }
+
+
+    /* linia de progres de sus */
+    .progress { position: fixed; top: 0; left: 0; height: 3px; width: 100%; transform-origin: 0 50%; transform: scaleX(0); background: linear-gradient(90deg, #4C1D95, #8B5CF6, #EDE9FE); z-index: 60; }
+
+    /* cum funcționează */
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 44px; counter-reset: s; }
+    @media (max-width: 860px) { .steps { grid-template-columns: 1fr; } }
+    .step { position: relative; padding: 30px 26px 28px; border-radius: 22px; background: var(--card); border: 1px solid var(--border); overflow: hidden; }
+    .step .n { font-family: 'Barlow Condensed', sans-serif; font-style: italic; font-weight: 900; font-size: 92px; line-height: .8; background: linear-gradient(180deg, #A78BFA, rgba(124,58,237,0)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .step h3 { font-size: 28px; margin: 10px 0 8px; }
+    .step p { color: var(--muted); margin: 0; font-size: 15.5px; }
+
+    /* întrebări */
+    .faq { max-width: 820px; margin-top: 40px; display: grid; gap: 12px; }
+    .faq details { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 0 22px; transition: border-color .3s; }
+    .faq details[open] { border-color: rgba(167,139,250,.45); }
+    .faq summary { list-style: none; cursor: pointer; padding: 20px 0; font-weight: 700; font-size: 17px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary::after { content: '+'; font-size: 26px; font-weight: 400; color: var(--violet-l); transition: transform .3s; }
+    .faq details[open] summary::after { transform: rotate(45deg); }
+    .faq details p { margin: 0 0 20px; color: var(--muted); font-size: 16px; }
+
+
+    button.btn { font-family: inherit; color: inherit; cursor: pointer; }
+    .btn.big { font-size: 18px; padding: 18px 28px; }
+    .btn .mins { font-weight: 500; opacity: .8; font-size: .85em; }
+    .btn.ghost { background: transparent; border-color: transparent; color: var(--muted); padding-left: 10px; padding-right: 10px; }
+    .btn.ghost:hover { color: var(--text); background: transparent; }
+
+    /* QUIZ „Fă primul pas” */
+    .quiz { position: fixed; inset: 0; z-index: 100; display: none; background: rgba(7,6,11,.92); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); overflow-y: auto; }
+    .quiz.open { display: block; animation: qin .35s ease; }
+    @keyframes qin { from { opacity: 0; } }
+    .quiz .aurora { position: fixed; }
+    .qbox { position: relative; z-index: 1; max-width: 640px; margin: 0 auto; min-height: 100%; padding: 22px 20px 40px; display: flex; flex-direction: column; }
+    .qtop { display: flex; align-items: center; gap: 14px; }
+    .qbar { flex: 1; height: 6px; border-radius: 6px; background: rgba(255,255,255,.08); overflow: hidden; }
+    .qbar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #6D28D9, #A78BFA, #EDE9FE); border-radius: 6px; transition: width .5s cubic-bezier(.2,.8,.2,1); }
+    .qicon { width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--border); background: rgba(255,255,255,.04); color: var(--text); display: grid; place-items: center; cursor: pointer; flex-shrink: 0; }
+    .qicon svg { width: 20px; height: 20px; }
+    .qicon[hidden] { visibility: hidden; display: grid; }
+    .qstep { margin-top: 8vh; animation: qslide .45s cubic-bezier(.2,.8,.2,1); }
+    @keyframes qslide { from { opacity: 0; transform: translateX(24px); } }
+    .qnum { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; letter-spacing: 3px; color: var(--violet-l); font-size: 14px; }
+    .qstep h3 { font-family: 'Exo 2', sans-serif; font-style: italic; font-weight: 900; font-size: clamp(30px, 6vw, 44px); line-height: 1.05; margin: 10px 0 26px; }
+    .qopts { display: grid; gap: 12px; }
+    .qopt { display: flex; align-items: center; gap: 14px; width: 100%; text-align: left; padding: 18px 20px; border-radius: 18px; border: 1px solid var(--border); background: var(--card); color: var(--text); font: 600 17px 'DM Sans', sans-serif; cursor: pointer; transition: border-color .2s, background .2s, transform .15s; }
+    .qopt:hover { border-color: rgba(167,139,250,.55); background: rgba(124,58,237,.14); }
+    .qopt:active { transform: scale(.98); }
+    .qopt.sel { border-color: var(--violet-l); background: rgba(124,58,237,.28); }
+    .qopt .k { width: 30px; height: 30px; border-radius: 10px; display: grid; place-items: center; background: rgba(124,58,237,.3); font-size: 14px; font-weight: 700; flex-shrink: 0; }
+    .qres { margin-top: 5vh; animation: qslide .5s cubic-bezier(.2,.8,.2,1); }
+    .qcard { border-radius: 26px; padding: 26px 24px; background: radial-gradient(ellipse at 50% 0%, rgba(139,92,246,.45), transparent 60%), linear-gradient(160deg, #241447, #120B22 70%); border: 1px solid rgba(196,181,253,.3); box-shadow: 0 30px 80px rgba(124,58,237,.3); }
+    .qcard .lbl { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; letter-spacing: 3px; color: var(--violet-l); font-size: 14px; }
+    .qcard .prof { font-family: 'Exo 2', sans-serif; font-style: italic; font-weight: 900; font-size: clamp(30px, 6.5vw, 46px); line-height: 1.02; margin: 8px 0 18px; }
+    .qpair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 18px; }
+    .qpair div { background: rgba(255,255,255,.05); border: 1px solid var(--border); border-radius: 16px; padding: 12px 14px; }
+    .qpair small { display: block; color: var(--muted); font-size: 12.5px; }
+    .qpair b { font-size: 17px; }
+    .qtips { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+    .qtips li { display: flex; gap: 12px; color: #DCD7EA; font-size: 15.5px; }
+    .qtips li::before { content: ''; flex-shrink: 0; width: 8px; height: 8px; margin-top: 8px; border-radius: 50%; background: var(--violet-l); box-shadow: 0 0 12px rgba(167,139,250,.9); }
+    .qres .btns { margin-top: 24px; }
+    .qnote { color: var(--muted); font-size: 13px; margin-top: 14px; }
+
+
+    /* LOGO-UL CARE IESE DIN ECRAN + „POWER SNAP” */
+    .power { padding: 60px 0 80px; overflow: hidden; text-align: center; }
+    .power .aurora i:nth-child(1) { left: 50%; top: 10%; margin-left: -280px; opacity: .35; }
+    .pstage { position: relative; width: min(78vw, 470px); aspect-ratio: 1; margin: 0 auto; perspective: 1100px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+    .plogo { position: absolute; inset: 0; border-radius: 50%; transform-style: preserve-3d;
+      transform: translateY(90px) rotateX(74deg) scale(.62); filter: brightness(.25) saturate(.6); opacity: .0;
+      transition: transform 1.25s cubic-bezier(.16,1.12,.3,1), filter 1.1s ease, opacity .6s ease; }
+    /* cadrele sunt transparente în afara siglei (haltera poate ieși din cerc), deci nu mai e nevoie de fundal */
+    .plogo { border-radius: 0 !important; background: none; }
+    .plogo::before { content: ''; position: absolute; inset: 2.5%; border-radius: 50%; box-shadow: 0 0 70px rgba(124,58,237,.55), 0 0 150px rgba(124,58,237,.3); pointer-events: none; }
+    .plogo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; transition: opacity .12s linear; }
+    .plogo img.on { opacity: 1; }
+    .plogo .shine { position: absolute; inset: 8%; border-radius: 50%; overflow: hidden; pointer-events: none; mix-blend-mode: screen; }
+    .plogo .shine::before { content: ''; position: absolute; top: -20%; bottom: -20%; width: 38%; left: -60%; transform: skewX(-18deg);
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,.55), rgba(221,214,254,.35), transparent); mix-blend-mode: screen; }
+    .pshadow { position: absolute; left: 12%; right: 12%; bottom: -9%; height: 14%; border-radius: 50%; background: radial-gradient(closest-side, rgba(124,58,237,.55), transparent); filter: blur(10px); transform: scale(.4); opacity: 0; transition: transform 1.2s ease, opacity 1.2s ease; }
+    .pring { position: absolute; inset: 0; border-radius: 50%; border: 3px solid rgba(196,181,253,.85); opacity: 0; pointer-events: none; }
+    .pspark { position: absolute; left: 50%; top: 50%; width: 7px; height: 7px; margin: -3.5px; border-radius: 50%; background: #EDE9FE; box-shadow: 0 0 14px #A78BFA, 0 0 4px #fff; opacity: 0; pointer-events: none; }
+    .ptext { margin-top: 64px; font-family: 'Exo 2', sans-serif; font-style: italic; font-weight: 900; font-size: clamp(46px, 9vw, 96px); line-height: 1; letter-spacing: 1px; opacity: 0; transform: scale(1.6); filter: blur(12px); }
+    .phint { margin-top: 14px; color: var(--muted); font-size: 14px; letter-spacing: .5px; opacity: 0; transition: opacity .8s ease 1.2s; }
+    /* 1. se ridică din ecran */
+    .power.up .plogo { transform: none; filter: none; opacity: 1; }
+    .power.up .pshadow { transform: scale(1); opacity: 1; }
+    .power.up .phint { opacity: 1; }
+    /* 2. repetarea: se încarcă jos, apoi explodează în sus */
+    .power.peak .plogo { animation: bump .6s cubic-bezier(.2,1.4,.3,1); }
+    @keyframes bump { 35% { transform: scale(1.045); filter: brightness(1.25); } 100% { transform: none; filter: none; } }
+    .power.peak .pshadow { animation: shadow .8s ease; }
+    @keyframes shadow { 35% { transform: scale(1.15); opacity: 1; } 100% { transform: scale(1); opacity: 1; } }
+    .power.peak .shine::before { animation: sweep .9s ease; }
+    @keyframes sweep { from { left: -60%; } to { left: 130%; } }
+    .power.peak .pring { animation: ring 1.1s cubic-bezier(.1,.7,.3,1); }
+    .power.peak .pring.r2 { animation-delay: .15s; }
+    @keyframes ring { 0% { opacity: .9; transform: scale(1); } 100% { opacity: 0; transform: scale(1.75); border-width: 1px; } }
+    .power.peak .pspark { animation: spark 1s cubic-bezier(.1,.8,.3,1); }
+    @keyframes spark { 0% { opacity: 1; transform: translate(0, 0) scale(1); } 100% { opacity: 0; transform: translate(var(--x), var(--y)) scale(.3); } }
+    .power.slam .ptext { animation: slam .7s cubic-bezier(.2,1.3,.3,1) forwards; }
+    @keyframes slam { 0% { opacity: 0; transform: scale(1.6); filter: blur(12px); } 60% { opacity: 1; transform: scale(.96); filter: blur(0); } 100% { opacity: 1; transform: none; filter: none; } }
+    .power.slam .pstage { animation: shake .35s ease; }
+    @keyframes shake { 25% { transform: translateX(-4px); } 50% { transform: translateX(4px); } 75% { transform: translateX(-2px); } }
+
+
+    /* TELEFONUL CARE SPUNE POVESTEA (derulare ca la Apple) */
+    .story { position: relative; height: 420vh; }
+    .story-pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; display: flex; align-items: center; }
+    .story-pin .aurora i:nth-child(1) { left: 20%; top: 20%; opacity: .4; }
+    .story-grid { position: relative; z-index: 1; width: 100%; display: grid; grid-template-columns: .9fr 1.1fr; gap: 60px; align-items: center; }
+    .story-phone { position: relative; justify-self: center; width: min(300px, 62vw, calc((100vh - 190px) * .45)); perspective: 1200px; }
+    .story-pin { padding-top: 60px; }
+    .story-dev { position: relative; border-radius: 46px; padding: 11px; background: linear-gradient(160deg, #2c2645, #121019); border: 1px solid rgba(255,255,255,.14);
+      box-shadow: 0 50px 120px rgba(0,0,0,.65), 0 0 80px rgba(124,58,237,.25); transform: rotateY(var(--ry, -14deg)) rotateX(var(--rx, 6deg)) rotateZ(var(--rz, 0deg)); transition: transform .12s linear; will-change: transform; }
+    .story-screen { position: relative; border-radius: 36px; overflow: hidden; aspect-ratio: 780 / 1688; background: #000; }
+    .story-screen img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; opacity: 0; transform: scale(1.06); filter: blur(6px);
+      transition: opacity .6s ease, transform .9s cubic-bezier(.2,.8,.2,1), filter .6s ease; }
+    .story-screen img.on { opacity: 1; transform: none; filter: none; }
+    .story-glow { position: absolute; inset: -30% -40%; background: radial-gradient(circle, rgba(124,58,237,.45), transparent 60%); filter: blur(30px); z-index: -1; }
+    .story-steps { position: relative; min-height: 340px; }
+    .sstep { position: absolute; inset: 0; opacity: 0; transform: translateY(40px); filter: blur(8px); transition: opacity .6s ease, transform .7s cubic-bezier(.2,.8,.2,1), filter .6s ease; pointer-events: none; }
+    .sstep.on { opacity: 1; transform: none; filter: none; pointer-events: auto; }
+    .sstep .when { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; letter-spacing: 3px; color: var(--violet-l); font-size: 15px; }
+    .sstep h3 { font-family: 'Exo 2', sans-serif; font-style: italic; font-weight: 900; font-size: clamp(36px, 5vw, 64px); line-height: 1; margin: 12px 0 16px; }
+    .sstep p { color: var(--muted); font-size: 18px; max-width: 520px; margin: 0; }
+    .sdots { display: flex; gap: 10px; margin-top: 30px; }
+    .sdots i { width: 34px; height: 4px; border-radius: 4px; background: rgba(255,255,255,.12); overflow: hidden; position: relative; }
+    .sdots i b { position: absolute; inset: 0; transform-origin: 0 50%; transform: scaleX(0); background: linear-gradient(90deg, #7C3AED, #C4B5FD); }
+    @media (max-width: 860px) {
+      .story-grid { grid-template-columns: 1fr; gap: 22px; text-align: center; }
+      .story-phone { width: min(220px, 54vw, calc((100vh - 400px) * .45)); }
+      .story-steps { min-height: 200px; }
+      .sstep p { margin: 0 auto; font-size: 16px; }
+      .sstep h3 { margin: 8px 0 10px; }
+      .sdots { justify-content: center; margin-top: 16px; }
+    }
+    @media (prefers-reduced-motion: reduce) { .story { height: auto; } .story-pin { position: relative; height: auto; padding: 80px 0; } }
+
+
+    /* PREȚURI (deocamdată fără sume) */
+    .nx .whp-sec { padding: 40px 16px 70px !important; }
+    .nx .whp { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: 1.2fr 1fr; gap: 28px; align-items: center; }
+    .nx .whp h2 { font: 800 clamp(34px, 4.6vw, 60px)/.95 'Barlow Condensed', sans-serif; text-transform: uppercase; margin: 10px 0 14px; }
+    .nx .whp h2 em { font-style: normal; background: linear-gradient(100deg,#8B5CF6,#EDE9FE 55%,#7C3AED); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .nx .whp p { color: var(--muted); line-height: 1.6; max-width: 560px; }
+    .nx .whp-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    .nx .whp-pills span { font: 600 12px/1 'DM Sans'; padding: 9px 12px; border-radius: 999px; border: 1px solid rgba(167,139,250,.35); color: #EDE9FE; background: rgba(124,58,237,.12); }
+    .nx .whp-card { padding: 24px; border-radius: 20px; background: linear-gradient(160deg, rgba(109,40,217,.32), rgba(20,16,32,.9) 60%); border: 1px solid rgba(167,139,250,.35); box-shadow: 0 20px 60px rgba(76,29,149,.35); }
+    .nx .whp-t { font: 800 26px/1 'Barlow Condensed'; text-transform: uppercase; }
+    .nx .whp-o { color: #EDE9FE; margin: 10px 0 18px; line-height: 1.5; }
+    .nx .whp-o b { color: #fff; }
+    .nx .whp-btn { display: inline-block; padding: 14px 20px; border-radius: 999px; background: linear-gradient(100deg,#6D28D9,#8B5CF6); color: #fff; text-decoration: none; font: 700 15px 'DM Sans'; box-shadow: 0 10px 30px rgba(124,58,237,.45); }
+    .nx .whp-n { color: var(--muted); font-size: 12px; margin-top: 14px; line-height: 1.5; }
+    @media (max-width: 860px) { .nx .whp { grid-template-columns: 1fr; } }
+    .founders { margin-top: 30px; padding: 16px 20px; border-radius: 16px; background: linear-gradient(100deg, rgba(109,40,217,.28), rgba(139,92,246,.12)); border: 1px solid rgba(167,139,250,.35); color: var(--lav2, #EDE9FE); font-size: 15px; line-height: 1.55; }
+    .founders b { color: #fff; }
+    .plans { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 44px; align-items: stretch; }
+    @media (max-width: 1100px) { .plans { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 620px) { .plans { grid-template-columns: 1fr; } }
+    .plan { position: relative; display: flex; flex-direction: column; padding: 26px 22px 22px; border-radius: 24px; background: var(--card); border: 1px solid var(--border); }
+    .plan.hot { border-color: rgba(167,139,250,.55); box-shadow: 0 24px 70px rgba(124,58,237,.25); background: linear-gradient(180deg, rgba(124,58,237,.16), var(--card) 40%); }
+    .plan.elite { background: radial-gradient(ellipse at 50% 0%, rgba(139,92,246,.35), transparent 55%), linear-gradient(170deg, #1E1238, #0E0A1A); border-color: rgba(196,181,253,.4); }
+    .plan .badge { position: absolute; top: -12px; left: 22px; font-size: 11.5px; font-weight: 700; letter-spacing: 1px; padding: 5px 12px; border-radius: 999px; background: var(--grad-btn); }
+    .plan h3 { font-family: 'Exo 2', sans-serif; font-style: italic; font-weight: 900; font-size: 30px; margin: 4px 0 6px; }
+    .plan .for { color: var(--muted); font-size: 14.5px; min-height: 44px; }
+    .plan .price { font-family: 'Exo 2', sans-serif; font-style: italic; font-weight: 900; font-size: 28px; margin: 14px 0 4px; }
+    .plan .price small { font-family: 'DM Sans', sans-serif; font-style: normal; font-weight: 500; font-size: 13px; color: var(--muted); display: block; margin-top: 2px; }
+    .plan ul { list-style: none; padding: 0; margin: 16px 0 22px; display: grid; gap: 10px; flex: 1; align-content: start; }
+    .plan li { display: flex; gap: 10px; font-size: 14.5px; color: #D8D3E8; line-height: 1.4; }
+    .plan li::before { content: ''; flex-shrink: 0; width: 18px; height: 18px; margin-top: 1px; border-radius: 50%; background: rgba(124,58,237,.35) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23EDE9FE' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / 11px no-repeat; }
+    .plan li.plus { color: var(--violet-l); font-weight: 600; }
+    .plan li.plus::before { background-color: transparent; border: 1px solid rgba(167,139,250,.5); }
+    .plan .btn { justify-content: center; width: 100%; }
+    .plans-note { color: var(--muted); font-size: 14px; margin-top: 18px; }
+
+
+    .b2b { display: grid; grid-template-columns: 1.2fr .8fr; gap: 16px; margin-top: 26px; }
+    @media (max-width: 900px) { .b2b { grid-template-columns: 1fr; } }
+    .b2b-card { padding: 26px 24px; border-radius: 24px; background: var(--card); border: 1px solid var(--border); }
+    .b2b-card h3 { font-family: 'Exo 2', sans-serif; font-style: italic; font-weight: 900; font-size: clamp(24px, 3vw, 32px); margin: 0 0 14px; }
+    .b2b-card ul { list-style: none; padding: 0; margin: 0 0 22px; display: grid; gap: 10px; }
+    .b2b-card li { display: flex; gap: 10px; color: #D8D3E8; font-size: 15px; line-height: 1.45; }
+    .b2b-card li::before { content: ''; flex-shrink: 0; width: 7px; height: 7px; margin-top: 8px; border-radius: 50%; background: var(--violet-l); box-shadow: 0 0 10px rgba(167,139,250,.8); }
+
+
+    /* FUNDAL CONTINUU: lumini mov care curg pe toată pagina + o rețea fină de puncte (fără dungi între secțiuni) */
+    .bgfx { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+    .bgfx::before { content: ''; position: absolute; inset: -20%;
+      background:
+        radial-gradient(40% 35% at 12% 18%, rgba(124,58,237,.20), transparent 70%),
+        radial-gradient(35% 30% at 88% 42%, rgba(167,139,250,.12), transparent 70%),
+        radial-gradient(45% 40% at 30% 85%, rgba(76,29,149,.28), transparent 70%),
+        radial-gradient(30% 25% at 75% 95%, rgba(124,58,237,.14), transparent 70%);
+      animation: bgdrift 40s ease-in-out infinite alternate; }
+    .bgfx::after { content: ''; position: absolute; inset: 0; opacity: .55;
+      background-image: radial-gradient(rgba(196,181,253,.10) 1px, transparent 1.3px); background-size: 26px 26px;
+      -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 30%, transparent 85%); mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 30%, transparent 85%); }
+    @keyframes bgdrift { 0% { transform: translate(0, 0) scale(1); } 100% { transform: translate(-4%, 3%) scale(1.08); } }
+    .aurora { -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 60%, transparent 100%); mask-image: linear-gradient(to bottom, #000 0%, #000 60%, transparent 100%); }
+    section:not(.hero) .aurora { -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 20%, #000 70%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0%, #000 20%, #000 70%, transparent 100%); }
+    .grain { display: none; }
+
+    /* apariție la derulare */
+    .js .reveal { opacity: 0; transform: translateY(28px); transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1); }
+    .js .reveal.in { opacity: 1; transform: none; }
+    .d1 { transition-delay: .08s; } .d2 { transition-delay: .16s; } .d3 { transition-delay: .24s; } .d4 { transition-delay: .32s; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .js .reveal { opacity: 1; transform: none; }
+    }
+.nx .scan { position: relative; max-width: 1180px; margin: 28px auto 80px; padding: 0 16px; }
+.nx .hud { position: relative; height: min(80vh, 780px); min-height: 560px; border-radius: 22px; overflow: hidden;
+    background: radial-gradient(60% 55% at 50% 48%, rgba(124,58,237,.16), transparent 70%),
+                repeating-linear-gradient(0deg, rgba(255,255,255,.025) 0 1px, transparent 1px 4px); }
+.nx .hud::before { content: ''; position: absolute; inset: 0; pointer-events: none;
+    background-image: linear-gradient(rgba(167,139,250,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(167,139,250,.06) 1px, transparent 1px);
+    background-size: 56px 56px; mask-image: radial-gradient(70% 70% at 50% 50%, #000 30%, transparent 85%); -webkit-mask-image: radial-gradient(70% 70% at 50% 50%, #000 30%, transparent 85%); }
+.nx .corner { position: absolute; width: 26px; height: 26px; border: 1.5px solid var(--violet-l); opacity: .7; }
+.nx .c1 { top: 14px; left: 14px; border-right: 0; border-bottom: 0; }
+.nx .c2 { top: 14px; right: 14px; border-left: 0; border-bottom: 0; }
+.nx .c3 { bottom: 14px; left: 14px; border-right: 0; border-top: 0; }
+.nx .c4 { bottom: 14px; right: 14px; border-left: 0; border-top: 0; }
+.nx .meta { position: absolute; font: 400 11px/1.6 'JetBrains Mono', monospace; color: var(--muted); letter-spacing: .08em; text-transform: uppercase; z-index: 4; }
+.nx .meta b { color: var(--lav2); font-weight: 600; }
+.nx .m-tl { top: 26px; left: 52px; }
+.nx .m-bl { bottom: 26px; left: 52px; }
+.nx .m-br { bottom: 26px; right: 52px; text-align: right; }
+.nx .switch { position: absolute; top: 20px; right: 50px; z-index: 6; display: flex; padding: 4px; gap: 4px; border-radius: 999px;
+    background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1); backdrop-filter: blur(8px); }
+.nx .switch button { all: unset; cursor: pointer; font: 600 12px/1 'JetBrains Mono', monospace; letter-spacing: .14em; padding: 9px 16px; border-radius: 999px; color: var(--muted); transition: .25s; }
+.nx .switch button.on { background: linear-gradient(100deg,#6D28D9,#8B5CF6); color: #fff; box-shadow: 0 0 22px rgba(139,92,246,.45); }
+.nx .stage { position: absolute; inset: 0; perspective: 1100px; }
+.nx .body { position: absolute; left: 50%; top: 50%; transform-style: preserve-3d; transition: transform .25s ease-out; }
+.nx canvas { display: block; }
+.nx svg.lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 3; overflow: visible; }
+.nx svg.lines path { fill: none; stroke: var(--line); stroke-width: 1; stroke-dasharray: 400; stroke-dashoffset: 400; transition: stroke-dashoffset .7s ease; }
+.nx svg.lines circle { fill: #fff; opacity: 0; transition: opacity .3s; filter: drop-shadow(0 0 6px #A78BFA); }
+.nx svg.lines .on path { stroke-dashoffset: 0; }
+.nx svg.lines .on circle { opacity: 1; }
+.nx svg.lines .ring { fill: none; stroke: var(--violet-l); stroke-width: 1; animation: ping 2.2s infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes ping { 0% { transform: scale(.4); opacity: .9 } 100% { transform: scale(2.6); opacity: 0 } }
+.nx .lab { position: absolute; z-index: 5; width: 220px; opacity: 0; transform: translateY(8px); transition: opacity .5s, transform .5s; pointer-events: none; }
+.nx .lab.on { opacity: 1; transform: none; }
+.nx .lab .k { font: 600 10.5px/1 'JetBrains Mono', monospace; letter-spacing: .2em; color: var(--violet-l); text-transform: uppercase; }
+.nx .lab .v { font: 800 34px/1 'Barlow Condensed', sans-serif; margin: 6px 0 4px; letter-spacing: .01em; }
+.nx .lab .s { font-size: 13px; color: var(--muted); line-height: 1.35; }
+.nx .lab.r { text-align: left; }
+.nx .lab.l { text-align: right; }
+.nx .lab.hot .v { background: linear-gradient(100deg,#C4B5FD,#fff 50%,#A78BFA); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.nx .lab.hot .k::after { content: ' · DOAR LA EA'; color: #fff; }
+.nx .note { text-align: center; color: #6e6a80; font-size: 12px; margin-top: 12px; }
+@media (max-width: 760px) {
+.nx .hud { height: 800px; min-height: 0; }
+.nx .lab { text-align: left !important; }
+.nx .lab .v { font-size: 24px; margin: 4px 0 0; }
+.nx .lab .s { display: none; }
+.nx .lab .k { font-size: 9.5px; letter-spacing: .14em; }
+.nx .lab.hot .k::after { content: ''; }
+.nx .meta { font-size: 9px; }
+.nx .m-tl { left: 34px; top: 70px; }
+.nx .m-bl { left: 34px; }
+.nx .m-br { right: 34px; }
+.nx .switch { left: 50%; right: auto; transform: translateX(-50%); }
+}
+html[lang=en] .nx .lab.hot .k::after { content: ' · ONLY FOR HER'; }
+@media (max-width: 760px) {
+html[lang=en] .nx .lab.hot .k::after { content: ''; }
+}
+.nx * { box-sizing: border-box; margin: 0; padding: 0; }
+.nx #loader { position: fixed; inset: 0; z-index: 100; background: var(--bg); display: grid; place-items: center; transition: transform 1s cubic-bezier(.77,0,.18,1); }
+.nx #loader.gone { transform: translateY(-100%); }
+.nx #loader .in { display: grid; justify-items: center; gap: 18px; }
+.nx #loader img { width: 132px; height: 132px; filter: grayscale(1) brightness(.55); transition: filter .4s; }
+.nx #loader .pct { font: 600 13px/1 'JetBrains Mono', monospace; letter-spacing: .3em; color: var(--muted); }
+.nx #loader .bar { width: 160px; height: 1px; background: rgba(255,255,255,.12); overflow: hidden; }
+.nx #loader .bar i { display: block; height: 100%; width: 0; background: var(--violet-l); box-shadow: 0 0 10px var(--violet-l); }
+.nx #launch { position: relative; }
+.nx #launch .stk { position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 620px; overflow: hidden;
+    background: radial-gradient(70% 62% at 50% 46%, #7C3AED 0%, #5B21B6 38%, #3B1478 70%, #1E0B40 100%); }
+.nx #launch .grain { position: absolute; inset: 0; opacity: .22; mix-blend-mode: soft-light; pointer-events: none;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='.55'/></svg>"); }
+.nx .clock { position: absolute; left: 50%; top: 47%; transform: translate(-50%, -50%); display: flex; align-items: flex-start; gap: .06em;
+    font: 800 clamp(84px, 17vw, 270px)/.85 'Barlow Condensed', sans-serif; color: rgba(237,233,254,.13); letter-spacing: -.01em; white-space: nowrap; user-select: none; }
+.nx .clock .g { display: grid; justify-items: center; }
+.nx .clock .n { font-variant-numeric: tabular-nums; }
+.nx .clock .u { font: 600 clamp(9px, .9vw, 12px)/1 'JetBrains Mono', monospace; letter-spacing: .3em; color: rgba(237,233,254,.7); margin-top: .9em; }
+.nx .clock .sep { opacity: .7; }
+.nx .kick { position: absolute; left: 50%; top: calc(47% - clamp(84px, 17vw, 270px) * .62 - 26px); transform: translateX(-50%); font: 600 12px/1 'JetBrains Mono', monospace; letter-spacing: .32em; color: rgba(237,233,254,.7); white-space: nowrap; }
+.nx .hbot { position: absolute; left: 0; right: 0; bottom: 11%; display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; gap: 32px; padding: 0 9%; }
+.nx .hbot p { font-size: 14px; line-height: 1.5; color: rgba(237,233,254,.72); max-width: 300px; }
+.nx .hbot p b { color: #fff; }
+.nx .hbot .r { justify-self: end; text-align: right; }
+.nx .cta { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 10px; padding: 7px 20px 7px 7px; border-radius: 999px; background: #0f0b1a; color: #fff; border: 1px solid rgba(167,139,250,.35);
+    font: 600 13px/1 'JetBrains Mono', monospace; letter-spacing: .1em; text-transform: uppercase; box-shadow: 0 10px 30px rgba(30,10,70,.35); transition: transform .2s; }
+.nx .cta:hover { transform: translateY(-2px); }
+.nx .cta img { width: 34px; height: 34px; border-radius: 50%; }
+.nx .stk::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 18%; background: linear-gradient(transparent, var(--bg)); pointer-events: none; opacity: var(--fade, 0); }
+.nx .hbot { z-index: 3; }
+.nx #shatter { position: absolute; inset: 0; z-index: 4; pointer-events: none; }
+.nx .flash { position: absolute; inset: 0; z-index: 3; pointer-events: none; opacity: 0; background: radial-gradient(40% 40% at 50% 47%, rgba(237,233,254,.9), rgba(167,139,250,.35) 40%, transparent 70%); }
+.nx .flash.go { animation: flash .9s ease-out; }
+@keyframes flash { 0% { opacity: 0 } 12% { opacity: 1 } 100% { opacity: 0 } }
+.nx .stk.shake { animation: shake .35s; }
+@keyframes shake { 15% { transform: translate(-5px, 3px) rotate(-.2deg) } 35% { transform: translate(4px, -3px) rotate(.15deg) } 55% { transform: translate(-3px, 2px) } 75% { transform: translate(2px, -1px) } }
+.nx .clock, .nx .kick { transition: opacity 1.8s ease .25s, filter 1.8s ease .25s, transform 2s cubic-bezier(.2,.9,.25,1) .25s; }
+.nx #launch:not(.revealed) .clock { opacity: 0; filter: blur(14px); transform: translate(-50%, -50%) scale(.82); }
+.nx #launch:not(.revealed) .kick { opacity: 0; }
+.nx #launch.revealed .clock { cursor: pointer; }
+.nx .clock .n { background: linear-gradient(180deg, #fff 0%, #EDE9FE 45%, #A78BFA 100%); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 6px 30px rgba(124,58,237,.45)); }
+.nx .clock .sep { color: rgba(237,233,254,.35); }
+.nx .launched .clock, .nx .launched .kick { display: none; }
+.nx .bigdone { display: none; position: absolute; left: 50%; top: 47%; transform: translate(-50%,-50%); font: 900 clamp(70px, 14vw, 220px)/.85 'Barlow Condensed'; color: rgba(237,233,254,.14); white-space: nowrap; }
+.nx .launched .bigdone { display: block; }
+.nx dialog { margin: auto; border: 1px solid rgba(255,255,255,.12); border-radius: 22px; background: #110e1b; color: #fff; padding: 28px; width: min(420px, calc(100vw - 32px)); }
+.nx dialog::backdrop { background: rgba(5,3,10,.7); backdrop-filter: blur(6px); }
+.nx dialog h3 { font: 800 30px/1 'Barlow Condensed'; text-transform: uppercase; }
+.nx dialog p { color: var(--muted); font-size: 14px; margin: 8px 0 18px; line-height: 1.5; }
+.nx dialog input { width: 100%; padding: 14px 16px; border-radius: 12px; border: 1px solid rgba(255,255,255,.14); background: rgba(255,255,255,.04); color: #fff; font: 16px 'DM Sans'; }
+.nx dialog .row { display: flex; gap: 10px; margin-top: 12px; }
+.nx dialog button { flex: 1; padding: 13px; border-radius: 12px; border: 0; font: 700 14px 'DM Sans'; cursor: pointer; }
+.nx dialog .go { background: linear-gradient(100deg,#6D28D9,#8B5CF6); color: #fff; }
+.nx dialog .no { background: rgba(255,255,255,.06); color: var(--muted); }
+.nx dialog small { display: block; color: #6e6a80; margin-top: 12px; font-size: 11.5px; }
+.nx .intro { text-align: center; padding: 110px 16px 8px; }
+.nx .kicker { font: 600 12px/1 'JetBrains Mono', monospace; letter-spacing: .28em; color: var(--violet-l); text-transform: uppercase; }
+.nx .intro h2 { font: 800 clamp(38px, 6vw, 76px)/.95 'Barlow Condensed', sans-serif; text-transform: uppercase; margin: 14px 0 12px; }
+.nx .intro h2 em, .nx .grad { font-style: normal; background: linear-gradient(100deg,#8B5CF6,#EDE9FE 55%,#7C3AED); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.nx .intro p { color: var(--muted); max-width: 560px; margin: 0 auto; font-size: 16px; line-height: 1.55; }
+.nx #arsenal { position: relative; height: 520vh; background: #0b0912; clip-path: polygon(0 3.2vw, 100% 0, 100% 100%, 0 100%); margin-top: -2vw; }
+.nx #arsenal::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 3.4vw; background: linear-gradient(to bottom right, transparent 49.4%, rgba(196,181,253,.9) 49.6%, rgba(196,181,253,.0) 52%); z-index: 2; pointer-events: none; }
+.nx .sticky { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+.nx .ghost { position: absolute; top: 9vh; left: 0; white-space: nowrap; font: 900 clamp(80px, 15vw, 240px)/.8 'Barlow Condensed'; text-transform: uppercase; letter-spacing: .01em;
+    background: linear-gradient(180deg, rgba(124,58,237,.55), rgba(124,58,237,.05) 85%); -webkit-background-clip: text; background-clip: text; color: transparent; will-change: transform; }
+.nx .pitch { position: absolute; left: 0; right: 0; bottom: 0; height: 34vh; will-change: transform; }
+.nx .pitch .ln { position: absolute; bottom: 0; width: 1px; height: 100%; background: linear-gradient(to top, rgba(255,255,255,.16), transparent); }
+.nx .pitch .ln b { position: absolute; bottom: 7vh; left: 50%; transform: translateX(-50%); font: 700 clamp(28px, 4vw, 56px)/1 'Barlow Condensed'; color: rgba(255,255,255,.12); }
+.nx .pitch .mid { position: absolute; bottom: -18vh; width: 36vh; height: 36vh; border: 1px solid rgba(255,255,255,.12); border-radius: 50%; transform: translateX(-50%); }
+.nx .pitch::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: rgba(255,255,255,.14); }
+.nx .track { position: absolute; top: 0; left: 0; height: 100%; display: flex; align-items: center; gap: 9vw; padding: 0 0 0 55vw; will-change: transform; }
+.nx .card { flex: 0 0 auto; width: clamp(190px, 19vw, 280px); text-align: center; transition: transform .15s linear; }
+.nx .card:nth-child(even) { margin-top: 26vh; }
+.nx .card:nth-child(odd) { margin-top: -14vh; }
+.nx .frame { position: relative; padding: 5px; border-radius: 14px; background: var(--gold); box-shadow: 0 0 0 1px rgba(220,210,255,.3), 0 30px 60px rgba(0,0,0,.6), 0 0 60px rgba(124,58,237,.35); }
+.nx .frame .inner { position: relative; border-radius: 10px; overflow: hidden; aspect-ratio: 3/4; background: radial-gradient(80% 70% at 50% 35%, #6D28D9, #1a0f33 70%); }
+.nx .frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.nx .frame img.ph { width: 78%; left: 11%; top: 9%; height: auto; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,.5); }
+.nx .frame .no { position: absolute; top: 10px; left: 12px; font: 900 34px/1 'Barlow Condensed'; color: #F5F3FF; text-shadow: 0 2px 10px rgba(0,0,0,.6); z-index: 2; }
+.nx .frame .bd { position: absolute; inset: 10px 10px auto auto; width: 34px; height: 34px; z-index: 2; opacity: .95; }
+.nx .frame .sh { position: absolute; inset: 0; background: linear-gradient(115deg, transparent 35%, rgba(255,255,255,.28) 48%, transparent 60%); mix-blend-mode: overlay; transform: translateX(var(--sx, -60%)); pointer-events: none; z-index: 3; }
+.nx .frame .fade { position: absolute; left: 0; right: 0; bottom: 0; height: 40%; background: linear-gradient(transparent, rgba(10,6,22,.9)); z-index: 1; }
+.nx .card h4 { font: 700 15px/1.1 'JetBrains Mono', monospace; letter-spacing: .16em; text-transform: uppercase; margin-top: 18px; }
+.nx .card .st { font: 400 11px/1.6 'JetBrains Mono', monospace; letter-spacing: .12em; color: var(--muted); margin-top: 6px; text-transform: uppercase; }
+.nx .arsenal-hint { position: absolute; left: 50%; bottom: 3vh; transform: translateX(-50%); font: 600 11px/1 'JetBrains Mono'; letter-spacing: .3em; color: rgba(255,255,255,.35); }
+.nx #drum { position: relative; height: 240vh; }
+.nx #drum .sticky { display: grid; align-content: center; justify-items: center; gap: 14px; padding: 92px 16px 24px;
+    background: radial-gradient(60% 50% at 50% 60%, rgba(124,58,237,.16), transparent 70%); }
+.nx .dhead { text-align: center; }
+.nx .dhead h2 { font: 800 clamp(36px, 5.4vw, 72px)/.92 'Barlow Condensed'; text-transform: uppercase; margin-top: 12px; }
+.nx .dhead h2 small { font-size: .45em; vertical-align: .35em; color: var(--lav); letter-spacing: .04em; }
+.nx .map { position: relative; width: min(1100px, 90vw, 150vh); aspect-ratio: 1200 / 520; }
+.nx .map svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.nx .map .base { fill: none; stroke: rgba(196,181,253,.35); stroke-width: 2; stroke-dasharray: 1 11; stroke-linecap: round; }
+.nx .map .live { fill: none; stroke: url(#dgrad); stroke-width: 3; stroke-linecap: round; filter: drop-shadow(0 0 8px rgba(167,139,250,.7)); }
+.nx .stn { position: absolute; width: 0; height: 0; }
+.nx .stn .ring { position: absolute; left: 0; top: 0; width: clamp(64px, 7.4vw, 104px); aspect-ratio: 1; transform: translate(-50%, -50%) scale(.86); border-radius: 50%;
+    border: 1.5px solid rgba(196,181,253,.35); display: grid; place-items: center; background: rgba(13,11,20,.75); backdrop-filter: blur(6px); transition: .5s cubic-bezier(.2,.9,.25,1); }
+.nx .stn .ring svg { position: static; width: 44%; height: 44%; stroke: rgba(196,181,253,.6); fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; transition: .5s; }
+.nx .stn .ring::after { content: ''; position: absolute; inset: -9px; border-radius: 50%; border: 1px dashed rgba(196,181,253,.25); }
+.nx .stn.on .ring { transform: translate(-50%, -50%) scale(1); border-color: #C4B5FD; background: rgba(76,29,149,.55); box-shadow: 0 0 40px rgba(124,58,237,.6); }
+.nx .stn.on .ring svg { stroke: #fff; }
+.nx .stn .lb { position: absolute; left: 0; top: calc(clamp(64px, 7.4vw, 104px) / 2 + 16px); transform: translateX(-50%); width: 190px; text-align: center; opacity: .35; transition: .5s; }
+.nx .stn.on .lb { opacity: 1; }
+.nx .stn.up .lb { top: auto; bottom: calc(clamp(64px, 7.4vw, 104px) / 2 + 16px); }
+.nx .stn .lb b { display: block; font: 600 11px/1 'JetBrains Mono'; letter-spacing: .2em; color: var(--violet-l); }
+.nx .stn .lb strong { display: block; font: 800 24px/1 'Barlow Condensed'; text-transform: uppercase; margin: 6px 0 4px; }
+.nx .stn .lb span { font-size: 13px; color: var(--muted); line-height: 1.4; }
+.nx .dcta { opacity: 0; transform: translateY(10px); transition: .6s; }
+.nx .dcta.on { opacity: 1; transform: none; }
+.nx #poveste { position: relative; min-height: 112vh; overflow: hidden; display: grid; place-items: center; padding: 120px 16px; background: #0d0a12; }
+.nx #poveste .ell { position: absolute; left: 50%; top: 50%; width: 84vw; height: 76vh; transform: translate(-50%, -50%); border: 1px solid rgba(196,181,253,.12); border-radius: 50%; pointer-events: none; }
+.nx .orb { position: absolute; left: 50%; top: 50%; will-change: transform; z-index: 1; }
+.nx .orb.ph { width: clamp(70px, 8.5vw, 132px); padding: 5px 5px 16px; background: #EDE9FE; border-radius: 4px; box-shadow: 0 18px 40px rgba(0,0,0,.55); }
+.nx .orb.ph img { display: block; width: 100%; aspect-ratio: 4/5; object-fit: cover; object-position: top; filter: saturate(.9) contrast(1.05); background: #1a1029; }
+.nx .orb.ms { white-space: nowrap; padding: 8px 14px; border-radius: 999px; background: rgba(20,16,32,.9); border: 1px solid rgba(196,181,253,.25); font: 400 12px/1 'DM Sans'; color: var(--lav2); }
+.nx .orb.ms b { font: 600 11px/1 'JetBrains Mono'; color: var(--violet-l); margin-right: 8px; letter-spacing: .08em; }
+.nx .orb.ms.hot { background: linear-gradient(100deg,#6D28D9,#8B5CF6); border-color: transparent; color: #fff; box-shadow: 0 0 30px rgba(139,92,246,.5); }
+.nx .orb.ms.hot b { color: #fff; }
+.nx .pmid { position: relative; z-index: 3; text-align: center; max-width: 760px; }
+.nx .pmid h2 { font: 800 clamp(46px, 7.6vw, 118px)/.88 'Barlow Condensed'; text-transform: uppercase; color: #EDE9FE; letter-spacing: .005em; }
+.nx .pmid h2 small { font-size: .42em; vertical-align: .55em; margin: 0 .12em; color: var(--lav); }
+.nx .pmid p { color: var(--muted); max-width: 460px; margin: 22px auto 24px; line-height: 1.6; font-size: 15px; }
+.nx .pmid .pl { display: inline-flex; gap: 8px; }
+.nx .pmid .pl a { text-decoration: none; padding: 13px 20px; border-radius: 999px; background: #EDE9FE; color: #1a0b33; font: 700 14px 'DM Sans'; }
+.nx .pmid .pl a.arr { padding: 13px 16px; background: rgba(237,233,254,.12); color: #fff; }
+.nx #manifest { position: relative; height: 260vh; }
+.nx #manifest .sticky { display: grid; place-items: center; text-align: center; padding: 0 16px; }
+.nx .q { font: 800 64px/1 'Barlow Condensed'; color: var(--violet-l); opacity: .7; }
+.nx .big { font: 800 clamp(44px, 8.4vw, 132px)/.92 'Barlow Condensed'; text-transform: uppercase; letter-spacing: .005em; max-width: 1200px; }
+.nx .big .c { color: rgba(255,255,255,.1); transition: color .25s; }
+.nx .big .c.on { color: #fff; }
+.nx .big .c.v { text-transform: none; }
+.nx .big .c.on.v { color: var(--lav); text-shadow: 0 0 30px rgba(167,139,250,.45); }
+.nx .msub { color: var(--muted); max-width: 520px; margin: 26px auto 0; line-height: 1.6; font-size: 16px; opacity: 0; transform: translateY(10px); transition: .6s; }
+.nx .msub.on { opacity: 1; transform: none; }
+.nx .go-btn { display: inline-block; margin-top: 26px; padding: 15px 26px; border-radius: 999px; background: linear-gradient(100deg,#6D28D9,#8B5CF6); color: #fff; text-decoration: none; font: 700 15px 'DM Sans'; box-shadow: 0 12px 40px rgba(124,58,237,.45); }
+@media (max-width: 760px) {
+.nx #drum { height: 300vh; }
+.nx .map { width: 92vw; aspect-ratio: 400 / 860; max-height: 72vh; }
+.nx .stn .lb { width: 150px; }
+.nx .stn .lb strong { font-size: 19px; }
+.nx .stn .lb span { display: none; }
+.nx .stn.side .lb { left: calc(clamp(64px, 7.4vw, 104px) / 2 + 14px); top: -18px; transform: none; text-align: left; width: 46vw; }
+.nx .stn.side.left .lb { left: auto; right: calc(clamp(64px, 7.4vw, 104px) / 2 + 14px); text-align: right; }
+.nx #poveste .ell { width: 120vw; height: 84vh; }
+.nx .clock { display: grid; grid-template-columns: auto auto; gap: 0 .2em; top: 47%; font-size: 30vw; line-height: .8; color: rgba(237,233,254,.16); }
+.nx .clock .sep { display: none; }
+.nx .clock .u { margin: .5em 0 .9em; font-size: 9px; }
+.nx .kick { top: 17%; font-size: 10px; letter-spacing: .24em; }
+.nx .hbot { grid-template-columns: 1fr; justify-items: center; text-align: center; bottom: 6%; gap: 14px; padding: 0 22px; }
+.nx .hbot p { display: none; }
+.nx .hbot p.m { display: block; text-align: center; font-size: 13px; }
+.nx #arsenal { height: 600vh; }
+.nx .card { width: 62vw; }
+.nx .card:nth-child(even) { margin-top: 14vh; }
+.nx .card:nth-child(odd) { margin-top: -8vh; }
+.nx .track { gap: 14vw; padding-left: 70vw; }
+.nx .ghost { top: 11vh; }
+}
+@media (prefers-reduced-motion: reduce) {
+.nx #loader { display: none; }
+}
+  /* potriviri cu stilurile site-ului */
+  .nx section { padding: 0; }
+  .nx .kicker::before { display: none; }
+  .nx h2 { letter-spacing: normal; text-wrap: balance; }
+  .nx img { max-width: none; }
+  .nx .hbot .alt { display: flex; gap: 18px; justify-content: center; font: 500 13px/1 'DM Sans'; }
+  .nx .hbot .alt a, .nx .hbot .alt button { all: unset; cursor: pointer; color: rgba(237,233,254,.75); text-decoration: underline; text-underline-offset: 3px; }
+  body.lock { overflow: hidden; }
+
+  </style>
+</head>
+<body class="lock">
+  <div class="nx">
+<!-- 1. ÎNCĂRCARE -->
+<div id="loader" aria-hidden="true">
+  <div class="in">
+    <img src="img/rep/f1.webp" alt="" />
+    <div class="bar"><i id="ldbar"></i></div>
+    <div class="pct" id="ldpct">0%</div>
+  </div>
+</div>
+
+  </div>
+  <div class="progress" id="prog"></div>
+  <div class="bgfx" aria-hidden="true"></div>
+  <header id="hdr">
+    <div class="wrap nav">
+      <a class="brand" href="#top"><img src="img/icon-512.png" alt="" /><span><b class="chrome">ASFITNESS</b><small>DO IT NOW</small></span></a>
+      <nav class="links">
+        <a href="#launch" data-t="nav_launch">Lansare</a>
+        <a href="#povestea" data-t="nav_app">Aplicația</a>
+        <a href="#pentru-cine" data-t="nav_who">Pentru cine</a>
+        <a href="#antrenori" data-t="nav_coaches">Antrenori &amp; cluburi</a>
+        <a href="#preturi" data-t="nav_price">Abonamente</a>
+        <a href="#intrebari" data-t="nav_faq">Întrebări</a>
+        <a href="#contact" data-t="nav_contact">Contact</a>
+      </nav>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="ro" class="on">RO</button>
+        <button type="button" data-lang="en">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <div class="nx">
+<!-- 2. NUMĂRĂTOAREA -->
+<section id="launch"><div class="stk" id="stk">
+  <div class="grain"></div>
+  <div class="kick" id="ph_kick">LUNA FONDATORILOR · 01.01.2027</div>
+  <div class="clock" id="clock">
+    <div class="g"><span class="n" id="cd">00</span><span class="u" data-t="nx_d">ZILE</span></div><span class="sep">:</span>
+    <div class="g"><span class="n" id="ch">00</span><span class="u" data-t="nx_h">ORE</span></div><span class="sep">:</span>
+    <div class="g"><span class="n" id="cm">00</span><span class="u" data-t="nx_m">MINUTE</span></div><span class="sep">:</span>
+    <div class="g"><span class="n" id="cs">00</span><span class="u" data-t="nx_s">SECUNDE</span></div>
+  </div>
+  <div class="bigdone" id="ph_done">AM LANSAT</div>
+  <div class="flash" id="flash"></div>
+  <canvas id="shatter" aria-hidden="true"></canvas>
+  <div class="hbot">
+    <p id="ph_l1"></p>
+    <div style="display:grid;justify-items:center;gap:12px">
+      <p class="m" style="display:none" id="ph_lm"></p>
+      <button class="cta" data-notify data-umami-event="notify_launch_open"><img src="img/icon-512.png" alt="" /><span id="ph_notify">Anunță-mă</span></button>
+      <div class="alt"><button type="button" data-quiz data-t="nx_quiz">Fă primul pas · 1 minut</button><a href="https://asfitness-app.expo.app" target="_blank" rel="noopener" data-umami-event="have_account" data-t="cta_have">Am deja cont</a></div>
+    </div>
+    <p class="r" id="ph_l2"></p>
+  </div>
+</div>
+</section>
+
+<dialog id="notify">
+  <h3 id="ph_dh">Fii primul.</h3>
+  <p id="ph_dp"></p>
+  <form method="dialog" id="nform">
+    <input type="email" id="ph_in" required placeholder="adresa ta de email" autocomplete="email" />
+    <div class="row"><button class="no" id="ph_no" value="cancel" formnovalidate>Mai târziu</button><button class="go" id="ph_go" value="ok">Anunță-mă</button></div>
+  </form>
+  <small id="ph_dsm"></small>
+</dialog>
+
+<!-- 3. SCANAREA ATLETULUI -->
+<section class="intro">
+  <div class="kicker" data-t="nx_sk">Scanare ASF</div>
+  <h2 data-t="nx_sh">Aplicația te vede <em>întreg</em>.</h2>
+  <p data-t="nx_sp">Somn, mușchi, încărcare, nutriție și ciclul menstrual: totul se adaptează corpului tău, fie că ești băiat sau fată.</p>
+</section>
+<section class="scan">
+  <div class="hud" id="hud">
+    <i class="corner c1"></i><i class="corner c2"></i><i class="corner c3"></i><i class="corner c4"></i>
+    <div class="meta m-tl">Scanare ASF ▸ <b id="who">Atlet 01</b><br /><span id="coord">45.1598° N · 28.6348° E</span></div>
+    <div class="switch" role="tablist"><button id="bm" class="on" role="tab" data-t="nx_bm">BĂIAT</button><button id="bf" role="tab" data-t="nx_bf">FATĂ</button></div>
+    <div class="meta m-bl">ID <b id="hex">ASF-7K2Q</b><br />ME vs me</div>
+    <div class="meta m-br">Scanare <b id="pct">0%</b><br />ASFitness Performance</div>
+    <div class="stage" id="stage"><div class="body" id="body"><canvas id="cv"></canvas></div></div>
+    <svg class="lines" id="lines"></svg>
+    <div id="labs"></div>
+  </div>
+  <div class="note" data-t="nx_note">Cifrele sunt un exemplu. În aplicație vezi datele tale reale.</div>
+</section>
+
+<!-- WHOOP · link de afiliere (Ștefan, 20 nov 2026) -->
+<section class="whp-sec">
+  <div class="whp">
+    <div class="whp-l">
+      <div class="kicker" data-t="w_k">Inside Data · WHOOP</div>
+      <h2 data-t="w_h">Somnul, HRV-ul și recovery-ul tău, <em>direct în planul tău.</em></h2>
+      <p data-t="w_p">Conectezi WHOOP o singură dată, iar ASFitness îți citește în fiecare dimineață cât ai dormit, cât de refăcut ești și cât efort ai făcut. Recomandarea zilei, inelul de pregătire și rapoartele țin cont de ele automat.</p>
+      <div class="whp-pills"><span data-t="w_1">Somn</span><span>HRV</span><span data-t="w_2">Puls în repaus</span><span>Recovery</span><span>Strain</span></div>
+    </div>
+    <div class="whp-r">
+      <div class="whp-card">
+        <div class="whp-t" data-t="w_ct">N-ai încă WHOOP?</div>
+        <div class="whp-o" data-t="w_co"><b>Brățara gratuită + o lună gratis</b>, cu abonamentul WHOOP, prin linkul ASFitness.</div>
+        <a class="whp-btn" href="https://join.whoop.com/ASFitness" target="_blank" rel="noopener sponsored" data-umami-event="whoop_offer"><span data-t="w_btn">Ia WHOOP cu linkul ASFitness</span> →</a>
+        <div class="whp-n" data-t="w_n">Link de afiliere: ASFitness primește un comision, pe tine nu te costă nimic în plus. ASFitness merge și fără WHOOP.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DRUMUL TĂU (harta) -->
+<section id="drum">
+  <div class="sticky">
+    <div class="dhead"><div class="kicker" data-t="nx_dk">Drumul tău</div><h2 data-t="nx_dh2">De la primul pas <small>până la</small><br />cel mai bun tu</h2></div>
+    <div class="map" id="map">
+      <svg id="msvg" viewBox="0 0 1200 520" preserveAspectRatio="none">
+        <defs><linearGradient id="dgrad" x1="0" x2="1"><stop offset="0" stop-color="#7C3AED" /><stop offset=".6" stop-color="#C4B5FD" /><stop offset="1" stop-color="#ffffff" /></linearGradient></defs>
+        <path class="base" id="pbase" d="" /><path class="live" id="plive" d="" />
+      </svg>
+      <div class="stn" data-i="0"><div class="ring"><svg viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="17.5" rx="2"/><path d="M9 3.5h6v3H9z"/><path d="M8.5 11l1.6 1.6L13 9.8M8.5 16.5h7"/></svg></div><div class="lb"><b>01</b><div class="tw" style="display:contents" data-t="nx_d1"><strong>Chestionarul</strong><span>2 minute: sport, obiectiv, program.</span></div></div></div><div class="stn" data-i="1"><div class="ring"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4M7.5 13.5h3M13.5 13.5h3M7.5 17h3"/></svg></div><div class="lb"><b>02</b><div class="tw" style="display:contents" data-t="nx_d2"><strong>Planul tău</strong><span>Antrenament și mese făcute pentru tine.</span></div></div></div><div class="stn" data-i="2"><div class="ring"><svg viewBox="0 0 24 24"><path d="M6.5 7v10M17.5 7v10M3.5 9.5v5M20.5 9.5v5M6.5 12h11"/></svg></div><div class="lb"><b>03</b><div class="tw" style="display:contents" data-t="nx_d3"><strong>Antrenament</strong><span>Fiecare serie și repetare, salvate.</span></div></div></div><div class="stn" data-i="3"><div class="ring"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/><path d="M15.5 3.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z"/></svg></div><div class="lb"><b>04</b><div class="tw" style="display:contents" data-t="nx_d4"><strong>Refacere</strong><span>Somn, WHOOP, dureri: știi când să tragi și când să te oprești.</span></div></div></div><div class="stn" data-i="4"><div class="ring"><svg viewBox="0 0 24 24"><path d="M3.5 19.5h17"/><path d="M5 15.5l4.5-4.5 3.5 3 6-6.5"/><path d="M15 7.5h4v4"/></svg></div><div class="lb"><b>05</b><div class="tw" style="display:contents" data-t="nx_d5"><strong>Progres</strong><span>Recorduri, insigne, ME vs me.</span></div></div></div>
+    </div>
+    <button type="button" class="go-btn dcta" id="dcta" data-quiz data-t="nx_step">Fă primul pas</button>
+  </div>
+</section>
+
+<!-- 4. CARTONAȘELE PE TEREN -->
+<section id="arsenal">
+  <div class="sticky">
+    <div class="ghost" id="ghost" data-t="nx_ghost">Arsenalul tău · Arsenalul tău</div>
+    <div class="pitch" id="pitch"></div>
+    <div class="track" id="track">
+      <div class="card"><div class="frame"><div class="inner"><span class="no">01</span><img class="bd" src="img/rep/f1.webp" alt="" /><img class="ph" src="img/app-azi.jpg" alt="Ecranul Azi" /><i class="fade"></i><i class="sh"></i></div></div>
+        <div class="tw" style="display:contents" data-t="nx_c1"><h4>Azi</h4><div class="st">Check-in · WHOOP · ce faci azi</div></div></div>
+      <div class="card"><div class="frame"><div class="inner"><span class="no">02</span><img class="bd" src="img/rep/f1.webp" alt="" /><img src="img/scan/m.webp" alt="Antrenament" /><i class="fade"></i><i class="sh"></i></div></div>
+        <div class="tw" style="display:contents" data-t="nx_c2"><h4>Antrenament</h4><div class="st">Program generat · RIR · recorduri</div></div></div>
+      <div class="card"><div class="frame"><div class="inner"><span class="no">03</span><img class="bd" src="img/rep/f1.webp" alt="" /><img class="ph" src="img/app-nutritie.jpg" alt="Nutriție" /><i class="fade"></i><i class="sh"></i></div></div>
+        <div class="tw" style="display:contents" data-t="nx_c3"><h4>Nutriție</h4><div class="st">Calorii · macro · cod de bare</div></div></div>
+      <div class="card"><div class="frame"><div class="inner"><span class="no">04</span><img class="bd" src="img/rep/f1.webp" alt="" /><img class="ph" src="img/app-chef.jpg" alt="Chef ASF" /><i class="fade"></i><i class="sh"></i></div></div>
+        <div class="tw" style="display:contents" data-t="nx_c4"><h4>Chef ASF</h4><div class="st">Rețete · meal prep · listă</div></div></div>
+      <div class="card"><div class="frame"><div class="inner"><span class="no">05</span><img class="bd" src="img/rep/f1.webp" alt="" /><img class="ph" src="img/app-misiuni.jpg" alt="Misiuni" /><i class="fade"></i><i class="sh"></i></div></div>
+        <div class="tw" style="display:contents" data-t="nx_c5"><h4>Misiuni</h4><div class="st">XP · insigne · Rookie → Legend</div></div></div>
+      <div class="card"><div class="frame"><div class="inner"><span class="no">06</span><img class="bd" src="img/rep/f1.webp" alt="" /><img src="img/scan/f.webp" alt="Echipa" /><i class="fade"></i><i class="sh"></i></div></div>
+        <div class="tw" style="display:contents" data-t="nx_c6"><h4>Echipa</h4><div class="st">Antrenor · chat · clasament</div></div></div>
+    </div>
+    <div class="arsenal-hint" data-t="nx_hint">DERULEAZĂ ↓</div>
+  </div>
+</section>
+
+    </div>
+
+    <section class="power" id="power" aria-label="DO IT NOW">
+      <div class="wrap" style="position:relative; z-index:1">
+        <div class="pstage" id="pstage" role="button" tabindex="0" aria-label="Încă o repetare">
+          <div class="pshadow"></div>
+          <div class="pring"></div><div class="pring r2"></div>
+          <div class="plogo"><img class="on" src="img/rep/f1.webp" alt="ASFitness" /><img src="img/rep/f2.webp" alt="" /><img src="img/rep/f3.webp" alt="" /><img src="img/rep/f4.webp" alt="" /><img src="img/rep/f5.webp" alt="" /><img src="img/rep/f6.webp" alt="" /><div class="shine"></div></div>
+        </div>
+        <div class="ptext chrome">DO IT NOW.</div>
+        <div class="phint" data-t="p_hint">Apasă pe logo pentru încă o repetare</div>
+      </div>
+    </section>
+
+    <section id="pentru-cine">
+      <div class="wrap">
+        <div class="kicker reveal" data-t="who_kicker">Pentru cine</div>
+        <h2 class="reveal d1"><span data-t="who_t1">Un singur loc pentru</span> <span class="grad-text" data-t="who_t2">tot ce te face mai bun.</span></h2>
+        <div class="grid g4">
+          <div class="card reveal d1">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#E9D5FF" stroke-width="2"><circle cx="12" cy="12" r="10" /><path d="m12 7 3.8 2.8-1.5 4.4H9.7L8.2 9.8z" fill="#E9D5FF" stroke="none" /></svg></div>
+            <h3 data-t="who_fb">Fotbaliști</h3>
+            <p data-t="who_fb_p">Pregătirea de dimineață, încărcarea antrenamentelor, ziua față de meci (MD), date GPS și WHOOP, rapoarte de meci.</p>
+          </div>
+          <div class="card reveal d2">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="#E9D5FF"><path d="M2 9h2v6H2zM5 7h2v10H5zM17 7h2v10h-2zM20 9h2v6h-2zM7 11h10v2H7z" /></svg></div>
+            <h3 data-t="who_fit">Fitness &amp; sală</h3>
+            <p data-t="who_fit_p">Program de sală generat pentru tine, progresie, recorduri, recuperarea fiecărui mușchi și nutriție după obiectiv.</p>
+          </div>
+          <div class="card reveal d3">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#E9D5FF" stroke-width="2" stroke-linecap="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z" /></svg></div>
+            <h3 data-t="who_hy">Hybrid</h3>
+            <p data-t="who_hy_p">Alergare, sală, tenis, padel, înot sau fotbal cu prietenii: toate activitățile tale, într-o singură imagine.</p>
+          </div>
+          <div class="card reveal d4">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#E9D5FF" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5" /><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5" /><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18.5 14.8c1.6.8 2.7 2.6 3 5.2" /></svg></div>
+            <h3 data-t="who_co">Antrenori &amp; cluburi</h3>
+            <p data-t="who_co_p">Toți sportivii tăi pe un singur ecran: cine e pregătit, cine are dureri, cine are nevoie de tine azi.</p>
+          </div>
+        </div>
+        <div class="stats">
+          <div class="stat reveal d1"><b class="grad-text" data-count="4">4</b><span data-t="st1">limbi: română, engleză, spaniolă, franceză</span></div>
+          <div class="stat reveal d2"><b class="grad-text" data-count="100" data-suffix="+">100+</b><span data-t="st2">exerciții explicate pas cu pas</span></div>
+          <div class="stat reveal d3"><b class="grad-text" data-count="60">60</b><span data-t="st3">rețete ASF, adaptate fiecărei zile</span></div>
+          <div class="stat reveal d4"><b class="grad-text" data-count="10" data-suffix="+">10+</b><span data-t="st4">tipuri de rapoarte PDF</span></div>
+        </div>
+      </div>
+    </section>
+
+
+    <section style="padding-top: 0">
+      <div class="wrap">
+        <div class="kicker reveal" data-t="how_kicker">Cum funcționează</div>
+        <h2 class="reveal d1"><span data-t="how_t1">Trei pași.</span> <span class="grad-text" data-t="how_t2">Zilnic.</span></h2>
+        <div class="steps">
+          <div class="step reveal d1"><div class="n">1</div><h3 data-t="hw1">Spui cum te simți</h3><p data-t="hw1p">Check-in de dimineață în mai puțin de un minut: somn, energie, dureri. Cu WHOOP, datele vin singure.</p></div>
+          <div class="step reveal d2"><div class="n">2</div><h3 data-t="hw2">Afli ce ai de făcut</h3><p data-t="hw2p">Pregătirea zilei, antrenamentul, mesele și recomandarea, potrivite pentru tine și pentru ziua de azi.</p></div>
+          <div class="step reveal d3"><div class="n">3</div><h3 data-t="hw3">Vezi cum crești</h3><p data-t="hw3p">Recorduri, serii, rapoarte și „Săptămâna ta”. Antrenorul tău vede tot și te ajută la timp.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="story" id="povestea" aria-label="O zi cu ASFitness">
+      <div class="story-pin">
+        <div class="aurora"><i></i><i></i></div>
+        <div class="wrap story-grid">
+          <div class="story-phone">
+            <div class="story-glow"></div>
+            <div class="story-dev" id="sdev">
+              <div class="story-screen">
+                <img class="on" src="img/app-azi.jpg" alt="" />
+                <img src="img/app-nutritie.jpg" alt="" loading="lazy" />
+                <img src="img/app-chef.jpg" alt="" loading="lazy" />
+                <img src="img/app-misiuni.jpg" alt="" loading="lazy" />
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="story-steps">
+              <div class="sstep on"><div class="when" data-t="sy1w">07:30 · DIMINEAȚA</div><h3 data-t="sy1">Cât de pregătit ești azi?</h3><p data-t="sy1p">Check-in de un minut și datele WHOOP: somn, HRV, puls. Inelul Pregătire îți spune dacă azi tragi tare sau te refaci.</p></div>
+              <div class="sstep"><div class="when" data-t="sy2w">12:00 · PRÂNZUL</div><h3 data-t="sy2">Mănânci pentru ziua ta.</h3><p data-t="sy2p">Țintele se schimbă singure după antrenament, meci sau zi liberă: calorii, carbohidrați, proteine, apă.</p></div>
+              <div class="sstep"><div class="when" data-t="sy3w">19:00 · SEARA</div><h3 data-t="sy3">Gătești din ce ai în casă.</h3><p data-t="sy3p">Bifezi ce ai în frigider, iar ASFitness Chef îți face meniul și lista de cumpărături.</p></div>
+              <div class="sstep"><div class="when" data-t="sy4w">22:00 · ÎNAINTE DE SOMN</div><h3 data-t="sy4">Mai bun decât ieri.</h3><p data-t="sy4p">Misiuni, serii și XP. Vezi cum crești de la o zi la alta, iar antrenorul tău vede totul.</p></div>
+            </div>
+            <div class="sdots" aria-hidden="true"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="aplicatia" style="overflow: hidden">
+      <div class="aurora" style="opacity:.5"><i></i><i></i></div>
+      <div class="wrap" style="position:relative; z-index:1">
+        <div class="kicker reveal" data-t="app_kicker">Aplicația</div>
+        <h2 class="reveal d1"><span data-t="app_t1">Știi în fiecare dimineață</span> <span class="grad-text" data-t="app_t2">ce ai de făcut.</span></h2>
+        <p class="lead reveal d2" data-t="app_lead">Aplicația îți arată cât de pregătit ești azi, ce antrenament faci, ce mănânci și cum progresezi. Fără foi de calcul, fără ghicit.</p>
+        <div class="features">
+          <div class="feat reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#E9D5FF" stroke-width="2" stroke-linecap="round"><path d="M3 12h4l2-6 4 12 2-6h6" /></svg></div><div><b data-t="f1">Pregătirea zilei</b><span data-t="f1p">Check-in de dimineață + date WHOOP: somn, HRV, puls în repaus.</span></div></div>
+          <div class="feat reveal d1"><div class="ic"><svg viewBox="0 0 24 24" fill="#E9D5FF"><path d="M2 9h2v6H2zM5 7h2v10H5zM17 7h2v10h-2zM20 9h2v6h-2zM7 11h10v2H7z" /></svg></div><div><b data-t="f2">Antrenament &amp; program</b><span data-t="f2p">Programul tău, seriile, greutățile, recordurile și încărcarea săptămânii.</span></div></div>
+          <div class="feat reveal d2"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#E9D5FF" stroke-width="2" stroke-linecap="round"><path d="M12 7c-2-3-7-2-7 3 0 6 5 11 7 11s7-5 7-11c0-5-5-6-7-3z" /><path d="M12 7c0-2 1-3 3-4" /></svg></div><div><b data-t="f3">Nutriție &amp; ASFitness Chef</b><span data-t="f3p">Ținte pe zi, jurnal de mese, scanare de coduri de bare și meniuri din ce ai în casă.</span></div></div>
+          <div class="feat reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#E9D5FF" stroke-width="2" stroke-linecap="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z" /><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4" /></svg></div><div><b data-t="f4">Misiuni &amp; motivație</b><span data-t="f4p">Serii, XP, insigne și „Săptămâna ta” pe care o poți distribui pe Instagram.</span></div></div>
+          <div class="feat reveal d1"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#E9D5FF" stroke-width="2" stroke-linecap="round"><path d="M6 2h9l5 5v15H6z" /><path d="M14 2v6h6M9 13h8M9 17h6" /></svg></div><div><b data-t="f5">Rapoarte PDF</b><span data-t="f5p">Raportul zilei, al săptămânii, de meci sau de nutriție, gata de trimis.</span></div></div>
+          <div class="feat reveal d2"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#E9D5FF" stroke-width="2" stroke-linecap="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z" /></svg></div><div><b data-t="f6">Chat &amp; sesiuni live</b><span data-t="f6p">Vorbești direct cu antrenorul și te antrenezi cu el, live, de oriunde.</span></div></div>
+        </div>
+        <div class="btns reveal"><button type="button" class="btn primary" data-quiz><span data-t="cta_try">Fă primul pas · 1 minut</span></button></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="kicker reveal" data-t="pil_kicker">Cei 4 piloni ASFitness</div>
+        <h2 class="reveal d1"><span data-t="pil_t1">Performanța nu vine</span> <span class="grad-text" data-t="pil_t2">dintr‑un singur loc.</span></h2>
+        <div class="pillars">
+          <div class="pil reveal d1"><svg viewBox="0 0 24 24" fill="none" stroke="#C4B5FD" stroke-width="1.8" stroke-linecap="round"><path d="M9.5 2A4.5 4.5 0 0 0 5 6.5c0 .6.1 1.1.3 1.6A4 4 0 0 0 4 15.5 4.5 4.5 0 0 0 9.5 22H12V2zM14.5 2A4.5 4.5 0 0 1 19 6.5c0 .6-.1 1.1-.3 1.6a4 4 0 0 1 1.3 7.4 4.5 4.5 0 0 1-5.5 6.5H12" /></svg><b>MINDSET</b><span data-t="p1">Focus &amp; disciplină</span></div>
+          <div class="pil reveal d2"><svg viewBox="0 0 24 24" fill="#C4B5FD"><path d="M2 9h2v6H2zM5 7h2v10H5zM17 7h2v10h-2zM20 9h2v6h-2zM7 11h10v2H7z" /></svg><b>STRENGTH</b><span data-t="p2">Forță &amp; putere</span></div>
+          <div class="pil reveal d3"><svg viewBox="0 0 24 24" fill="#A78BFA"><path d="M13 2 4 14h7l-1 8 9-12h-7z" /></svg><b>CONDITIONING</b><span data-t="p3">Rezistență &amp; capacitate de efort</span></div>
+          <div class="pil reveal d4"><svg viewBox="0 0 24 24" fill="none" stroke="#EDE9FE" stroke-width="1.8" stroke-linecap="round"><path d="M12 7c-2-3-7-2-7 3 0 6 5 11 7 11s7-5 7-11c0-5-5-6-7-3z" /><path d="M12 7c0-2 1-3 3-4" /></svg><b>NUTRITION &amp; RECOVERY</b><span data-t="p4">Combustibil &amp; refacere</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="antrenori">
+      <div class="wrap split">
+        <div>
+          <div class="kicker reveal" data-t="co_kicker">Pentru antrenori, săli și cluburi</div>
+          <h2 class="reveal d1"><span data-t="co_t1">Vezi toată echipa</span> <span class="grad-text" data-t="co_t2">dintr‑o privire.</span></h2>
+          <p class="lead reveal d2" data-t="co_lead">Aceeași aplicație, pe telefon sau pe laptop. Sportivii tăi completează, tu vezi ce contează și reacționezi la timp.</p>
+          <ul class="checks">
+            <li class="reveal d1"><svg viewBox="0 0 24 24" fill="none" stroke="#A78BFA" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg><span data-t="c1"><b>Cine are nevoie de tine azi:</b> cine n-a mai intrat, cine a ratat antrenamente, cine a bătut un record.</span></li>
+            <li class="reveal d2"><svg viewBox="0 0 24 24" fill="none" stroke="#A78BFA" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg><span data-t="c2"><b>Programe, meniuri, sesiuni live:</b> le scrii o dată, sportivul le vede și le bifează.</span></li>
+            <li class="reveal d3"><svg viewBox="0 0 24 24" fill="none" stroke="#A78BFA" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg><span data-t="c3"><b>Identitatea ta:</b> echipele tale, mesajele tale, numele firmei tale. Tu rămâi antrenorul.</span></li>
+          </ul>
+          <div class="btns reveal"><a class="btn primary" href="https://wa.me/40786775538" target="_blank" rel="noopener"><span data-t="cta_partner">Vreau ASFitness pentru echipa mea</span></a></div>
+        </div>
+        <div class="mock reveal d2" aria-hidden="true">
+          <div class="mock-head"><span data-t="mk_title">CINE ARE NEVOIE DE TINE AZI</span><b>3</b></div>
+          <div class="row"><div class="av" style="background:#3B2A63">A</div><div class="who"><b>Andrei</b><small><span style="color:#C4B5FD">●</span><span data-t="mk1">n-a mai notat nimic de 5 zile</span></small></div><div class="msg"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z" /></svg></div></div>
+          <div class="row"><div class="av" style="background:#4C1D95">M</div><div class="who"><b>Maria</b><small><span style="color:#C4B5FD">●</span><span data-t="mk2">2 antrenamente ratate</span></small></div><div class="msg"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z" /></svg></div></div>
+          <div class="row"><div class="av" style="background:#3F3F4E">V</div><div class="who"><b>Vlad</b><small><span style="color:#EDE9FE">●</span><span data-t="mk3">record nou · felicită-l</span></small></div><div class="msg"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z" /></svg></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="kicker reveal" data-t="soon_kicker">În curând</div>
+        <h2 class="reveal d1"><span data-t="soon_t1">ASFitness</span> <span class="grad-text" data-t="soon_t2">crește.</span></h2>
+        <div class="grid g3">
+          <div class="card reveal d1"><span class="tag" data-t="soon_tag">ÎN CURÂND</span><h3 data-t="s1">Ghiduri &amp; cursuri</h3><p data-t="s1p">Ghiduri PDF și cursuri ASFitness despre antrenament, nutriție și recuperare.</p></div>
+          <div class="card reveal d2"><span class="tag" data-t="soon_tag2">ÎN CURÂND</span><h3 data-t="s2">Magazin ASFitness</h3><p data-t="s2p">Echipament cu logo ASFitness: tricouri, hanorace, shakere.</p></div>
+          <div class="card reveal d3"><span class="tag" data-t="soon_tag3">ÎN CURÂND</span><h3 data-t="s3">Povești ASFitness</h3><p data-t="s3p">Sportivii cu care lucrăm și drumul lor, spus chiar de ei.</p></div>
+        </div>
+      </div>
+    </section>
+
+
+    <div class="nx">
+<!-- DIN 2025 (povestea) -->
+<section id="poveste">
+  <div class="ell"></div>
+  <div class="orb ms"><b>07.2025</b>Începe ASFitness</div><div class="orb ph"><img src="img/app-azi.jpg" alt="" loading="lazy" /></div><div class="orb ms"><b>10.2026</b>Prima zi a aplicației</div><div class="orb ph"><img src="img/scan/m.webp" alt="" loading="lazy" /></div><div class="orb ms"><b>15.10</b>WHOOP conectat</div><div class="orb ph"><img src="img/app-nutritie.jpg" alt="" loading="lazy" /></div><div class="orb ms"><b>27.10</b>Fitness pentru toți</div><div class="orb ph"><img src="img/rep/f1.webp" alt="" loading="lazy" /></div><div class="orb ms"><b>14.11</b>asfitness.ro e live</div><div class="orb ph"><img src="img/scan/f.webp" alt="" loading="lazy" /></div><div class="orb ph"><img src="img/app-chef.jpg" alt="" loading="lazy" /></div><div class="orb ms"><b>01.01.2027</b>Luna Fondatorilor</div><div class="orb ms hot"><b>01.02.2027</b>Lansarea</div><div class="orb ph"><img src="img/app-misiuni.jpg" alt="" loading="lazy" /></div>
+  <div class="pmid">
+    <h2 data-t="nx_ph">Din <small>iulie</small> 2025,<br />construim sportivi<br /><small>mai buni</small> decât ieri</h2>
+    <p data-t="nx_pp">ASFitness a pornit în iulie 2025, de la un antrenor care își urmărea sportivii în Excel. Azi e o aplicație completă, construită zi de zi, pentru sportivii din România și de peste tot.</p>
+    <div class="pl"><a href="#povestea" data-t="nx_pov_btn">O zi cu ASFitness</a><a class="arr" href="#povestea">→</a></div>
+  </div>
+</section>
+
+<!-- 5. ME vs me -->
+<section id="manifest">
+  <div class="sticky">
+    <div>
+      <div class="q">“ ”</div>
+      <h2 class="big" id="big">ME vs me.<br />Singurul adversar<br />ești tu, cel de ieri.</h2>
+      <p class="msub" id="msub" data-t="nx_ms">Nu te compari cu nimeni. Te compari cu tine de ieri. Fiecare antrenament, fiecare masă și fiecare noapte de somn te fac puțin mai bun.</p>
+      <button type="button" class="go-btn msub" id="mgo" data-quiz data-t="nx_step">Fă primul pas</button>
+    </div>
+  </div>
+</section>
+
+    </div>
+
+    <section id="preturi">
+      <div class="wrap">
+        <div class="kicker reveal" data-t="pr_kicker">Abonamente</div>
+        <h2 class="reveal d1"><span data-t="pr_t1">Alege cât de departe</span> <span class="grad-text" data-t="pr_t2">vrei să mergi.</span></h2>
+        <p class="lead reveal d2" data-t="pr_lead">Începi gratuit. Treci la nivelul următor doar când simți că ai nevoie. Fără costuri ascunse.</p>
+        <div class="founders reveal"><span data-t="pp_f"><b>Luna Fondatorilor · 1–31 ianuarie 2027.</b> Primii 100 primesc <b>Premium la 199,99 lei pe an</b> sau <b>Ultra la 449,99 lei pe an</b>, preț păstrat cât timp ai abonamentul. Rezervarea e gratuită.</span></div>
+          <div class="plans">
+            <div class="plan reveal d1">
+              <h3>Standard</h3>
+              <div class="for" data-t="pp1f">Pentru oricine vrea să înceapă.</div>
+              <div class="price" data-t="pp1p">Gratuit</div>
+              <ul>
+                <li data-t="pp1a">Check-in de dimineață și inelele ASF</li>
+                <li data-t="pp1b">Recomandarea zilei</li>
+                <li data-t="pp1c">Jurnal de antrenament și recorduri</li>
+                <li data-t="pp1d">Jurnal de mese, ținte de nutriție, cod de bare</li>
+                <li data-t="pp1e">Misiuni, serii și XP</li>
+                <li data-t="pp1g">WHOOP conectat</li>
+                <li data-t="pp1h">Echipa și chat cu antrenorul</li>
+                <li data-t="pp1i">ME vs me și ciclul tău</li>
+                <li data-t="pp1j">Istoric pe 7 zile</li>
+              </ul>
+              <button type="button" class="btn" data-quiz><span data-t="pp1btn">Fă primul pas</span></button>
+            </div>
+            <div class="plan hot reveal d2">
+              <span class="badge" data-t="pp2tag">RECOMANDAT</span>
+              <h3>Premium</h3>
+              <div class="for" data-t="pp2f">Pentru sportivul care vrea totul pus la punct.</div>
+              <div class="price"><span data-t="pp2p">39,99 lei / lună</span><small data-t="pp2ps">sau 349,99 lei pe an (−27%)</small></div>
+              <ul>
+                <li class="plus" data-t="pp2plus">Tot din Standard, plus:</li>
+                <li data-t="pp2a">Program de sală generat pentru tine, cu progresie</li>
+                <li data-t="pp2b">Muscle Recovery și volumul pe fiecare mușchi</li>
+                <li data-t="pp2c">Toate rapoartele PDF</li>
+                <li data-t="pp2d">ASFitness Chef: rețete și meniuri din ce ai în casă</li>
+                <li data-t="pp2e">Prevenție și Testul ASF</li>
+                <li data-t="pp2g">GPS, raport de meci și ACWR (fotbal)</li>
+                <li data-t="pp2h">Istoric complet și „Săptămâna ta”</li>
+              </ul>
+              <button type="button" class="btn primary" data-notify data-umami-event="notify_premium"><span data-t="pp2btn">Anunță-mă la lansare</span></button>
+            </div>
+            <div class="plan reveal d3">
+              <h3>Ultra Premium</h3>
+              <div class="for" data-t="pp3f">Antrenorul ASF în buzunarul tău.</div>
+              <div class="price"><span data-t="pp3p">79,99 lei / lună</span><small data-t="pp3ps">sau 699,99 lei pe an (−27%)</small></div>
+              <ul>
+                <li class="plus" data-t="pp3plus">Tot din Premium, plus:</li>
+                <li data-t="pp3a">Chef Ultra: bucătăria ta, meal prep, „Gătesc acum”</li>
+                <li data-t="pp3b">ASFitness Personal Coach</li>
+                <li data-t="pp3c">Antrenamente și meniuri scrise de antrenor</li>
+                <li data-t="pp3d">Sesiuni live de grup incluse</li>
+                <li data-t="pp3e">Răspuns prioritar în chat</li>
+              </ul>
+              <button type="button" class="btn" data-notify data-umami-event="notify_ultra"><span data-t="pp3btn">Anunță-mă la lansare</span></button>
+            </div>
+            <div class="plan elite reveal d4">
+            <span class="badge" data-t="pl4tag">LOCURI LIMITATE</span>
+            <h3>Coaching 1:1</h3>
+            <div class="for" data-t="pl4f">Lucrezi direct cu un antrenor acreditat ASFitness. Totul construit pentru tine.</div>
+            <div class="price"><span data-t="pl4p">Personalizat</span><small data-t="pl4ps">după nivel, disponibilitate și ce alegi</small></div>
+            <ul>
+              <li class="plus" data-t="plC">Tot din Ultra Premium, plus:</li>
+              <li data-t="pl4z">Antrenor acreditat ASFitness, dedicat ție</li>
+              <li data-t="pl4a">Program făcut de la zero, doar pentru tine</li>
+              <li data-t="pl4b">2, 3, 4, 5 zile sau 7 din 7</li>
+              <li data-t="pl4c">Nutriție și schemă de suplimente, la alegere</li>
+              <li data-t="pl4d">Apeluri video și verificări săptămânale</li>
+              <li data-t="pl4e">Opțional: vin la tine, 1–3 săptămâni</li>
+            </ul>
+            <button type="button" class="btn primary" data-coach><span data-t="pl4btn">Aplică pentru Coaching 1:1</span></button>
+          </div>
+        </div>
+        <div class="b2b" id="parteneri">
+          <div class="b2b-card reveal d1">
+            <div class="kicker" data-t="b2b1k">Ești antrenor?</div>
+            <h3 data-t="b2b1h">Lucrezi cu imaginea ta, în aplicația ASFitness.</h3>
+            <ul>
+              <li data-t="b2b1a">Numele tău, programele tale, antrenamentele tale.</li>
+              <li data-t="b2b1f">Dashboard de antrenor, pe telefon și pe laptop: toți clienții tăi, starea lor zilnică, programele, meniurile și rapoartele, într-un singur loc.</li>
+              <li data-t="b2b1b"><b>Abonament de antrenor: 199 lei pe an.</b> Primii 10 antrenori acreditați: <b>primul an gratuit</b>. Următorii 15: <b>−50% în primul an</b>.</li>
+              <li data-t="b2b1c">Clienții tăi își plătesc singuri abonamentul în aplicație.</li>
+              <li data-t="b2b1e">Doar antrenori acreditați, cu diplomă: <b>diplomă de antrenor</b> → trimiți antrenamente; <b>diplomă de nutriție</b> → trimiți meniuri; ambele → le trimiți pe amândouă. <b>Lucrezi cu minori?</b> Ne trimiți și certificatul de integritate cerut de lege; fără el nu ai acces la clienții minori.</li>
+              <li data-t="b2b1d">Clienții tăi primesc <b>−20% la Premium</b> cu codul tău (31,99 lei pe lună) și văd meniurile și antrenamentele scrise de tine.</li>
+            </ul>
+            <a class="btn primary" href="https://wa.me/40786775538?text=Salut%21%20Sunt%20antrenor%20%C8%99i%20vreau%20s%C4%83%20lucrez%20cu%20aplica%C8%9Bia%20ASFitness." data-wa-coach data-umami-event="partner_coach" target="_blank" rel="noopener"><span data-t="b2b1btn">Vreau să devin partener</span></a>
+          </div>
+          <div class="b2b-card reveal d2">
+            <div class="kicker" data-t="b2b2k">Ai o sală sau un club?</div>
+            <h3 data-t="b2b2h">Parteneriat ASFitness.</h3>
+            <ul>
+              <li data-t="b2b2a">Clienți noi pentru sala ta, prin aplicație.</li>
+              <li data-t="b2b2b">Aplicația poate face parte din abonamentul sălii.</li>
+              <li data-t="b2b2c">Toți sportivii și antrenorii tăi, pe un singur ecran.</li>
+            </ul>
+            <a class="btn" href="https://wa.me/40786775538?text=Salut%21%20Am%20o%20sal%C4%83%20/%20un%20club%20%C8%99i%20vreau%20un%20parteneriat%20ASFitness." data-wa-gym data-umami-event="partner_gym" target="_blank" rel="noopener"><span data-t="b2b2btn">Hai să vorbim</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="intrebari" style="padding-top: 40px">
+      <div class="wrap">
+        <div class="kicker reveal" data-t="fq_kicker">Întrebări frecvente</div>
+        <h2 class="reveal d1"><span data-t="fq_t1">Tot ce vrei</span> <span class="grad-text" data-t="fq_t2">să știi.</span></h2>
+        <div class="faq">
+          <details class="reveal"><summary data-t="q1">Am nevoie de un ceas WHOOP?</summary><p data-t="a1">Nu. Aplicația merge foarte bine doar cu check-in-ul de dimineață. Dacă ai WHOOP, îl conectezi și somnul, HRV-ul și pulsul în repaus vin singure.</p></details>
+          <details class="reveal"><summary data-t="q2">Pe ce telefoane merge?</summary><p data-t="a2">Pe iPhone, pe Android și în browser, pe laptop. Antrenorii lucrează de obicei de pe laptop, sportivii de pe telefon.</p></details>
+          <details class="reveal"><summary data-t="q3">Este doar pentru fotbaliști?</summary><p data-t="a3">Nu. Avem profil de fotbal, de fitness și sală și un profil Hybrid pentru cine face mai multe sporturi.</p></details>
+          <details class="reveal"><summary data-t="qw">Am nevoie de WHOOP?</summary><p data-t="aw">Nu. ASFitness merge foarte bine și fără. Cu WHOOP primești în plus, automat, somnul, HRV-ul, pulsul în repaus și recovery-ul. Dacă vrei unul, <a href="https://join.whoop.com/ASFitness" target="_blank" rel="noopener sponsored">cu linkul ASFitness</a> primești brățara gratuită + o lună gratis (link de afiliere).</p></details>
+          <details class="reveal"><summary data-t="q4">Datele mele sunt în siguranță?</summary><p data-t="a4">Da. Fiecare sportiv își vede doar datele lui, iar antrenorul vede doar sportivii din echipa lui. Nu vindem date și nu facem reclame cu ele. Detalii în <a href="confidentialitate.html">politica de confidențialitate</a>.</p></details>
+          <details class="reveal"><summary data-t="q5">Pot folosi aplicația cu echipa sau clienții mei?</summary><p data-t="a5">Da. Îți creezi echipa, le dai sportivilor codul echipei și îi vezi pe toți într-un singur ecran. Scrie-ne și te ajutăm să pornești.</p></details>
+          <details class="reveal"><summary data-t="q6">În ce limbi este?</summary><p data-t="a6">Română, engleză, spaniolă și franceză.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" style="padding-top: 40px">
+      <div class="wrap">
+        <div class="cta reveal">
+          <h2 data-t="cta_title">Începe azi. Fii cu 1% mai bun mâine.</h2>
+          <p data-t="cta_p">Intră în aplicație sau scrie-ne și construim împreună planul tău.</p>
+          <div class="btns">
+            <button type="button" class="btn primary" data-quiz><span data-t="cta_app2">Fă primul pas</span></button>
+            <a class="btn" href="https://wa.me/40786775538" target="_blank" rel="noopener"><span data-t="cta_wa">Scrie-ne pe WhatsApp</span></a>
+          </div>
+        </div>
+        <div class="contact">
+          <a class="reveal d1" href="https://instagram.com/asfitness1124" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#C4B5FD" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="1" fill="#C4B5FD" /></svg>
+            <div><b>Instagram</b><small>@asfitness1124</small></div>
+          </a>
+          <a class="reveal d2" href="https://wa.me/40786775538" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="#C4B5FD"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9 0-1.4.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.6-.1 1.2z" /></svg>
+            <div><b>WhatsApp</b><small>+40 786 775 538</small></div>
+          </a>
+          <a class="reveal d3" href="mailto:contact@asfitness.ro">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#A78BFA" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="3" /><path d="m3 6 9 7 9-7" /></svg>
+            <div><b>Email</b><small>contact@asfitness.ro</small></div>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+
+  <div class="quiz" id="quiz" role="dialog" aria-modal="true" aria-label="Fă primul pas">
+    <div class="aurora"><i></i><i></i></div>
+    <div class="qbox">
+      <div class="qtop">
+        <button type="button" class="qicon" id="qback" aria-label="Înapoi" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6" /></svg></button>
+        <div class="qbar"><i id="qfill"></i></div>
+        <button type="button" class="qicon" id="qclose" aria-label="Închide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18" /></svg></button>
+      </div>
+      <div id="qbody"></div>
+    </div>
+  </div>
+
+
+  <div class="quiz" id="coach" role="dialog" aria-modal="true" aria-label="Coaching 1:1">
+    <div class="aurora"><i></i><i></i></div>
+    <div class="qbox">
+      <div class="qtop">
+        <button type="button" class="qicon" id="cback" aria-label="Înapoi" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6" /></svg></button>
+        <div class="qbar"><i id="cfill"></i></div>
+        <button type="button" class="qicon" id="cclose" aria-label="Închide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18" /></svg></button>
+      </div>
+      <div id="cbody"></div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="wrap">
+      <span class="foot-quote" data-t="quote">FIECARE ZI CONTEAZĂ. DO IT NOW.</span>
+      <span>© 2025–2026 ASFitness Performance · <a href="confidentialitate.html" data-t="privacy">Politica de confidențialitate</a> · <a href="termeni.html" data-t="terms">Termeni și condiții</a> · <a href="sterge-cont.html" data-t="delacc">Ștergerea contului</a></span>
+    </div>
+  </footer>
+
+  <script>
+    // RO / EN: textele românești sunt în pagină; aici sunt cele în engleză. Limba aleasă se ține minte.
+    const EN = {
+      terms: 'Terms and conditions',
+      w_k: 'Inside Data · WHOOP',
+      w_h: 'Your sleep, HRV and recovery, <em>straight into your plan.</em>',
+      w_p: 'Connect WHOOP once, and every morning ASFitness reads how long you slept, how recovered you are and how much strain you took on. Your daily recommendation, readiness ring and reports use them automatically.',
+      w_1: 'Sleep',
+      w_2: 'Resting heart rate',
+      w_ct: 'No WHOOP yet?',
+      w_co: '<b>A free band + one month free</b>, with a WHOOP membership, through the ASFitness link.',
+      w_btn: 'Get WHOOP with the ASFitness link',
+      w_n: 'Affiliate link: ASFitness earns a commission, at no extra cost to you. ASFitness works without WHOOP too.',
+      qw: 'Do I need WHOOP?',
+      aw: 'No. ASFitness works great without it. With WHOOP you also get sleep, HRV, resting heart rate and recovery, automatically. If you want one, <a href="https://join.whoop.com/ASFitness" target="_blank" rel="noopener sponsored">with the ASFitness link</a> you get a free band + one month free (affiliate link).',
+      pp_f: '<b>Founders Month · 1–31 January 2027.</b> The first 100 get <b>Premium for 199.99 lei a year</b> or <b>Ultra for 449.99 lei a year</b>, a price kept for as long as you stay subscribed. Reserving is free.',
+      pp1f: 'For anyone who wants to start.',
+      pp1p: 'Free',
+      pp1a: 'Morning check-in and the ASF rings',
+      pp1b: 'Daily recommendation',
+      pp1c: 'Workout log and records',
+      pp1d: 'Food log, nutrition targets, barcode scanner',
+      pp1e: 'Missions, streaks and XP',
+      pp1g: 'WHOOP connected',
+      pp1h: 'Your team and chat with your coach',
+      pp1i: 'ME vs me and your cycle',
+      pp1j: '7-day history',
+      pp1btn: 'Take the first step',
+      pp2tag: 'RECOMMENDED',
+      pp2f: 'For the athlete who wants everything dialled in.',
+      pp2p: '39.99 lei / month',
+      pp2plus: 'Everything in Standard, plus:',
+      pp2a: 'A gym program built for you, with progression',
+      pp2b: 'Muscle Recovery and volume per muscle',
+      pp2c: 'All PDF reports',
+      pp2d: 'ASFitness Chef: recipes and menus from what you have at home',
+      pp2e: 'Injury prevention and the ASF Test',
+      pp2g: 'GPS, match reports and ACWR (football)',
+      pp2h: 'Full history and “Your week”',
+      pp2btn: 'Notify me at launch',
+      pp3f: 'The ASF coach in your pocket.',
+      pp3p: '79.99 lei / month',
+      pp3plus: 'Everything in Premium, plus:',
+      pp3a: 'Chef Ultra: your kitchen, meal prep, “Cook now”',
+      pp3b: 'ASFitness Personal Coach',
+      pp3c: 'Workouts and menus written by your coach',
+      pp3d: 'Live group sessions included',
+      pp3e: 'Priority chat replies',
+      pp3btn: 'Notify me at launch',
+      pp2ps: 'or 349.99 lei a year (−27%)',
+      pp3ps: 'or 699.99 lei a year (−27%)',
+      delacc: 'Delete your account',
+      nav_launch: 'Launch',
+      nx_step: 'Take the first step',
+      nx_pov_btn: 'A day with ASFitness',
+      nx_quiz: 'Take the first step · 1 minute',
+      nx_d: 'DAYS',
+      nx_h: 'HOURS',
+      nx_m: 'MINUTES',
+      nx_s: 'SECONDS',
+      nx_sk: 'ASF scan',
+      nx_sh: 'The app sees <em>all of you</em>.',
+      nx_sp: 'Sleep, muscles, load, nutrition and the menstrual cycle: everything adapts to your body, whether you are a man or a woman.',
+      nx_bm: 'MAN',
+      nx_bf: 'WOMAN',
+      nx_note: 'The numbers are an example. In the app you see your real data.',
+      nx_dk: 'Your journey',
+      nx_dh2: 'From the first step <small>to</small><br />the best you',
+      nx_d1: '<strong>The questionnaire</strong><span>2 minutes: sport, goal, schedule.</span>',
+      nx_d2: '<strong>Your plan</strong><span>Training and meals made for you.</span>',
+      nx_d3: '<strong>Training</strong><span>Every set and rep, saved.</span>',
+      nx_d4: '<strong>Recovery</strong><span>Sleep, WHOOP, pain: know when to push and when to stop.</span>',
+      nx_d5: '<strong>Progress</strong><span>Records, badges, ME vs me.</span>',
+      nx_ghost: 'Your arsenal · Your arsenal',
+      nx_c1: '<h4>Today</h4><div class="st">Check-in · WHOOP · what to do today</div>',
+      nx_c2: '<h4>Training</h4><div class="st">Generated program · RIR · records</div>',
+      nx_c3: '<h4>Nutrition</h4><div class="st">Calories · macros · barcode</div>',
+      nx_c4: '<h4>Chef ASF</h4><div class="st">Recipes · meal prep · list</div>',
+      nx_c5: '<h4>Missions</h4><div class="st">XP · badges · Rookie → Legend</div>',
+      nx_c6: '<h4>Team</h4><div class="st">Coach · chat · leaderboard</div>',
+      nx_hint: 'SCROLL ↓',
+      nx_ph: 'Since <small>July</small> 2025,<br />building athletes<br /><small>better</small> than yesterday',
+      nx_pp: 'ASFitness started in July 2025, with a coach tracking his athletes in Excel. Today it is a complete app, built day by day, for athletes in Romania and everywhere.',
+      nx_ms: 'You do not compare yourself to anyone. You compare yourself to yesterday’s you. Every workout, every meal and every night of sleep makes you a little better.',
+      nav_app: 'The app', nav_who: 'Who it’s for', nav_coaches: 'Coaches & clubs', nav_faq: 'FAQ', nav_contact: 'Contact',
+      hero_new: 'NEW', hero_pill: 'Your week: your progress, ready for Instagram', hero_t1: '', hero_t2: 'THAN YESTERDAY.',
+      hero_lead: 'Training, recovery, nutrition and mindset in one app. For athletes, active people and their coaches.',
+      cta_step: 'Take the first step', cta_min: '· 1 minute', cta_have: 'I already have an account',
+      ch1: 'Readiness 86%', ch1s: 'You’re ready today', ch2: 'New record', ch2s: 'Bench press · 85 kg', ch3: 'Your week: 4/4', ch3s: 'Well done, Andrei!',
+      who_kicker: 'Who it’s for', who_t1: 'One place for', who_t2: 'everything that makes you better.',
+      who_fb: 'Football players', who_fb_p: 'Morning readiness, training load, match-day countdown (MD), GPS and WHOOP data, match reports.',
+      who_fit: 'Fitness & gym', who_fit_p: 'A gym program built for you, progression, records, recovery for every muscle and nutrition for your goal.',
+      who_hy: 'Hybrid', who_hy_p: 'Running, gym, tennis, padel, swimming or football with friends: all your activities in one picture.',
+      who_co: 'Coaches & clubs', who_co_p: 'All your athletes on one screen: who is ready, who is in pain, who needs you today.',
+      st1: 'languages: Romanian, English, Spanish, French', st2: 'exercises explained step by step', st3: 'ASF recipes, adapted to every day', st4: 'types of PDF reports',
+      app_kicker: 'The app', app_t1: 'Every morning,', app_t2: 'you know what to do.',
+      app_lead: 'The app shows how ready you are today, what to train, what to eat and how you progress. No spreadsheets, no guessing.',
+      sh_azi: 'Today: readiness, sleep, HRV', sh_nut: 'Nutrition for your day', sh_chef: 'ASFitness Chef: meals from what you have', sh_mis: 'Missions, streaks and levels',
+      f1: 'Daily readiness', f1p: 'Morning check-in + WHOOP data: sleep, HRV, resting heart rate.',
+      f2: 'Training & program', f2p: 'Your program, sets, weights, records and weekly load.',
+      f3: 'Nutrition & ASFitness Chef', f3p: 'Daily targets, food log, barcode scanning and menus from what’s in your kitchen.',
+      f4: 'Missions & motivation', f4p: 'Streaks, XP, badges and “Your week”, ready to share on Instagram.',
+      f5: 'PDF reports', f5p: 'Daily, weekly, match and nutrition reports, ready to send.',
+      f6: 'Chat & live sessions', f6p: 'Talk directly to your coach and train together, live, from anywhere.',
+      cta_try: 'Take the first step · 1 minute',
+      pil_kicker: 'The 4 ASFitness pillars', pil_t1: 'Performance never comes', pil_t2: 'from just one place.',
+      p1: 'Focus & discipline', p2: 'Strength & power', p3: 'Endurance & work capacity', p4: 'Fuel & recharge',
+      co_kicker: 'For coaches, gyms and clubs', co_t1: 'See your whole team', co_t2: 'at a glance.',
+      co_lead: 'The same app, on your phone or laptop. Your athletes log, you see what matters and act in time.',
+      c1: '<b>Who needs you today:</b> who stopped logging, who missed workouts, who just set a record.',
+      c2: '<b>Programs, menus, live sessions:</b> write them once, your athlete sees and ticks them off.',
+      c3: '<b>Your identity:</b> your teams, your messages, your business name. You stay the coach.',
+      cta_partner: 'I want ASFitness for my team',
+      mk_title: 'WHO NEEDS YOU TODAY', mk1: 'nothing logged for 5 days', mk2: '2 workouts missed', mk3: 'new record · congratulate',
+      soon_kicker: 'Coming soon', soon_t1: 'ASFitness', soon_t2: 'is growing.', soon_tag: 'COMING SOON', soon_tag2: 'COMING SOON', soon_tag3: 'COMING SOON',
+      s1: 'Guides & courses', s1p: 'ASFitness PDF guides and courses on training, nutrition and recovery.',
+      s2: 'ASFitness store', s2p: 'Gear with the ASFitness logo: t-shirts, hoodies, shakers.',
+      s3: 'ASFitness stories', s3p: 'The athletes we work with and their journey, in their own words.',
+      cta_title: 'Start today. Be 1% better tomorrow.', cta_p: 'Open the app or message us and we’ll build your plan together.', cta_app2: 'Take the first step', cta_wa: 'Message us on WhatsApp',
+      how_kicker: 'How it works', how_t1: 'Three steps.', how_t2: 'Every day.',
+      hw1: 'Tell us how you feel', hw1p: 'A morning check-in in under a minute: sleep, energy, soreness. With WHOOP, the data comes in by itself.',
+      hw2: 'Know what to do', hw2p: 'Today’s readiness, workout, meals and recommendation, fitted to you and to today.',
+      hw3: 'Watch yourself grow', hw3p: 'Records, streaks, reports and “Your week”. Your coach sees everything and helps you in time.',
+      fq_kicker: 'FAQ', fq_t1: 'Everything you', fq_t2: 'want to know.',
+      q1: 'Do I need a WHOOP?', a1: 'No. The app works great with just the morning check-in. If you have a WHOOP, connect it and your sleep, HRV and resting heart rate come in automatically.',
+      q2: 'Which phones does it work on?', a2: 'iPhone, Android and in the browser on a laptop. Coaches usually work on a laptop, athletes on their phone.',
+      q3: 'Is it only for football players?', a3: 'No. There are football, fitness & gym, and Hybrid profiles for people who do several sports.',
+      q4: 'Is my data safe?', a4: 'Yes. Each athlete sees only their own data, and a coach sees only the athletes in their team. We don’t sell data or use it for ads. Details in our <a href="confidentialitate.html?lang=en">privacy policy</a>.',
+      q5: 'Can I use the app with my team or clients?', a5: 'Yes. Create your team, give your athletes the team code and see them all on one screen. Message us and we’ll help you get started.',
+      q6: 'Which languages?', a6: 'Romanian, English, Spanish and French.',
+      sy1w: '07:30 · MORNING', sy1: 'How ready are you today?', sy1p: 'A one-minute check-in plus WHOOP data: sleep, HRV, heart rate. The Readiness ring tells you whether to push or recover today.',
+      sy2w: '12:00 · LUNCH', sy2: 'Eat for your day.', sy2p: 'Targets change on their own for training, match or rest days: calories, carbs, protein, water.',
+      sy3w: '19:00 · EVENING', sy3: 'Cook from what you have.', sy3p: 'Tick what’s in your fridge and ASFitness Chef builds your menu and shopping list.',
+      sy4w: '22:00 · BEFORE BED', sy4: 'Better than yesterday.', sy4p: 'Missions, streaks and XP. Watch yourself grow day by day, and your coach sees it all.',
+      nav_price: 'Plans',
+      pr_kicker: 'Plans', pr_t1: 'Choose how far', pr_t2: 'you want to go.', pr_lead: 'Start for free. Move up only when you feel you need it. No hidden costs.',
+      pl1f: 'For anyone who wants to start.', pl1p: 'Free', pl1a: 'Morning check-in and the ASF rings', pl1b: 'Daily recommendation', pl1c: 'Food log and nutrition targets', pl1d: 'Missions, streaks and XP', pl1e: 'Chat with your team’s coach', pl1btn: 'Take the first step',
+      pl2tag: 'RECOMMENDED', pl2f: 'For the athlete who wants everything dialled in.', soon_price: 'Coming soon', soon_price_s: 'price revealed at launch', soon_price2: 'Coming soon', soon_price_s2: 'price revealed at launch',
+      plA: 'Everything in Standard, plus:', pl2a: 'Full ASFitness Chef: menus, recipes, meal prep', pl2b: 'A gym program built for you', pl2c: 'All PDF reports', pl2d: 'Full history, load and ACWR', pl2e: 'WHOOP and “Your week”', notify: 'Notify me at launch', notify2: 'Notify me at launch',
+      pl3f: 'The ASF coach in your pocket.', plB: 'Everything in Premium, plus:', pl3a: 'Workouts written by ASFitness', pl3b: 'Personalised ASFitness menus', pl3c: 'Guided activation and recovery', pl3d: 'Group live sessions included', pl3e: 'Priority chat replies',
+      pl4tag: 'LIMITED SPOTS', pl4f: 'You work directly with an ASFitness-accredited coach. Everything built for you.', pl4z: 'An ASFitness-accredited coach, dedicated to you', pl4p: 'Personalised', pl4ps: 'based on level, availability and your choices',
+      plC: 'Everything in Ultra Premium, plus:', pl4a: 'A program built from scratch, just for you', pl4b: '2, 3, 4, 5 days or 7 out of 7', pl4c: 'Nutrition and a supplement plan, if you want', pl4d: 'Video calls and weekly check-ins', pl4e: 'Optional: I come to you, 1–3 weeks', pl4btn: 'Apply for 1:1 Coaching',
+      b2b1k: 'Are you a coach?', b2b1h: 'Work under your own brand, inside the ASFitness app.',
+      b2b1a: 'Your name, your programs, your workouts.', b2b1b: '<b>Coach subscription: 199 lei a year.</b> The first 10 accredited coaches: <b>first year free</b>. The next 15: <b>−50% in the first year</b>.',
+      b2b1c: 'Your clients pay for their own subscription in the app.', b2b1d: 'Your clients get <b>−20% on Premium</b> with your code (31.99 lei a month) and see the menus and workouts you write.',
+      b2b1e: 'Accredited coaches only, with a diploma: <b>coaching diploma</b> → you send workouts; <b>nutrition diploma</b> → you send menus; both → you send both. <b>Working with minors?</b> You also send us the integrity certificate required by law; without it you cannot access clients under 18.',
+      b2b1f: 'A coach dashboard, on phone and laptop: all your clients, their daily status, programs, menus and reports in one place.',
+      b2b1btn: 'I want to become a partner',
+      b2b2k: 'Do you run a gym or club?', b2b2h: 'ASFitness partnership.', b2b2a: 'New clients for your gym, through the app.', b2b2b: 'The app can be part of your gym membership.', b2b2c: 'All your athletes and coaches on one screen.', b2b2btn: 'Let’s talk',
+      p_hint: 'Tap the logo for another rep',
+      quote: 'EVERY DAY COUNTS. DO IT NOW.', privacy: 'Privacy policy',
+    };
+    const RO = {};
+    document.querySelectorAll('[data-t]').forEach((el) => (RO[el.dataset.t] = el.innerHTML));
+    const TITLES = { ro: document.title, en: 'ASFitness Performance · Better than yesterday' };
+
+    // titlul mare: cuvântul mov se schimbă singur (RO / EN)
+    const WORDS = { ro: ['PUTERNIC', 'RAPID', 'REZISTENT', 'DISCIPLINAT', 'BUN'], en: ['STRONGER', 'FASTER', 'TOUGHER', 'SHARPER', 'BETTER'] };
+    let rotTimer = null;
+    function startRot(l) {
+      const el = document.getElementById('rot');
+      if (!el) return;
+      clearInterval(rotTimer);
+      const words = WORDS[l] || WORDS.ro;
+      // fiecare literă are culoarea ei, din violet spre lavandă (degrade pe cuvânt) și apare cu o mică întârziere
+      const A = [139, 92, 246], B = [221, 214, 254];
+      const col = (k, n) => { const t = n > 1 ? k / (n - 1) : 0; return `rgb(${A.map((a, j) => Math.round(a + (B[j] - a) * t)).join(',')})`; };
+      el.innerHTML = words
+        .map((w, i) => `<span class="w${i === 0 ? ' on' : ''}" aria-hidden="${i !== 0}">${[...w].map((ch, k) => `<span class="c" style="--i:${k};color:${col(k, w.length)}">${ch}</span>`).join('')}</span>`)
+        .join('');
+      const spans = [...el.children];
+      let i = 0;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      rotTimer = setInterval(() => {
+        const prev = spans[i];
+        prev.classList.remove('on'); prev.classList.add('out');
+        setTimeout(() => prev.classList.remove('out'), 900);
+        i = (i + 1) % spans.length;
+        spans[i].classList.add('on'); // noul cuvânt pornește puțin după (întârzierea e în CSS)
+      }, 2800);
+    }
+    function setLang(l) {
+      const d = l === 'en' ? EN : RO;
+      document.querySelectorAll('[data-t]').forEach((el) => { if (d[el.dataset.t] != null) el.innerHTML = d[el.dataset.t]; });
+      document.documentElement.lang = l;
+      document.title = TITLES[l];
+      startRot(l);
+      document.querySelectorAll('.lang button').forEach((b) => b.classList.toggle('on', b.dataset.lang === l));
+      try { localStorage.setItem('asf.lang', l); } catch (e) {}
+    }
+    document.querySelectorAll('.lang button').forEach((b) => b.addEventListener('click', () => { setLang(b.dataset.lang); try { window.umami && window.umami.track('lang', { lang: b.dataset.lang }); } catch (e) {} }));
+    let start = 'ro';
+    try {
+      const q = new URLSearchParams(location.search).get('lang');
+      start = q || localStorage.getItem('asf.lang') || ((navigator.language || 'ro').toLowerCase().startsWith('ro') ? 'ro' : 'en');
+    } catch (e) {}
+    if (start === 'en') setLang('en'); else startRot('ro');
+
+
+    const track = (name, data) => { try { window.umami && window.umami.track(name, data); } catch (e) {} };
+
+    // ===== QUIZ „Fă primul pas” =====
+    // 6 întrebări → profilul tău + 3 sfaturi → aplicația, cu răspunsurile în adresă (pe site nu se salvează nimic).
+    const APP = 'https://asfitness-app.expo.app/';
+    const Q = [
+      { id: 'sport', ro: 'Ce sport faci?', en: 'What’s your sport?', o: [
+        ['fotbal', 'Fotbal', 'Football'], ['fitness', 'Fitness / sală', 'Fitness / gym'], ['hybrid', 'Mai multe sporturi', 'Several sports'] ] },
+      { id: 'goal', ro: 'Ce vrei cel mai mult?', en: 'What do you want most?', o: [
+        ['strength', 'Forță', 'Strength'], ['speed', 'Viteză', 'Speed'], ['cut', 'Să slăbesc', 'Lose fat'], ['mass', 'Masă musculară', 'Build muscle'], ['health', 'Formă generală', 'Overall fitness'] ] },
+      { id: 'days', ro: 'De câte ori te antrenezi pe săptămână?', en: 'How many times a week do you train?', o: [
+        ['2', '1–2 ori', '1–2 times'], ['4', '3–4 ori', '3–4 times'], ['5', '5 sau mai mult', '5 or more'] ] },
+      { id: 'sleep', ro: 'Cât dormi de obicei?', en: 'How much do you usually sleep?', o: [
+        ['5', 'Sub 6 ore', 'Under 6 hours'], ['6', '6–7 ore', '6–7 hours'], ['8', 'Peste 7 ore', 'Over 7 hours'] ] },
+      { id: 'feel', ro: 'Cum te simți de obicei dimineața?', en: 'How do you usually feel in the morning?', o: [
+        ['tired', 'Obosit', 'Tired'], ['ok', 'Ok', 'Okay'], ['great', 'Plin de energie', 'Full of energy'] ] },
+      { id: 'block', ro: 'Ce te oprește cel mai des?', en: 'What holds you back most often?', o: [
+        ['time', 'Timpul', 'Time'], ['motivation', 'Motivația', 'Motivation'], ['plan', 'Nu știu exact ce să fac', 'Not knowing what to do'], ['pain', 'Durerile / accidentările', 'Pain / injuries'] ] },
+    ];
+    const T = {
+      ro: { q: 'ÎNTREBAREA', of: 'DIN', you: 'PROFILUL TĂU ASF', strong: 'Punctul tău forte', work: 'De lucrat', week: 'pe săptămână', go: 'Primește planul complet', redo: 'Refă testul',
+        note: 'Se deschide aplicația ASFitness, cu răspunsurile tale deja completate. Pe site nu salvăm nimic.',
+        sport: { fotbal: 'FOTBALIST', fitness: 'SPORTIV DE SALĂ', hybrid: 'SPORTIV HYBRID' },
+        goal: { strength: 'FORȚĂ', speed: 'VITEZĂ', cut: 'DEFINIRE', mass: 'MASĂ', health: 'FORMĂ' },
+        days: { 2: '1–2 zile', 4: '3–4 zile', 5: '5+ zile' },
+        strongs: { days: 'consecvența', sleep: 'somnul', feel: 'energia', start: 'decizia de a începe' },
+        works: { sleep: 'somnul', time: 'organizarea timpului', motivation: 'motivația zilnică', plan: 'un plan clar', pain: 'recuperarea' },
+        tips: {
+          sleep: 'Țintește 7–9 ore de somn. E cel mai ieftin și mai puternic „supliment” pentru performanță.',
+          time: 'Antrenamente de 30–45 de minute, bine făcute, sunt suficiente ca să progresezi.',
+          motivation: 'Nu aștepta motivația: misiunile, seriile și „Săptămâna ta” te țin în joc și în zilele grele.',
+          plan: 'În aplicație știi în fiecare dimineață exact ce ai de făcut: antrenament, mese, recuperare.',
+          pain: 'Durerea nu se ignoră: o raportezi pe harta corpului din aplicație, iar antrenorul o vede imediat.',
+          strength: 'Forța crește prin progresie: puțin mai greu, săptămână de săptămână, cu tehnică bună.',
+          speed: 'Viteza crește cu sprinturi scurte și pauze complete între ele, când ești odihnit.',
+          cut: 'La slăbit, proteina la fiecare masă te ajută să păstrezi mușchiul.',
+          mass: 'Masa musculară vine din antrenament greu, mâncare suficientă și somn.',
+          health: 'Mișcare zilnică și 2–3 antrenamente de forță pe săptămână: formă pentru toată viața.',
+          tired: 'Fă check-in-ul de dimineață: afli când să tragi tare și când e mai bine să te refaci.',
+          few: 'Două antrenamente făcute bine bat cinci făcute pe jumătate. Constanța câștigă.',
+          many: 'La 5+ antrenamente pe săptămână, recuperarea contează cât antrenamentul.',
+        } },
+      en: { q: 'QUESTION', of: 'OF', you: 'YOUR ASF PROFILE', strong: 'Your strength', work: 'To work on', week: 'a week', go: 'Get your full plan', redo: 'Retake the test',
+        note: 'The ASFitness app opens with your answers already filled in. Nothing is saved on this site.',
+        sport: { fotbal: 'FOOTBALLER', fitness: 'GYM ATHLETE', hybrid: 'HYBRID ATHLETE' },
+        goal: { strength: 'STRENGTH', speed: 'SPEED', cut: 'LEAN', mass: 'MUSCLE', health: 'FITNESS' },
+        days: { 2: '1–2 days', 4: '3–4 days', 5: '5+ days' },
+        strongs: { days: 'consistency', sleep: 'your sleep', feel: 'your energy', start: 'deciding to start' },
+        works: { sleep: 'your sleep', time: 'time management', motivation: 'daily motivation', plan: 'a clear plan', pain: 'recovery' },
+        tips: {
+          sleep: 'Aim for 7–9 hours of sleep. It’s the cheapest and most powerful performance “supplement”.',
+          time: 'Well-done 30–45 minute workouts are enough to keep progressing.',
+          motivation: 'Don’t wait for motivation: missions, streaks and “Your week” keep you going on hard days.',
+          plan: 'In the app you know every morning exactly what to do: training, meals, recovery.',
+          pain: 'Never ignore pain: report it on the body map in the app and your coach sees it right away.',
+          strength: 'Strength grows through progression: a little heavier, week after week, with good technique.',
+          speed: 'Speed grows with short sprints and full rest between them, when you’re fresh.',
+          cut: 'When losing fat, protein at every meal helps you keep your muscle.',
+          mass: 'Muscle comes from hard training, enough food and sleep.',
+          health: 'Daily movement and 2–3 strength sessions a week: fitness for life.',
+          tired: 'Do the morning check-in: you’ll know when to push and when to recover.',
+          few: 'Two workouts done well beat five done halfway. Consistency wins.',
+          many: 'At 5+ workouts a week, recovery matters as much as training.',
+        } },
+    };
+    const quiz = document.getElementById('quiz'), qbody = document.getElementById('qbody'), qfill = document.getElementById('qfill'), qback = document.getElementById('qback');
+    let qi = 0, ans = {};
+    const L = () => (document.documentElement.lang === 'en' ? 'en' : 'ro');
+    function renderQ() {
+      const l = L(), t = T[l];
+      qback.hidden = qi === 0;
+      if (qi >= Q.length) return renderResult();
+      qfill.style.width = `${(qi / Q.length) * 100}%`;
+      const q = Q[qi];
+      qbody.innerHTML = `<div class="qstep"><div class="qnum">${t.q} ${qi + 1} ${t.of} ${Q.length}</div><h3>${q[l]}</h3><div class="qopts">${q.o
+        .map((o, k) => `<button type="button" class="qopt${ans[q.id] === o[0] ? ' sel' : ''}" data-v="${o[0]}"><span class="k">${String.fromCharCode(65 + k)}</span>${l === 'en' ? o[2] : o[1]}</button>`)
+        .join('')}</div></div>`;
+      qbody.querySelectorAll('.qopt').forEach((b) => b.addEventListener('click', () => {
+        ans[q.id] = b.dataset.v;
+        b.classList.add('sel');
+        setTimeout(() => { qi++; renderQ(); }, 220);
+      }));
+    }
+    function renderResult() {
+      const l = L(), t = T[l];
+      qfill.style.width = '100%';
+      const strong = ans.days === '5' ? 'days' : ans.sleep === '8' ? 'sleep' : ans.feel === 'great' ? 'feel' : 'start';
+      const work = ans.sleep === '5' ? 'sleep' : ans.block;
+      const order = [ans.sleep === '5' && 'sleep', ans.block, ans.goal, ans.feel === 'tired' && 'tired', ans.days === '2' ? 'few' : ans.days === '5' ? 'many' : null, 'plan', 'motivation'];
+      const tips = [...new Set(order.filter(Boolean))].filter((k) => t.tips[k]).slice(0, 3);
+      const params = new URLSearchParams({ asf_sport: ans.sport, asf_goal: ans.goal, asf_days: ans.days, asf_sleep: ans.sleep, asf_feel: ans.feel, asf_block: ans.block });
+      qbody.innerHTML = `<div class="qres"><div class="qcard">
+          <div class="lbl">${t.you}</div>
+          <div class="prof chrome">${t.sport[ans.sport]}<br /><span class="grad-text">${t.goal[ans.goal]}</span> · ${t.days[ans.days]}</div>
+          <div class="qpair"><div><small>${t.strong}</small><b>${t.strongs[strong]}</b></div><div><small>${t.work}</small><b>${t.works[work]}</b></div></div>
+          <ul class="qtips">${tips.map((k) => `<li>${t.tips[k]}</li>`).join('')}</ul>
+        </div>
+        <div class="btns"><a class="btn primary big" href="${APP}?${params}" rel="noopener">${t.go} <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
+        <button type="button" class="btn ghost" id="qredo">${t.redo}</button></div>
+        <p class="qnote">${t.note}</p></div>`;
+      document.getElementById('qredo').addEventListener('click', () => { qi = 0; ans = {}; renderQ(); });
+      track('quiz_complete', { sport: ans.sport, goal: ans.goal, days: ans.days });
+      qbody.querySelector('.qres a.btn.primary').addEventListener('click', () => track('quiz_to_app', { sport: ans.sport }));
+    }
+    function openQuiz() { track('quiz_start'); qi = 0; ans = {}; quiz.classList.add('open'); document.body.style.overflow = 'hidden'; renderQ(); }
+    function closeQuiz() { quiz.classList.remove('open'); document.body.style.overflow = ''; }
+    document.querySelectorAll('[data-quiz]').forEach((b) => b.addEventListener('click', openQuiz));
+    document.getElementById('qclose').addEventListener('click', closeQuiz);
+    qback.addEventListener('click', () => { if (qi > 0) { qi--; renderQ(); } });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && quiz.classList.contains('open')) closeQuiz(); });
+    if (location.hash === '#primul-pas') openQuiz();
+
+
+    // ===== LOGO-UL: iese din ecran, apoi o repetare „power snap” (și încă una la fiecare apăsare) =====
+    (() => {
+      const sec = document.getElementById('power'), stage = document.getElementById('pstage');
+      if (!sec) return;
+      // scântei în jurul logo-ului
+      for (let k = 0; k < 18; k++) {
+        const sp = document.createElement('div');
+        sp.className = 'pspark';
+        const a = (k / 18) * Math.PI * 2 + Math.random() * .3, d = 190 + Math.random() * 120;
+        sp.style.setProperty('--x', `${Math.cos(a) * d}px`);
+        sp.style.setProperty('--y', `${Math.sin(a) * d}px`);
+        stage.appendChild(sp);
+      }
+      const calmMode = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let busy = false, first = true;
+      const imgs = [...sec.querySelectorAll('.plogo img')];
+      const show = (k) => imgs.forEach((im, j) => im.classList.toggle('on', j === k));
+      // cadrele repetării (din GIF-ul ASFitness): urcă, ține sus, coboară, revine exact în logo
+      const SEQ = [[1, 450], [2, 450], [3, 900], [4, 450], [5, 750], [0, 0]]; // ca în GIF: 450 · 450 · 900 · 450 · 750 ms
+      const rep = () => {
+        if (busy) return;
+        busy = true;
+        let t = 0;
+        SEQ.forEach(([k, d], n) => {
+          setTimeout(() => {
+            show(k);
+            if (n === 3) { // brațele întinse sus: lumină, val, scântei
+              sec.classList.remove('peak'); void sec.offsetWidth; sec.classList.add('peak');
+              if (first) { sec.classList.add('slam'); first = false; }
+            }
+          }, t);
+          t += d;
+        });
+        setTimeout(() => { sec.classList.remove('peak'); busy = false; }, t + 900);
+      };
+      const go = () => {
+        sec.classList.add('up');
+        if (calmMode) { sec.classList.add('slam'); return; }
+        setTimeout(rep, 1300);
+      };
+      // la prima vedere: se ridică și face o repetare; cât timp rămâi pe ea, încă o repetare la ~6 secunde
+      let seen = false, visible = false;
+      if ('IntersectionObserver' in window) {
+        const o = new IntersectionObserver((es) => es.forEach((e) => {
+          visible = e.isIntersecting;
+          if (visible && !seen) { seen = true; go(); }
+        }), { threshold: 0.35 });
+        o.observe(sec);
+      } else go();
+      if (!calmMode) setInterval(() => { if (visible && seen && !document.hidden) rep(); }, 4600); // ca GIF-ul: 1 s pe logo, apoi repetarea
+      setTimeout(() => { if (!sec.classList.contains('up')) { sec.classList.add('up', 'slam'); } }, 9000); // siguranță
+      stage.addEventListener('click', rep);
+      stage.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); rep(); } });
+    })();
+
+
+    // ===== TELEFONUL CARE SPUNE POVESTEA: derulezi → ecranul și textul se schimbă, telefonul se rotește ușor =====
+    (() => {
+      const sec = document.getElementById('povestea');
+      if (!sec) return;
+      const imgs = [...sec.querySelectorAll('.story-screen img')], steps = [...sec.querySelectorAll('.sstep')], bars = [...sec.querySelectorAll('.sdots b')];
+      const dev = document.getElementById('sdev');
+      const N = steps.length;
+      let cur = 0, ticking = false;
+      const calmS = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const update = () => {
+        ticking = false;
+        const r = sec.getBoundingClientRect();
+        const total = sec.offsetHeight - innerHeight;
+        const p = Math.min(1, Math.max(0, -r.top / (total || 1))); // 0 → 1 de-a lungul secțiunii
+        const idx = Math.min(N - 1, Math.floor(p * N));
+        if (idx !== cur) {
+          imgs.forEach((im, j) => im.classList.toggle('on', j === idx));
+          steps.forEach((st, j) => st.classList.toggle('on', j === idx));
+          cur = idx;
+        }
+        bars.forEach((b, j) => (b.style.transform = `scaleX(${Math.min(1, Math.max(0, p * N - j))})`));
+        if (!calmS) {
+          const t = p * 2 - 1; // -1 → 1
+          dev.style.setProperty('--ry', `${(-14 + 28 * p).toFixed(2)}deg`);
+          dev.style.setProperty('--rx', `${(6 - 4 * Math.abs(t)).toFixed(2)}deg`);
+          dev.style.setProperty('--rz', `${(Math.sin(p * Math.PI * 2) * 1.5).toFixed(2)}deg`);
+        }
+      };
+      window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+      window.addEventListener('resize', update);
+      update();
+    })();
+
+
+    // ===== CANDIDATURA COACHING 1:1: 7 întrebări → rezumat → trimis pe WhatsApp (pe site nu se salvează nimic) =====
+    (() => {
+      const box = document.getElementById('coach');
+      if (!box) return;
+      const body = document.getElementById('cbody'), fill = document.getElementById('cfill'), back = document.getElementById('cback');
+      const CQ = [
+        { id: 'level', ro: 'La ce nivel ești acum?', en: 'What’s your current level?', o: [['beg', 'Încep acum', 'Just starting'], ['mid', 'Intermediar', 'Intermediate'], ['adv', 'Avansat', 'Advanced'], ['pro', 'Sportiv de performanță', 'Performance athlete']] },
+        { id: 'play', ro: 'La ce nivel joci sau concurezi?', en: 'At what level do you play or compete?', o: [['none', 'Nu concurez', 'I don’t compete'], ['amateur', 'Amator', 'Amateur'], ['junior', 'Juniori de performanță', 'Elite youth'], ['semi', 'Semi-profesionist', 'Semi-pro'], ['pro', 'Profesionist', 'Professional']] },
+        { id: 'days', ro: 'Cât de des lucrăm împreună?', en: 'How often do we work together?', o: [['2', '2 zile pe săptămână', '2 days a week'], ['3', '3 zile pe săptămână', '3 days a week'], ['4', '4 zile pe săptămână', '4 days a week'], ['5', '5 zile pe săptămână', '5 days a week'], ['7', '7 din 7', '7 out of 7']] },
+        { id: 'nutrition', ro: 'Vrei și nutriție personalizată?', en: 'Do you want personalised nutrition?', o: [['yes', 'Da, cu plan de nutriție', 'Yes, with a nutrition plan'], ['no', 'Nu, doar antrenament', 'No, training only']] },
+        { id: 'supps', ro: 'Vrei și o schemă de suplimente?', en: 'Do you want a supplement plan?', o: [['yes', 'Da', 'Yes'], ['no', 'Nu', 'No']] },
+        { id: 'onsite', ro: 'Vrei să vin la tine?', en: 'Do you want me to come to you?', note: { ro: 'Transportul, cazarea și masa sunt suportate de client, plus o sumă pentru fiecare săptămână de lucru.', en: 'Travel, accommodation and meals are covered by the client, plus a fee for each week of work.' },
+          o: [['online', 'Nu, lucrăm online', 'No, we work online'], ['1', 'Da, 1 săptămână', 'Yes, 1 week'], ['2', 'Da, 2 săptămâni', 'Yes, 2 weeks'], ['3', 'Da, 3 săptămâni', 'Yes, 3 weeks']] },
+        { id: 'call', ro: 'Cum vrei să facem cunoștință?', en: 'How do you want to get to know each other?', o: [['video', 'Apel video', 'Video call'], ['written', 'Câteva întrebări în scris', 'A few questions in writing']] },
+      ];
+      const TX = {
+        ro: { q: 'ÎNTREBAREA', of: 'DIN', title: 'CEREREA TA DE COACHING 1:1', send: 'Trimite cererea pe WhatsApp', mail: 'sau pe email', redo: 'Schimbă răspunsurile',
+          price: 'Cererea ajunge la un antrenor acreditat ASFitness. Prețul îl primești personalizat, după ce discutăm. Pe site nu salvăm nimic: cererea pleacă doar când apeși pe buton.', hello: 'Salut! Vreau să aplic pentru Coaching 1:1 ASFitness.' },
+        en: { q: 'QUESTION', of: 'OF', title: 'YOUR 1:1 COACHING REQUEST', send: 'Send the request on WhatsApp', mail: 'or by email', redo: 'Change answers',
+          price: 'Your request goes to an ASFitness-accredited coach. You get a personalised price after we talk. Nothing is saved on this site: the request is sent only when you tap the button.', hello: 'Hi! I want to apply for ASFitness 1:1 Coaching.' },
+      };
+      let ci = 0, ca = {};
+      const lang = () => (document.documentElement.lang === 'en' ? 'en' : 'ro');
+      const label = (q, v, l) => { const o = q.o.find((x) => x[0] === v); return o ? (l === 'en' ? o[2] : o[1]) : ''; };
+      function render() {
+        const l = lang(), t = TX[l];
+        back.hidden = ci === 0;
+        if (ci >= CQ.length) return summary();
+        fill.style.width = `${(ci / CQ.length) * 100}%`;
+        const q = CQ[ci];
+        body.innerHTML = `<div class="qstep"><div class="qnum">${t.q} ${ci + 1} ${t.of} ${CQ.length}</div><h3>${q[l]}</h3>${q.note ? `<p class="qnote" style="margin:-12px 0 20px">${q.note[l]}</p>` : ''}<div class="qopts">${q.o
+          .map((o, k) => `<button type="button" class="qopt${ca[q.id] === o[0] ? ' sel' : ''}" data-v="${o[0]}"><span class="k">${String.fromCharCode(65 + k)}</span>${l === 'en' ? o[2] : o[1]}</button>`)
+          .join('')}</div></div>`;
+        body.querySelectorAll('.qopt').forEach((b) => b.addEventListener('click', () => { ca[q.id] = b.dataset.v; b.classList.add('sel'); setTimeout(() => { ci++; render(); }, 220); }));
+      }
+      function summary() {
+        const l = lang(), t = TX[l];
+        fill.style.width = '100%';
+        const rows = CQ.map((q) => [q[l], label(q, ca[q.id], l)]);
+        const text = [t.hello, '', ...rows.map(([k, v]) => `• ${k} ${v}`)].join('\n');
+        body.innerHTML = `<div class="qres"><div class="qcard"><div class="lbl">${t.title}</div>
+          <ul class="qtips" style="margin-top:16px">${rows.map(([k, v]) => `<li><span><span style="color:var(--muted)">${k}</span><br /><b style="color:#fff">${v}</b></span></li>`).join('')}</ul></div>
+          <div class="btns"><a class="btn primary big" target="_blank" rel="noopener" href="https://wa.me/40786775538?text=${encodeURIComponent(text)}">${t.send}</a>
+          <a class="btn ghost" href="mailto:contact@asfitness.ro?subject=${encodeURIComponent('Coaching 1:1')}&body=${encodeURIComponent(text)}">${t.mail}</a>
+          <button type="button" class="btn ghost" id="credo">${t.redo}</button></div>
+          <p class="qnote">${t.price}</p></div>`;
+        document.getElementById('credo').addEventListener('click', () => { ci = 0; render(); });
+        track('coaching_complete', { level: ca.level, days: ca.days, onsite: ca.onsite });
+        body.querySelectorAll('.qres a.btn').forEach((a) => a.addEventListener('click', () => track('coaching_send', { via: a.href.startsWith('mailto') ? 'email' : 'whatsapp' })));
+      }
+      const open = () => { track('coaching_start'); ci = 0; ca = {}; box.classList.add('open'); document.body.style.overflow = 'hidden'; render(); };
+      const close = () => { box.classList.remove('open'); document.body.style.overflow = ''; };
+      document.querySelectorAll('[data-coach]').forEach((b) => b.addEventListener('click', open));
+      document.getElementById('cclose').addEventListener('click', close);
+      back.addEventListener('click', () => { if (ci > 0) { ci--; render(); } });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && box.classList.contains('open')) close(); });
+      if (location.hash === '#coaching') open();
+    })();
+
+    // linkurile scurte (ex. asfitness.ro/antrenori → #parteneri): coborâm sigur la secțiune, după ce s-a așezat pagina
+    window.addEventListener('load', () => {
+      const id = location.hash.slice(1);
+      if (!id || id === 'primul-pas' || id === 'coaching') return;
+      const el = document.getElementById(id);
+      if (el) setTimeout(() => { el.querySelectorAll('.reveal').forEach((r) => r.classList.add('in')); window.scrollTo({ top: el.getBoundingClientRect().top + scrollY - 90, behavior: 'instant' }); }, 250);
+    });
+
+    // bara de sus capătă fundal după ce derulezi
+    const hdr = document.getElementById('hdr');
+    const onScroll = () => hdr.classList.toggle('scrolled', window.scrollY > 20);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+
+    // linia de progres de sus
+    const prog = document.getElementById('prog');
+    const onProg = () => { const h = document.documentElement.scrollHeight - innerHeight; prog.style.transform = `scaleX(${h > 0 ? scrollY / h : 0})`; };
+    window.addEventListener('scroll', onProg, { passive: true });
+    onProg();
+    const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // elementele apar când ajung pe ecran; cifrele cresc de la 0
+    const countUp = (el) => {
+      const end = +el.dataset.count, suf = el.dataset.suffix || '';
+      if (calm) return;
+      const t0 = performance.now(), dur = 1400;
+      const step = (t) => { const p = Math.min(1, (t - t0) / dur); el.textContent = Math.round(end * (1 - Math.pow(1 - p, 3))) + (p === 1 ? suf : ''); if (p < 1) requestAnimationFrame(step); };
+      requestAnimationFrame(step);
+      setTimeout(() => (el.textContent = end + suf), dur + 600); // cifra finală sigur, și dacă animația a fost oprită
+    };
+    const io = 'IntersectionObserver' in window ? new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        e.target.classList.add('in');
+        if (e.target.matches('[data-count]')) countUp(e.target);
+        e.target.querySelectorAll('[data-count]').forEach(countUp);
+        io.unobserve(e.target);
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' }) : null;
+    document.querySelectorAll('.reveal').forEach((el) => (io ? io.observe(el) : el.classList.add('in')));
+    // siguranță: ce e deja pe ecran apare imediat; dacă browserul nu anunță derularea, după 4 s apare tot
+    requestAnimationFrame(() => document.querySelectorAll('.reveal').forEach((el) => { if (el.getBoundingClientRect().top < innerHeight) el.classList.add('in'); }));
+    setTimeout(() => { if (!document.querySelector('.reveal.in')) document.querySelectorAll('.reveal').forEach((el) => el.classList.add('in')); }, 4000);
+
+    // lumina care urmărește mouse-ul pe carduri
+    document.querySelectorAll('.card').forEach((c) => c.addEventListener('pointermove', (e) => {
+      const r = c.getBoundingClientRect();
+      c.style.setProperty('--mx', `${e.clientX - r.left}px`);
+      c.style.setProperty('--my', `${e.clientY - r.top}px`);
+    }));
+
+    // telefonul din primul ecran se înclină ușor după mouse (doar pe calculator)
+    const dev = document.getElementById('device');
+    if (dev && !calm && window.matchMedia('(pointer: fine)').matches) {
+      window.addEventListener('pointermove', (e) => {
+        const x = (e.clientX / innerWidth - 0.5) * 14, y = (e.clientY / innerHeight - 0.5) * -10;
+        dev.style.transform = `perspective(900px) rotateY(${x}deg) rotateX(${y}deg)`;
+      }, { passive: true });
+    }
+  </script>
+  <script src="lab/scan.js"></script>
+<script>
+(() => {
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // ===== 1. ÎNCĂRCARE =====
+  const loader = document.getElementById('loader'), bar = document.getElementById('ldbar'), pctEl = document.getElementById('ldpct');
+  let p = 0, loaded = false, t0 = performance.now();
+  addEventListener('load', () => { loaded = true; });
+  const tick = () => {
+    const el = performance.now() - t0;
+    const target = (loaded && el > 1300) || el > 3500 ? 100 : Math.min(90, el / 18);
+    p += (target - p) * .12 + (target > p ? .3 : 0); p = Math.min(p, target);
+    bar.style.width = p + '%'; pctEl.textContent = Math.round(p) + '%';
+    loader.querySelector('img').style.filter = `grayscale(${1 - p / 100}) brightness(${.55 + p / 220})`;
+    if (p >= 99.5) { setTimeout(() => { loader.classList.add('gone'); document.body.classList.remove('lock'); window.__shatter && window.__shatter(); }, 250); return; }
+    setTimeout(tick, 16);
+  };
+  if (calm) { loader.remove(); document.body.classList.remove('lock'); document.getElementById('launch').classList.add('revealed'); } else tick();
+
+  const SB = 'https://vrrnqkgukcdnykeobglj.supabase.co', SBK = 'sb_publishable_hi4OatsEILAoiIBSQzpNjg_jQbj4dUq';
+  // ===== 2. NUMĂRĂTOAREA PE ETAPE (decizia lui Ștefan, 20 nov 2026) =====
+  //   până la 1 ian 2027 · „pre”      → numără până la deschiderea Lunii Fondatorilor; butonul = „Anunță-mă” (lista)
+  //   1 – 31 ian 2027     · „founders” → numără până la lansare (1 feb); butonul = „Rezervă-ți locul de fondator” (100 de locuri)
+  //   din 1 feb 2027      · „live”     → „AM LANSAT” + „Descarcă aplicația”
+  const JAN1 = Date.parse('2027-01-01T00:00:00+02:00'), FEB1 = Date.parse('2027-02-01T00:00:00+02:00');
+  // ?faza=founders / ?faza=live = previzualizare (doar aspectul; serverul acceptă rezervări numai în ianuarie)
+  const FORCED = ['pre', 'founders', 'live'].includes(new URLSearchParams(location.search).get('faza')) ? new URLSearchParams(location.search).get('faza') : null;
+  const phaseNow = () => FORCED || (Date.now() < JAN1 ? 'pre' : Date.now() < FEB1 ? 'founders' : 'live');
+  let PHASE = phaseNow(), spots = null;
+  const PT = {
+    ro: {
+      pre: { kick: 'LUNA FONDATORILOR · 01.01.2027', l1: 'Pe <b>1 ianuarie 2027</b> se deschid <b>100 de locuri de fondator</b>: cel mai mic preț, păstrat cât timp ai abonamentul. Aplicația se lansează pe <b>1 februarie 2027</b>.', lm: '<b>1 ianuarie</b>: 100 de locuri de fondator · <b>1 februarie</b>: lansarea.', l2: 'De ce 1 ianuarie? E ziua în care toată lumea promite că se schimbă. <b>Noi îți dăm cu ce.</b>', notify: 'Anunță-mă', dh: 'Fii primul.', dp: 'Îți scriem pe 1 ianuarie, când se deschid cele 100 de locuri de fondator, și pe 1 februarie, la lansare. Fără spam.', go: 'Anunță-mă' },
+      founders: { kick: 'LANSARE · 01.02.2027 · 00:00', l1: '<b>Locurile de fondator sunt deschise.</b> Prețul de fondator rămâne al tău cât timp ai abonamentul. Rezervarea e gratuită.', lm: '<b>Mai sunt {n} din 100</b> de locuri de fondator.', l2: '<b>Mai sunt {n} din 100 de locuri.</b> Plătești doar după lansare, dacă vrei.', notify: 'Rezervă-ți locul de fondator', dh: 'Loc de fondator', dp: 'Rezervarea e gratuită. Pe 1 februarie primești linkul și ai 7 zile să-ți activezi prețul de fondator.', go: 'Rezervă locul' },
+      live: { kick: '', l1: '<b>ASFitness e live:</b> antrenament, nutriție, refacere și mindset, într-o singură aplicație.', lm: '<b>ASFitness e live.</b>', l2: 'Promisiune ținută. <b>Acum e rândul tău să-ți ții promisiunea față de tine.</b>', notify: 'Descarcă aplicația', dh: '', dp: '', go: '' },
+      common: { dsm: 'Folosim adresa doar pentru aceste emailuri. Poți cere oricând ștergerea la contact@asfitness.ro.', no: 'Mai târziu', ph: 'adresa ta de email', done: 'AM LANSAT', app: 'Descarcă aplicația' },
+    },
+    en: {
+      pre: { kick: 'FOUNDERS MONTH · 01.01.2027', l1: 'On <b>1 January 2027</b> we open <b>100 founder spots</b>: the lowest price, kept for as long as you stay subscribed. The app launches on <b>1 February 2027</b>.', lm: '<b>1 January</b>: 100 founder spots · <b>1 February</b>: launch.', l2: 'Why 1 January? It is the day everyone promises to change. <b>We give you the tools.</b>', notify: 'Notify me', dh: 'Be the first.', dp: 'We will email you on 1 January, when the 100 founder spots open, and on 1 February, at launch. No spam.', go: 'Notify me' },
+      founders: { kick: 'LAUNCH · 01.02.2027 · 00:00', l1: '<b>Founder spots are open.</b> Your founder price stays yours for as long as you stay subscribed. Reserving is free.', lm: '<b>{n} of 100</b> founder spots left.', l2: '<b>{n} of 100 spots left.</b> You only pay after launch, if you want.', notify: 'Reserve your founder spot', dh: 'Founder spot', dp: 'Reserving is free. On 1 February you get the link and have 7 days to activate your founder price.', go: 'Reserve my spot' },
+      live: { kick: '', l1: '<b>ASFitness is live:</b> training, nutrition, recovery and mindset, in one app.', lm: '<b>ASFitness is live.</b>', l2: 'Promise kept. <b>Now it’s your turn to keep the promise you made to yourself.</b>', notify: 'Get the app', dh: '', dp: '', go: '' },
+      common: { dsm: 'We only use your address for these emails. You can ask us to delete it at contact@asfitness.ro.', no: 'Later', ph: 'your email address', done: 'WE ARE LIVE', app: 'Get the app' },
+    },
+  };
+  const L = () => (document.documentElement.lang === 'en' ? 'en' : 'ro');
+  const $ = (id) => document.getElementById(id);
+  function applyPhase() {
+    const d = PT[L()], c = d.common, p = d[PHASE];
+    const n = spots == null ? '100' : String(spots);
+    const fill = (x) => x.replace('{n}', n);
+    $('ph_kick').innerHTML = p.kick; $('ph_l1').innerHTML = fill(p.l1); $('ph_lm').innerHTML = fill(p.lm); $('ph_l2').innerHTML = fill(p.l2);
+    $('ph_notify').textContent = PHASE === 'live' ? c.app : p.notify;
+    document.querySelectorAll('.plan [data-notify] span').forEach((x) => (x.textContent = PHASE === 'live' ? c.app : p.notify));
+    $('ph_dh').textContent = p.dh; $('ph_dp').textContent = p.dp; $('ph_go').textContent = p.go;
+    $('ph_dsm').textContent = c.dsm; $('ph_no').textContent = c.no; $('ph_in').placeholder = c.ph; $('ph_done').textContent = c.done;
+    if (PHASE === 'founders' && spots === 0) { $('ph_notify').textContent = L() === 'en' ? 'Founder spots are full' : 'Locurile de fondator s-au ocupat'; }
+  }
+  async function loadSpots() {
+    if (PHASE !== 'founders') return;
+    try {
+      const r = await fetch(SB + '/rest/v1/rpc/founder_spots_left', { method: 'POST', headers: { apikey: SBK, 'Content-Type': 'application/json' }, body: '{}' });
+      if (r.ok) { spots = Number(await r.json()); applyPhase(); }
+    } catch (err) { /* fără internet: rămâne textul fără număr */ }
+  }
+  document.querySelectorAll('[data-lang]').forEach((b) => b.addEventListener('click', () => setTimeout(applyPhase, 0)));
+  const pad = (n) => String(n).padStart(2, '0');
+  const els = ['cd', 'ch', 'cm', 'cs'].map((id) => document.getElementById(id));
+  const launch = document.getElementById('launch');
+  function clock() {
+    const ph = phaseNow();
+    if (ph !== PHASE) { PHASE = ph; spots = null; applyPhase(); loadSpots(); }
+    if (PHASE === 'live') { launch.classList.add('launched'); return; }
+    let s = Math.max(0, Math.floor(((PHASE === 'pre' ? JAN1 : FEB1) - Date.now()) / 1000));
+    const d = Math.floor(s / 86400); s %= 86400;
+    const v = [d, Math.floor(s / 3600), Math.floor((s % 3600) / 60), s % 60];
+    els.forEach((e, i) => { const t = pad(v[i]); if (e.textContent !== t) e.textContent = t; });
+    setTimeout(clock, 1000 - (Date.now() % 1000));
+  }
+
+  // ===== LOGO-UL SE SPARGE ȘI APARE CRONOMETRUL =====
+  // Variante: ?v=logo (implicit) sau ?v=2026 („2026” se sparge, vine 2027)
+  const MODE = new URLSearchParams(location.search).get('v') === '2026' ? '2026' : 'logo';
+  const stk = document.getElementById('stk'), cvs = document.getElementById('shatter'), g = cvs.getContext('2d');
+  const flash = document.getElementById('flash');
+  let W = 0, H = 0, DPR = Math.min(devicePixelRatio || 1, 2), src = null, S = 0;
+  function fit() {
+    W = stk.clientWidth; H = stk.clientHeight;
+    cvs.width = W * DPR; cvs.height = H * DPR; cvs.style.width = W + 'px'; cvs.style.height = H + 'px';
+    g.setTransform(DPR, 0, 0, DPR, 0, 0);
+    S = W < 760 ? W * .74 : Math.min(W * .36, H * .62);
+  }
+  fit(); addEventListener('resize', () => { fit(); if (state === 'idle') drawWhole(); });
+
+  // sursa: logo-ul ASF sau „2026” metalic
+  function makeSource() {
+    return new Promise((res) => {
+      if (MODE === 'logo') { const im = new Image(); im.onload = () => res(im); im.src = 'img/rep/f1.webp'; return; }
+      document.fonts.load('900 200px "Barlow Condensed"').then(() => {
+        const c = document.createElement('canvas'); c.width = 1000; c.height = 1000; const x = c.getContext('2d');
+        x.font = '900 520px "Barlow Condensed"'; x.textAlign = 'center'; x.textBaseline = 'middle';
+        const gr = x.createLinearGradient(0, 250, 0, 750); gr.addColorStop(0, '#ffffff'); gr.addColorStop(.5, '#C4B5FD'); gr.addColorStop(1, '#6D28D9');
+        x.fillStyle = gr; x.shadowColor = 'rgba(124,58,237,.8)'; x.shadowBlur = 40; x.fillText('2026', 500, 520);
+        res(c);
+      });
+    });
+  }
+
+  // ===== GEAMUL: 3 lovituri care crapă logo-ul, apoi spargerea cu încetinitorul =====
+  let shards = [], rays = [], rings = [], branches = [], dust = [], state = 'idle', st0 = 0, cx = 0, cy = 0;
+  const R = (a, b) => a + Math.random() * (b - a);
+  const RING = [0, .06, .14, .25, .38, .53, .72, .98];
+  const STAGES = [ // [secunda, până la ce inel ajung crăpăturile]
+    [0.00, 2], [0.75, 4], [1.45, 7],
+  ];
+  const SHATTER_AT = 2.15, FLY = 2.9;
+  function buildShards() {
+    cx = W / 2 + S * .04; cy = H * .47 - S * .06;
+    const n = 16, angles = [];
+    for (let i = 0; i < n; i++) angles.push((i / n) * Math.PI * 2 + R(-.16, .16));
+    const P = angles.map((a) => RING.map((r, j) => {
+      const rr = j === 0 ? 0 : S * r * R(.84, 1.16), aa = a + (j ? R(-.1, .1) : 0);
+      return [cx + Math.cos(aa) * rr, cy + Math.sin(aa) * rr];
+    }));
+    // mijlocul fiecărei muchii de inel, împins puțin: crăpăturile circulare nu sunt drepte
+    const M = P.map((ray, i) => ray.map((p, j) => {
+      const q = P[(i + 1) % n][j]; const mx = (p[0] + q[0]) / 2, my = (p[1] + q[1]) / 2;
+      const dx = mx - cx, dy = my - cy, d = Math.hypot(dx, dy) || 1, push = R(-.06, .1) * S * RING[j];
+      return [mx + dx / d * push, my + dy / d * push];
+    }));
+    rays = P; rings = M; shards = []; branches = []; dust = [];
+    for (let i = 0; i < n; i++) {
+      const k = (i + 1) % n;
+      for (let j = 0; j < RING.length - 1; j++) {
+        const poly = j === 0 ? [P[i][0], P[i][1], M[i][1], P[k][1]] : [P[i][j], P[i][j + 1], M[i][j + 1], P[k][j + 1], P[k][j], M[i][j]];
+        const mx = poly.reduce((s, p) => s + p[0], 0) / poly.length, my = poly.reduce((s, p) => s + p[1], 0) / poly.length;
+        const dx = mx - cx, dy = my - cy, d = Math.hypot(dx, dy) || 1;
+        const sp = S * R(.5, 1.25) * (1.25 - j * .1);
+        shards.push({ poly, mx, my, vx: dx / d * sp + R(-50, 50), vy: dy / d * sp + R(-80, 10), rot: R(-3.5, 3.5), z: R(.3, 1.7),
+          flip: R(2, 7), ph: R(0, 6.28), tint: R(0, 1), delay: j * .03 + R(0, .05) });
+        // ramificații mici din crăpături (apar la ultima lovitură)
+        if (j > 1 && Math.random() < .45) {
+          const a = P[i][j], b2 = P[i][j + 1], t = R(.3, .7), bx = a[0] + (b2[0] - a[0]) * t, by = a[1] + (b2[1] - a[1]) * t;
+          const ang = Math.atan2(b2[1] - a[1], b2[0] - a[0]) + (Math.random() < .5 ? -1 : 1) * R(.5, 1.1), L = S * R(.03, .09);
+          branches.push([[bx, by], [bx + Math.cos(ang) * L * .55 + R(-3, 3), by + Math.sin(ang) * L * .55 + R(-3, 3)], [bx + Math.cos(ang) * L, by + Math.sin(ang) * L]]);
+        }
+      }
+    }
+    for (let i = 0; i < 160; i++) { const a = R(0, 6.28), sp = S * R(.4, 2.2); dust.push({ a, sp, sz: R(.6, 2.4), life: R(.6, 1.6), dl: R(0, .15) }); }
+  }
+  const box = () => [W / 2 - S / 2, H * .47 - S / 2, S, S];
+  const ease = (x) => 1 - Math.pow(1 - x, 3);
+
+  // o crăpătură: umbră închisă dedesubt + linie albă subțiată spre capăt (ca refracția în sticlă)
+  function crackLine(pts, w0, w1, amt = 1) {
+    const segs = pts.length - 1, upto = segs * amt;
+    for (let s2 = 0; s2 < segs && s2 < upto; s2++) {
+      const f = Math.min(1, upto - s2), a = pts[s2], b = pts[s2 + 1];
+      const ex = a[0] + (b[0] - a[0]) * f, ey = a[1] + (b[1] - a[1]) * f;
+      const w = w0 + (w1 - w0) * (s2 / Math.max(1, segs - 1));
+      g.strokeStyle = 'rgba(8,2,22,.55)'; g.lineWidth = w + 1.6;
+      g.beginPath(); g.moveTo(a[0] + .8, a[1] + .8); g.lineTo(ex + .8, ey + .8); g.stroke();
+      g.strokeStyle = 'rgba(255,255,255,.95)'; g.lineWidth = w;
+      g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(ex, ey); g.stroke();
+    }
+  }
+  function drawWhole(t = -1, sheen = -1) {
+    g.clearRect(0, 0, W, H);
+    if (!src) return;
+    const [x, y, w, h] = box();
+    g.save(); g.shadowColor = 'rgba(124,58,237,.55)'; g.shadowBlur = 60; g.drawImage(src, x, y, w, h); g.restore();
+    g.save(); g.beginPath(); g.arc(W / 2, H * .47, S * .5, 0, Math.PI * 2); g.clip();
+    if (sheen >= 0) { // o lumină trece peste logo, ca peste un geam
+      const sx = x - w * .6 + sheen * w * 2.2, gr = g.createLinearGradient(sx, y, sx + w * .35, y + h);
+      gr.addColorStop(0, 'rgba(255,255,255,0)'); gr.addColorStop(.5, 'rgba(255,255,255,.28)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
+      g.fillStyle = gr; g.fillRect(x, y, w, h);
+    }
+    if (t >= 0) {
+      g.lineCap = 'round'; g.lineJoin = 'round'; g.shadowColor = 'rgba(196,181,253,.9)'; g.shadowBlur = 6;
+      STAGES.forEach(([ts, upto], si) => {
+        if (t < ts) return;
+        const prev = si ? STAGES[si - 1][1] : 0, grow = ease(Math.min(1, (t - ts) / .22));
+        // razele cresc de la inelul anterior la cel nou
+        rays.forEach((ray) => {
+          const pts = ray.slice(prev, upto + 1);
+          crackLine(pts, 2.6 - prev * .32, Math.max(.5, 2.4 - upto * .3), grow);
+        });
+        // inelele (crăpăturile circulare) dintre raze
+        for (let j = Math.max(1, prev); j < upto; j++) rays.forEach((ray, i) => {
+          if ((i + j) % 3 === 0 && j > 3) return; // unele inele lipsesc, ca în realitate
+          const q = rays[(i + 1) % rays.length][j];
+          crackLine([ray[j], rings[i][j], q], Math.max(.5, 1.6 - j * .18), Math.max(.4, 1.3 - j * .18), grow);
+        });
+        if (si === 2) branches.forEach((br) => crackLine(br, .9, .4, grow));
+      });
+      // punctul de impact: sticlă pisată, albă
+      const k = Math.min(1, t / .2), ri = S * (.035 + .02 * (t > .75) + .02 * (t > 1.45));
+      const gr = g.createRadialGradient(cx, cy, 0, cx, cy, ri * 2.2);
+      gr.addColorStop(0, `rgba(255,255,255,${.95 * k})`); gr.addColorStop(.45, `rgba(237,233,254,${.55 * k})`); gr.addColorStop(1, 'rgba(237,233,254,0)');
+      g.shadowBlur = 0; g.fillStyle = gr; g.beginPath(); g.arc(cx, cy, ri * 2.2, 0, Math.PI * 2); g.fill();
+    }
+    g.restore();
+  }
+  function hit(strong) {
+    stk.classList.remove('shake'); void stk.offsetWidth; stk.classList.add('shake');
+    if (strong) { flash.classList.remove('go'); void flash.offsetWidth; flash.classList.add('go'); }
+  }
+  let lastStage = -1;
+  function frame(now) {
+    const t = (now - st0) / 1000;
+    if (state === 'sheen') {
+      drawWhole(-1, Math.min(1, t / .9));
+      if (t > 1.05) { state = 'crack'; st0 = now; lastStage = -1; }
+      requestAnimationFrame(frame); return;
+    }
+    if (state === 'crack') {
+      const si = STAGES.reduce((acc, [ts], i) => (t >= ts ? i : acc), -1);
+      if (si !== lastStage) { lastStage = si; hit(false); }
+      drawWhole(t);
+      if (t > SHATTER_AT) { state = 'fly'; st0 = now; hit(true); launch.classList.add('revealed'); }
+      requestAnimationFrame(frame); return;
+    }
+    if (state === 'fly') {
+      g.clearRect(0, 0, W, H);
+      const [x, y, w, h] = box();
+      // încetinitor la început, apoi accelerează
+      const warp = (u) => (u < .45 ? u * .28 : .126 + (u - .45) * 1.05);
+      let alive = false;
+      for (const s2 of shards) {
+        const tt = warp(Math.max(0, t - s2.delay));
+        const al = Math.max(0, 1 - tt / 1.5);
+        if (al <= 0) continue; alive = true;
+        const sc = 1 + tt * s2.z * 1.5, fx = Math.cos(s2.ph + tt * s2.flip), fxa = Math.max(.12, Math.abs(fx));
+        g.save();
+        g.globalAlpha = al;
+        g.translate(s2.mx + s2.vx * tt, s2.my + s2.vy * tt + 300 * tt * tt);
+        g.rotate(s2.rot * tt); g.scale(sc * fxa, sc);
+        g.translate(-s2.mx, -s2.my);
+        g.beginPath(); s2.poly.forEach((p, i) => (i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1]))); g.closePath();
+        g.save(); g.clip(); g.drawImage(src, x, y, w, h);
+        // reflexia sticlei când cioburile se întorc
+        g.fillStyle = `rgba(${s2.tint > .5 ? '237,233,254' : '196,181,253'},${(1 - fxa) * .38 + .04})`; g.fill();
+        g.restore();
+        g.strokeStyle = 'rgba(255,255,255,.8)'; g.lineWidth = 1.2 / sc; g.stroke();
+        g.restore();
+      }
+      // praf de sticlă
+      dust.forEach((d) => {
+        const tt = warp(Math.max(0, t - d.dl)), al = Math.max(0, 1 - tt / d.life);
+        if (al <= 0) return; alive = true;
+        g.fillStyle = `rgba(237,233,254,${al})`;
+        g.fillRect(cx + Math.cos(d.a) * d.sp * tt, cy + Math.sin(d.a) * d.sp * tt + 200 * tt * tt, d.sz, d.sz);
+      });
+      if (alive && t < FLY + .6) requestAnimationFrame(frame); else { state = 'done'; g.clearRect(0, 0, W, H); }
+    }
+  }
+  function shatter() {
+    if (!src || state === 'sheen' || state === 'crack' || state === 'fly') return;
+    buildShards(); state = 'sheen'; st0 = performance.now(); requestAnimationFrame(frame);
+  }
+  makeSource().then((im) => {
+    src = im; drawWhole();
+    if (calm) { g.clearRect(0, 0, W, H); launch.classList.add('revealed'); return; }
+    window.__shatter = () => setTimeout(shatter, 700);
+    if (loader.classList.contains('gone')) window.__shatter();
+  });
+  // apasă pe cronometru: logo-ul revine și se sparge din nou
+  document.getElementById('clock').addEventListener('click', () => {
+    if (state !== 'done') return;
+    launch.classList.remove('revealed'); state = 'idle'; drawWhole(); setTimeout(shatter, 900);
+  });
+
+  // formularul
+  const dlg = document.getElementById('notify');
+  document.querySelectorAll('[data-notify]').forEach((b) => b.addEventListener('click', () => {
+    if (PHASE === 'live') { location.href = 'app/'; return; }
+    if (PHASE === 'founders' && spots === 0) return;
+    applyPhase(); dlg.showModal();
+  }));
+  const en = () => L() === 'en';
+  const MSG = {
+    ok_pre: ['Te-am notat!', 'Ne vedem pe 1 ianuarie.', 'You are on the list!', 'See you on 1 January.'],
+    ok: ['Locul tău e rezervat!', 'Ești fondator ASFitness. Pe 1 februarie primești linkul pe email.', 'Your spot is reserved!', 'You are an ASFitness founder. On 1 February you will get the link by email.'],
+    already: ['Ești deja fondator.', 'Locul tău e păstrat. Ne vedem pe 1 februarie.', 'You are already a founder.', 'Your spot is kept. See you on 1 February.'],
+    full: ['S-au ocupat toate locurile.', 'Te anunțăm la lansare, cu oferta pentru ianuarie–februarie.', 'All spots are taken.', 'We will email you at launch with the launch offer.'],
+    closed: ['Încă puțină răbdare', 'Rezervările de fondator se deschid pe 1 ianuarie 2027.', 'Almost there', 'Founder reservations open on 1 January 2027.'],
+    err: ['', 'N-a mers. Încearcă din nou sau scrie-ne la contact@asfitness.ro.', '', 'Something went wrong. Try again or write to contact@asfitness.ro.'],
+  };
+  const say = (k) => { const m = MSG[k], i = en() ? 2 : 0; if (m[i]) dlg.querySelector('h3').textContent = m[i]; dlg.querySelector('p').textContent = m[i + 1]; };
+  document.getElementById('nform').addEventListener('submit', async (e) => {
+    if (!e.submitter || e.submitter.value !== 'ok') return;
+    e.preventDefault();
+    const inp = $('ph_in'), go = $('ph_go'), email = inp.value.trim().toLowerCase();
+    const source = (new URLSearchParams(location.search).get('utm_source') || 'site').slice(0, 60);
+    go.disabled = true;
+    let res = 'err';
+    try {
+      if (PHASE === 'founders') {
+        const r = await fetch(SB + '/rest/v1/rpc/reserve_founder', { method: 'POST', headers: { apikey: SBK, 'Content-Type': 'application/json' },
+          body: JSON.stringify({ p_email: email, p_lang: en() ? 'en' : 'ro', p_source: source }) });
+        const v = r.ok ? await r.json() : 'err';
+        res = ['ok', 'already', 'full', 'closed'].includes(v) ? v : 'err';
+      } else {
+        const r = await fetch(SB + '/rest/v1/launch_waitlist', { method: 'POST', headers: { apikey: SBK, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+          body: JSON.stringify({ email, lang: en() ? 'en' : 'ro', source }) });
+        res = r.ok || r.status === 409 ? 'ok_pre' : 'err'; // 409 = era deja pe listă
+      }
+    } catch (err) { res = 'err'; }
+    go.disabled = false;
+    say(res);
+    if (res !== 'err' && res !== 'closed') {
+      try { window.umami && window.umami.track(PHASE === 'founders' ? 'founder_' + res : 'notify_launch'); } catch (err) {}
+      inp.value = ''; setTimeout(() => dlg.close(), 2200);
+      if (PHASE === 'founders') loadSpots();
+    }
+  });
+
+  // ===== 4. CARTONAȘE: derulare orizontală =====
+  const ars = document.getElementById('arsenal'), track = document.getElementById('track'), ghost = document.getElementById('ghost'), pitch = document.getElementById('pitch');
+  const cards = [...track.children];
+  function buildPitch() {
+    pitch.innerHTML = '';
+    const w = track.scrollWidth + innerWidth, step = Math.max(120, innerWidth < 760 ? innerWidth * .55 : innerWidth * .26); // fereastra poate avea lățimea 0 (ascunsă) → altfel bucla nu se oprește
+    const mins = ["15'", "30'", "45'", "60'", "75'", "90'", "90+'"];
+    for (let i = 0; i * step < w * .7; i++) {
+      const l = document.createElement('div'); l.className = 'ln'; l.style.left = innerWidth * .3 + i * step + 'px';
+      l.innerHTML = `<b>${mins[i % mins.length]}</b>`; pitch.appendChild(l);
+      if (i === 2) { const m = document.createElement('div'); m.className = 'mid'; m.style.left = innerWidth * .3 + i * step + 'px'; pitch.appendChild(m); }
+    }
+  }
+  buildPitch(); addEventListener('resize', buildPitch);
+  function arsScroll() {
+    const r = ars.getBoundingClientRect(), total = ars.offsetHeight - innerHeight;
+    const k = Math.min(1, Math.max(0, -r.top / total));
+    const dist = track.scrollWidth - innerWidth * .55;
+    const x = -k * dist;
+    track.style.transform = `translate3d(${x}px,0,0)`;
+    pitch.style.transform = `translate3d(${x * .55}px,0,0)`;
+    ghost.style.transform = `translate3d(${-k * innerWidth * .9}px,0,0)`;
+    const cx = innerWidth / 2;
+    cards.forEach((c) => {
+      const b = c.getBoundingClientRect(), d = (b.left + b.width / 2 - cx) / innerWidth;
+      c.style.transform = `perspective(900px) rotateY(${-d * 28}deg) scale(${1.06 - Math.min(.16, Math.abs(d) * .25)})`;
+      c.querySelector('.sh').style.setProperty('--sx', `${d * -160}%`);
+    });
+  }
+
+  // ===== 5. ME vs me: literele se aprind =====
+  const big = document.getElementById('big');
+  const BIG = { ro: big.innerHTML, en: 'ME vs me.<br />The only opponent<br />is yesterday’s you.' };
+  let chars = [];
+  function splitBig() {
+    big.innerHTML = BIG[document.documentElement.lang === 'en' ? 'en' : 'ro']; chars = [];
+  (function split(node) {
+    [...node.childNodes].forEach((n) => {
+      if (n.nodeType === 3) {
+        const frag = document.createDocumentFragment();
+        [...n.textContent].forEach((ch) => { const s = document.createElement('span'); s.className = 'c'; s.textContent = ch; frag.appendChild(s); chars.push(s); });
+        n.replaceWith(frag);
+      } else split(n);
+    });
+  })(big);
+    chars.slice(0, 9).forEach((c) => c.classList.add('v')); // „ME vs me.” în mov
+  }
+  splitBig();
+  document.querySelectorAll('[data-lang]').forEach((b) => b.addEventListener('click', () => setTimeout(() => { splitBig(); manScroll(); }, 0)));
+  const man = document.getElementById('manifest'), subs = [document.getElementById('msub'), document.getElementById('mgo')];
+  function manScroll() {
+    const r = man.getBoundingClientRect(), total = man.offsetHeight - innerHeight;
+    const k = Math.min(1, Math.max(0, -r.top / total));
+    const n = Math.round(Math.min(1, k / .8) * chars.length);
+    chars.forEach((c, i) => c.classList.toggle('on', i < n));
+    subs.forEach((s) => s.classList.toggle('on', k > .82));
+  }
+
+
+  // ===== DRUMUL TĂU: drumul se desenează când derulezi, stațiile se aprind =====
+  const drum = document.getElementById('drum'), map = document.getElementById('map'), msvg = document.getElementById('msvg');
+  const pbase = document.getElementById('pbase'), plive = document.getElementById('plive'), dcta = document.getElementById('dcta');
+  const stations = [...map.querySelectorAll('.stn')];
+  const FR = [0, .26, .5, .74, 1];
+  let PL = 1, mobileMap = null;
+  function buildMap() {
+    const mob = innerWidth < 760;
+    if (mob === mobileMap) return; mobileMap = mob;
+    const vb = mob ? [400, 860] : [1200, 520];
+    const d = mob
+      ? 'M200 40 C 360 110, 360 190, 200 230 S 40 360, 200 430 S 360 560, 200 630 S 40 760, 200 820'
+      : 'M60 400 C 200 400, 220 150, 330 150 S 470 380, 600 360 S 760 120, 870 150 S 1010 390, 1140 330';
+    msvg.setAttribute('viewBox', `0 0 ${vb[0]} ${vb[1]}`);
+    pbase.setAttribute('d', d); plive.setAttribute('d', d);
+    PL = plive.getTotalLength();
+    plive.style.strokeDasharray = PL;
+    stations.forEach((st, i) => {
+      const pt = plive.getPointAtLength(PL * FR[i]);
+      st.style.left = (pt.x / vb[0] * 100) + '%'; st.style.top = (pt.y / vb[1] * 100) + '%';
+      st.classList.toggle('up', !mob && i % 2 === 1);
+      st.classList.toggle('side', mob); st.classList.toggle('left', mob && pt.x > 200);
+    });
+  }
+  buildMap(); addEventListener('resize', () => { buildMap(); drumScroll(); });
+  function drumScroll() {
+    const r = drum.getBoundingClientRect(), total = drum.offsetHeight - innerHeight;
+    const k = Math.min(1, Math.max(0, (-r.top) / (total * .85)));
+    plive.style.strokeDashoffset = PL * (1 - k);
+    stations.forEach((st, i) => st.classList.toggle('on', k >= FR[i] - .02));
+    dcta.classList.toggle('on', k > .97);
+  }
+
+  // ===== DIN 2025: pozele și momentele se rotesc pe o elipsă =====
+  const pov = document.getElementById('poveste'), orbs = [...pov.querySelectorAll('.orb')];
+  const tilt = orbs.map(() => (Math.random() - .5) * 14);
+  let povVis = false;
+  new IntersectionObserver(([e]) => { povVis = e.isIntersecting; if (povVis) requestAnimationFrame(povLoop); }).observe(pov);
+  function povLoop(now) {
+    if (!povVis) return;
+    const r = pov.getBoundingClientRect(), k = (innerHeight - r.top) / (innerHeight + r.height);
+    const mob = innerWidth < 760, rx = innerWidth * (mob ? .58 : .42), ry = innerHeight * (mob ? .42 : .38);
+    const base = k * Math.PI * .9 + now / 60000;
+    orbs.forEach((o, i) => {
+      const a = base + (i / orbs.length) * Math.PI * 2;
+      const x = Math.cos(a) * rx, y = Math.sin(a) * ry + Math.sin(now / 1400 + i) * 6;
+      const depth = (Math.sin(a) + 1) / 2; // 0 sus (în spate), 1 jos (în față)
+      const sc = .72 + depth * .38;
+      o.style.transform = `translate(-50%,-50%) translate(${x}px,${y}px) rotate(${tilt[i]}deg) scale(${sc})`;
+      o.style.opacity = (.45 + depth * .55).toFixed(2);
+      o.style.zIndex = depth > .55 ? 4 : 1;
+    });
+    requestAnimationFrame(povLoop);
+  }
+
+  document.querySelectorAll('.yr').forEach((e) => (e.textContent = Math.max(2026, new Date().getFullYear())));
+  applyPhase(); loadSpots(); clock();
+  let ticking = false;
+  addEventListener('scroll', () => {
+    if (ticking) return; ticking = true;
+    requestAnimationFrame(() => { drumScroll(); arsScroll(); manScroll(); ticking = false; });
+  }, { passive: true });
+  drumScroll(); arsScroll(); manScroll();
+})();
+</script>
+</body>
+</html>
