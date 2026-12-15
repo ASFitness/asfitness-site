@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /intra/
 
 Sitemap: https://asfitness.ro/sitemap.xml

@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Invitația ta · ASFitness</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="referrer" content="no-referrer" />
+  <meta name="theme-color" content="#07060B" />
+  <link rel="icon" href="../img/icon-512.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Exo+2:ital,wght@1,900&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root { --bg: #07060B; --card: #120F1C; --border: rgba(255,255,255,.09); --violet: #7C3AED; --violet-l: #A78BFA; --lav: #C4B5FD; --lav2: #EDE9FE; --muted: #A6A2B8; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; background: var(--bg); color: #fff; font-family: 'DM Sans', system-ui, sans-serif; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+    body::before { content: ''; position: fixed; inset: 0; z-index: -1; background: radial-gradient(60% 45% at 50% 0%, rgba(124,58,237,.35), transparent 70%), radial-gradient(40% 40% at 100% 100%, rgba(76,29,149,.25), transparent 70%); }
+    a { color: var(--lav); }
+    .wrap { max-width: 620px; margin: 0 auto; padding: 0 18px 40px; }
+    header { display: flex; align-items: center; justify-content: space-between; padding: 18px 0; }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: #fff; }
+    .brand img { width: 36px; height: 36px; border-radius: 50%; }
+    .brand b { font: 900 italic 20px/1 'Exo 2', sans-serif; letter-spacing: 2px; }
+    .lang a { color: var(--muted); text-decoration: none; font-weight: 700; font-size: 14px; margin-left: 12px; cursor: pointer; }
+    .lang a.on { color: var(--violet-l); }
+    .kicker { font: 700 12px/1 'DM Sans'; letter-spacing: .28em; color: var(--violet-l); text-transform: uppercase; margin-top: 22px; }
+    h1 { font: 900 clamp(40px, 10vw, 64px)/.92 'Barlow Condensed', sans-serif; text-transform: uppercase; margin: 12px 0 14px; }
+    h1 em { font-style: normal; background: linear-gradient(100deg,#8B5CF6,#EDE9FE 55%,#7C3AED); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .lead { color: var(--lav2); font-size: 17px; }
+    .card { background: var(--card); border: 1px solid rgba(167,139,250,.3); border-radius: 20px; padding: 20px; margin: 22px 0; }
+    .card h2 { font: 800 26px/1 'Barlow Condensed'; text-transform: uppercase; margin: 0 0 10px; }
+    .mail { padding: 14px; border-radius: 14px; background: rgba(124,58,237,.14); border: 1px solid rgba(167,139,250,.45); font-size: 15px; }
+    .mail b { color: #fff; font-size: 17px; }
+    ol { margin: 0; padding-left: 22px; } li { margin: 8px 0; color: var(--lav2); } li b { color: #fff; }
+    video { width: 100%; max-height: 70vh; border-radius: 16px; border: 1px solid var(--border); background: #000; margin-bottom: 14px; }
+    .btn { display: block; text-align: center; margin-top: 18px; padding: 16px; border-radius: 999px; background: linear-gradient(100deg,#6D28D9,#8B5CF6); color: #fff; font: 700 17px 'DM Sans'; text-decoration: none; box-shadow: 0 12px 40px rgba(124,58,237,.45); }
+    .muted { color: var(--muted); font-size: 14px; }
+    .hide { display: none !important; }
+    .seg { display: inline-flex; gap: 6px; padding: 4px; border-radius: 999px; border: 1px solid var(--border); margin-bottom: 14px; }
+    .seg a { padding: 8px 14px; border-radius: 999px; text-decoration: none; color: var(--muted); font-weight: 700; font-size: 14px; cursor: pointer; }
+    .seg a.on { background: var(--violet); color: #fff; }
+    footer { color: var(--muted); font-size: 13px; padding-top: 20px; border-top: 1px solid var(--border); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="../"><img src="../img/icon-512.png" alt="" /><b>ASFITNESS</b></a>
+      <div class="lang"><a data-l="ro" class="on">RO</a><a data-l="en">EN</a></div>
+    </header>
+
+    <div id="loading" class="muted" style="margin-top:40px" data-ro="Se încarcă invitația…" data-en="Loading your invitation…"></div>
+
+    <section id="bad" class="hide">
+      <div class="kicker" data-ro="Invitație ASFitness" data-en="ASFitness invitation"></div>
+      <h1 id="badT"></h1>
+      <p class="lead" id="badP"></p>
+      <a class="btn" href="../" data-ro="Află despre ASFitness" data-en="About ASFitness"></a>
+    </section>
+
+    <section id="ok" class="hide">
+      <div class="kicker" id="kick"></div>
+      <h1 id="hello"></h1>
+      <p class="lead" id="intro"></p>
+
+      <div class="card">
+        <h2 data-ro="1 · Cu ce email intri" data-en="1 · Which email to use"></h2>
+        <div class="mail"><span data-ro="Intră în aplicație cu emailul:" data-en="Sign in to the app with:"></span><br /><b id="hint"></b></div>
+        <p class="muted" data-ro="Invitația e legată de acest email și merge o singură dată. Linkul e personal: te rog nu-l da mai departe." data-en="The invitation is tied to this email and works only once. The link is personal: please do not share it."></p>
+      </div>
+
+      <div class="card">
+        <h2 data-ro="2 · Pune aplicația pe ecranul telefonului" data-en="2 · Put the app on your home screen"></h2>
+        <div class="seg"><a data-d="iphone">iPhone</a><a data-d="android">Android</a></div>
+        <video id="vid" class="hide" controls playsinline muted preload="metadata"></video>
+        <ol id="iphone">
+          <li data-ro="Deschide linkul de mai jos în <b>Safari</b> (nu în Instagram sau Chrome)." data-en="Open the link below in <b>Safari</b> (not inside Instagram or Chrome)."></li>
+          <li data-ro="Apasă butonul <b>Distribuie</b> (pătratul cu săgeată în sus), jos sau sus în dreapta." data-en="Tap the <b>Share</b> button (square with an up arrow)."></li>
+          <li data-ro="Alege <b>„Adaugă pe ecranul principal”</b> (derulează puțin dacă nu-l vezi), apoi <b>Adaugă</b>." data-en="Choose <b>“Add to Home Screen”</b> (scroll a bit if you do not see it), then <b>Add</b>."></li>
+          <li data-ro="Deschide <b>ASFitness</b> de pe ecranul telefonului și intră cu emailul de mai sus (primești un cod pe email)." data-en="Open <b>ASFitness</b> from your home screen and sign in with the email above (you get a code by email)."></li>
+        </ol>
+        <ol id="android" class="hide">
+          <li data-ro="Deschide linkul de mai jos în <b>Chrome</b>." data-en="Open the link below in <b>Chrome</b>."></li>
+          <li data-ro="Apasă <b>„Instalează aplicația”</b> când apare, sau meniul <b>⋮</b> → <b>„Adaugă pe ecranul de pornire”</b>." data-en="Tap <b>“Install app”</b> when it appears, or the <b>⋮</b> menu → <b>“Add to Home screen”</b>."></li>
+          <li data-ro="Deschide <b>ASFitness</b> de pe ecranul telefonului și intră cu emailul de mai sus (primești un cod pe email)." data-en="Open <b>ASFitness</b> from your home screen and sign in with the email above (you get a code by email)."></li>
+        </ol>
+        <a class="btn" id="go" href="https://asfitness-app.expo.app" data-ro="Deschide aplicația ASFitness" data-en="Open the ASFitness app"></a>
+      </div>
+
+      <div class="card">
+        <h2 data-ro="3 · Ce urmează" data-en="3 · What happens next"></h2>
+        <p class="muted" id="next" style="font-size:15px;color:var(--lav2)"></p>
+      </div>
+    </section>
+
+    <footer>© 2025–2026 ASFitness Performance · <a href="../">asfitness.ro</a> · contact@asfitness.ro</footer>
+  </div>
+  <script>
+    (() => {
+      const SB = 'https://vrrnqkgukcdnykeobglj.supabase.co', SBK = 'sb_publishable_hi4OatsEILAoiIBSQzpNjg_jQbj4dUq';
+      const code = (new URLSearchParams(location.search).get('cod') || '').trim().toUpperCase();
+      let L = 'ro';
+      try { L = localStorage.getItem('asf.lang') || ((navigator.language || 'ro').toLowerCase().startsWith('ro') ? 'ro' : 'en'); } catch (e) {}
+      if (L !== 'en') L = 'ro';
+      const $ = (id) => document.getElementById(id);
+      const ua = navigator.userAgent || '';
+      let D = /android/i.test(ua) ? 'android' : 'iphone';
+      let info = null, state = 'loading';
+      // videoclipul cu instalarea (îl punem când e filmat): intra/instalare-iphone.mp4 / instalare-android.mp4
+      const VIDEO = { iphone: 'instalare-iphone.mp4', android: 'instalare-android.mp4' };
+      const plan = (i) => (i.tier === 'ultra' ? 'Ultra Premium' : 'Premium');
+      const dur = (i) => i.months == null ? (L === 'en' ? 'with no expiry' : 'fără dată de expirare') : (L === 'en' ? `for ${i.months} month${i.months === 1 ? '' : 's'}` : `pentru ${i.months === 1 ? 'o lună' : i.months + ' luni'}`);
+      function render() {
+        document.documentElement.lang = L;
+        document.querySelectorAll('[data-ro]').forEach((el) => (el.innerHTML = el.dataset[L] || el.dataset.ro));
+        document.querySelectorAll('.lang a').forEach((a) => a.classList.toggle('on', a.dataset.l === L));
+        document.querySelectorAll('.seg a').forEach((a) => a.classList.toggle('on', a.dataset.d === D));
+        $('iphone').classList.toggle('hide', D !== 'iphone'); $('android').classList.toggle('hide', D !== 'android');
+        const v = $('vid'); v.classList.add('hide'); v.onloadeddata = () => v.classList.remove('hide'); v.onerror = () => v.classList.add('hide'); v.src = VIDEO[D];
+        $('loading').classList.toggle('hide', state !== 'loading');
+        $('bad').classList.toggle('hide', state !== 'bad' && state !== 'used');
+        $('ok').classList.toggle('hide', state !== 'ok');
+        if (state === 'bad') { $('badT').textContent = L === 'en' ? 'Invitation not found' : 'Invitația nu există'; $('badP').textContent = L === 'en' ? 'Check that you opened the full link from your email. ASFitness launches on 1 February 2027.' : 'Verifică dacă ai deschis linkul întreg din email. ASFitness se lansează pe 1 februarie 2027.'; }
+        if (state === 'used') { $('badT').textContent = L === 'en' ? 'Invitation already used' : 'Invitația a fost folosită'; $('badP').innerHTML = L === 'en' ? 'If you created your account with it, just open the app. Otherwise write to <a href="mailto:contact@asfitness.ro">contact@asfitness.ro</a>.' : 'Dacă tu ți-ai făcut contul cu ea, deschide aplicația și gata. Altfel scrie-ne la <a href="mailto:contact@asfitness.ro">contact@asfitness.ro</a>.'; }
+        if (state === 'ok') {
+          const n = info.first_name ? (L === 'en' ? `, ${info.first_name}` : `, ${info.first_name}`) : '';
+          $('kick').textContent = info.kind === 'tester' ? (L === 'en' ? 'Founding Tester · ASFitness' : 'Tester Fondator · ASFitness') : info.kind === 'gift' ? (L === 'en' ? 'A gift from ASFitness' : 'Un cadou de la ASFitness') : (L === 'en' ? 'Personal invitation' : 'Invitație personală');
+          $('hello').innerHTML = (L === 'en' ? 'Welcome' : 'Bine ai venit') + `<em>${n.replace(/[<>&"]/g, '')}</em>!`;
+          $('intro').textContent = info.kind === 'tester'
+            ? (L === 'en' ? 'You are one of the 20 Founding Testers. Use the app daily for 2 weeks and tell me honestly what you think. In return: Ultra Premium free for 3 months, then the founder price.' : 'Ești unul dintre cei 20 de Testeri Fondatori. Folosești aplicația zilnic, 2 săptămâni, și îmi spui sincer ce crezi. Primești Ultra Premium gratuit 3 luni, apoi prețul de fondator.')
+            : info.kind === 'gift'
+              ? (L === 'en' ? `You received ASFitness ${plan(info)} ${dur(info)}.` : `Ai primit ASFitness ${plan(info)} ${dur(info)}.`)
+              : (L === 'en' ? 'You are invited into the ASFitness app before the public launch on 1 February 2027.' : 'Ești invitat în aplicația ASFitness înainte de lansarea publică din 1 februarie 2027.');
+          $('hint').textContent = info.hint;
+          $('next').textContent = info.kind === 'gift'
+            ? (L === 'en' ? 'After you sign in and fill in the short questionnaire, your plan is active right away.' : 'După ce intri și completezi chestionarul scurt, planul tău e activ imediat.')
+            : (L === 'en' ? 'After you sign in and fill in the short questionnaire, your account is checked by ASFitness. You get an email when it is active, usually within a day.' : 'După ce intri și completezi chestionarul scurt, contul tău e verificat de ASFitness. Primești un email când e activ, de obicei în aceeași zi.');
+        }
+      }
+      document.querySelectorAll('.lang a').forEach((a) => a.addEventListener('click', () => { L = a.dataset.l; try { localStorage.setItem('asf.lang', L); } catch (e) {} render(); }));
+      document.querySelectorAll('.seg a').forEach((a) => a.addEventListener('click', () => { D = a.dataset.d; render(); }));
+      render();
+      if (!/^[A-Z0-9]{8}$/.test(code)) { state = 'bad'; render(); return; }
+      fetch(`${SB}/rest/v1/rpc/access_invite_info`, { method: 'POST', headers: { apikey: SBK, 'Content-Type': 'application/json' }, body: JSON.stringify({ p_code: code }) })
+        .then((r) => r.json())
+        .then((j) => { info = j && j.hint ? j : null; state = !info || info.revoked ? 'bad' : info.used ? 'used' : 'ok'; render(); })
+        .catch(() => { state = 'bad'; render(); });
+    })();
+  </script>
+</body>
+</html>
