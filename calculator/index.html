@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Calculator calorii și macronutrienți · ASFitness</title>
+  <meta name="description" content="Află gratuit câte calorii îți trebuie pe zi: metabolism bazal, consum zilnic și calorii pentru slăbire, menținere sau masă musculară. Formule științifice, explicate simplu." />
+  <meta name="theme-color" content="#07060B" />
+  <link rel="canonical" href="https://asfitness.ro/calculator/" />
+  <link rel="icon" href="../img/icon-512.png" />
+  <meta property="og:title" content="Câte calorii îți trebuie? · ASFitness" />
+  <meta property="og:description" content="Calculator gratuit: metabolism bazal, consum zilnic, calorii și macronutrienți pentru scopul tău." />
+  <meta property="og:image" content="https://asfitness.ro/img/icon-512.png" />
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="96fd8a49-ad70-41f5-98e1-012f7d01f280" data-domains="asfitness.ro,www.asfitness.ro"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Exo+2:ital,wght@1,900&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+  <script src="calc.js"></script>
+  <style>
+    :root { --bg: #07060B; --card: #120F1C; --border: rgba(255,255,255,.09); --violet: #7C3AED; --violet-l: #A78BFA; --lav: #C4B5FD; --lav2: #EDE9FE; --text: #fff; --muted: #A6A2B8; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; background: var(--bg); color: var(--text); font-family: 'DM Sans', system-ui, sans-serif; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+    body::before { content: ''; position: fixed; inset: 0; z-index: -1; background: radial-gradient(60% 45% at 50% 0%, rgba(124,58,237,.35), transparent 70%), radial-gradient(40% 40% at 100% 100%, rgba(76,29,149,.25), transparent 70%); }
+    a { color: var(--lav); }
+    .wrap { max-width: 760px; margin: 0 auto; padding: 0 18px; }
+    header { display: flex; align-items: center; justify-content: space-between; padding: 18px 0; }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: #fff; }
+    .brand img { width: 36px; height: 36px; border-radius: 50%; }
+    .brand b { font: 900 italic 20px/1 'Exo 2', sans-serif; letter-spacing: 2px; }
+    .lang a { color: var(--muted); text-decoration: none; font-weight: 700; font-size: 14px; margin-left: 12px; cursor: pointer; }
+    .lang a.on { color: var(--violet-l); }
+    .kicker { font: 700 12px/1 'DM Sans'; letter-spacing: .28em; color: var(--violet-l); text-transform: uppercase; margin-top: 28px; }
+    h1 { font: 900 clamp(44px, 9vw, 80px)/.9 'Barlow Condensed', sans-serif; text-transform: uppercase; margin: 12px 0 14px; }
+    h1 em { font-style: normal; background: linear-gradient(100deg,#8B5CF6,#EDE9FE 55%,#7C3AED); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .lead { color: var(--muted); font-size: 17px; max-width: 600px; }
+    .card { background: var(--card); border: 1px solid rgba(167,139,250,.3); border-radius: 20px; padding: 22px; margin: 26px 0; }
+    .card h2 { font: 800 28px/1 'Barlow Condensed'; text-transform: uppercase; margin: 0 0 6px; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    label.l { display: block; font-weight: 700; font-size: 14px; margin: 16px 0 6px; }
+    input[type=email], input[type=number] { width: 100%; padding: 13px 14px; border-radius: 12px; border: 1px solid rgba(255,255,255,.14); background: rgba(255,255,255,.04); color: #fff; font: 16px 'DM Sans'; }
+    .unit { position: relative; } .unit span { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: 14px; pointer-events: none; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chips label { position: relative; margin: 0; font-weight: 500; font-size: 15px; padding: 10px 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,.14); cursor: pointer; }
+    .chips label small { display: block; font-size: 12px; color: var(--muted); font-weight: 400; }
+    .chips input { position: absolute; opacity: 0; pointer-events: none; }
+    .chips label:has(input:checked) { background: var(--violet); border-color: var(--violet); }
+    .chips label:has(input:checked) small { color: var(--lav2); }
+    .act label { border-radius: 14px; flex: 1 1 150px; }
+    button { width: 100%; margin-top: 20px; padding: 16px; border: 0; border-radius: 999px; background: linear-gradient(100deg,#6D28D9,#8B5CF6); color: #fff; font: 700 17px 'DM Sans'; cursor: pointer; box-shadow: 0 12px 40px rgba(124,58,237,.45); }
+    button:disabled { opacity: .6; }
+    .msg { margin-top: 14px; font-weight: 700; } .msg.ok { color: #C4B5FD; } .msg.err { color: #FCA5A5; }
+    .hide { display: none !important; }
+    .res { display: grid; gap: 10px; }
+    .res .it { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 14px; background: rgba(255,255,255,.03); border: 1px solid var(--border); }
+    .res .it b { display: block; font-size: 15px; }
+    .res .it small { color: var(--muted); font-size: 13px; }
+    .res .it .v { font: 800 30px/1 'Barlow Condensed'; white-space: nowrap; }
+    .res .it.main { background: linear-gradient(160deg, rgba(109,40,217,.35), rgba(18,15,28,.6)); border-color: rgba(167,139,250,.5); }
+    .res .it.main .v { font-size: 40px; color: var(--lav2); }
+    .explain { color: var(--muted); font-size: 14px; margin: 14px 0 0; }
+    .warn { margin-top: 12px; padding: 12px; border-radius: 12px; background: rgba(167,139,250,.1); border: 1px solid rgba(167,139,250,.3); color: var(--lav2); font-size: 14px; }
+    .blur { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; margin: 14px 0 4px; }
+    .blur div { padding: 14px 6px; text-align: center; border-radius: 12px; background: rgba(255,255,255,.04); border: 1px solid var(--border); }
+    .blur b { display: block; font: 800 26px/1 'Barlow Condensed'; filter: blur(7px); user-select: none; }
+    .blur span { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .1em; }
+    .check { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; color: var(--muted); margin-top: 12px; cursor: pointer; }
+    .check input { margin-top: 3px; width: 18px; height: 18px; accent-color: var(--violet); flex: none; }
+    .offer { margin-top: 16px; padding: 16px; border-radius: 16px; background: linear-gradient(160deg, rgba(76,29,149,.45), rgba(18,15,28,.6)); border: 1px solid rgba(124,58,237,.6); }
+    .offer b { display: block; font: 800 22px/1.1 'Barlow Condensed'; text-transform: uppercase; }
+    .offer p { margin: 6px 0 0; color: var(--lav2); font-size: 14px; }
+    .src { color: var(--muted); font-size: 12px; }
+    footer { color: var(--muted); font-size: 13px; padding: 20px 0 40px; border-top: 1px solid var(--border); }
+    @media (max-width: 620px) { .row { grid-template-columns: 1fr 1fr; } .res .it .v { font-size: 26px; } .res .it.main .v { font-size: 34px; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="../"><img src="../img/icon-512.png" alt="" /><b>ASFITNESS</b></a>
+      <div class="lang"><a data-l="ro" class="on">RO</a><a data-l="en">EN</a></div>
+    </header>
+    <div class="kicker" data-ro="Calculator gratuit · 1 minut" data-en="Free calculator · 1 minute"></div>
+    <h1 data-ro="Câte <em>calorii</em> îți trebuie?" data-en="How many <em>calories</em> do you need?"></h1>
+    <p class="lead" data-ro="Metabolismul tău bazal, cât consumi într-o zi și câte calorii îți trebuie ca să slăbești, să te menții sau să faci masă musculară. Cu formule folosite de nutriționiștii sportivi, explicate simplu." data-en="Your basal metabolism, how much you burn in a day and how many calories you need to lose fat, maintain or build muscle. Using formulas sports nutritionists use, explained simply."></p>
+    <div class="msg ok hide" id="unsub" data-ro="Te-ai dezabonat. Nu mai primești emailuri de la calculator." data-en="You are unsubscribed. You will not get more calculator emails."></div>
+
+    <form class="card" id="f" novalidate>
+      <h2 data-ro="Datele tale" data-en="Your details"></h2>
+      <label class="l" data-ro="Sex" data-en="Sex"></label>
+      <div class="chips">
+        <label><input type="radio" name="sex" value="m" /><span data-ro="Bărbat" data-en="Male"></span></label>
+        <label><input type="radio" name="sex" value="f" /><span data-ro="Femeie" data-en="Female"></span></label>
+      </div>
+      <div class="row">
+        <div><label class="l" for="age" data-ro="Vârstă" data-en="Age"></label><div class="unit"><input id="age" type="number" inputmode="numeric" min="14" max="90" /><span data-ro="ani" data-en="yrs"></span></div></div>
+        <div><label class="l" for="kg" data-ro="Greutate" data-en="Weight"></label><div class="unit"><input id="kg" type="number" inputmode="decimal" min="35" max="250" step="0.1" /><span>kg</span></div></div>
+      </div>
+      <div class="row">
+        <div><label class="l" for="cm" data-ro="Înălțime" data-en="Height"></label><div class="unit"><input id="cm" type="number" inputmode="numeric" min="130" max="230" /><span>cm</span></div></div>
+        <div></div>
+      </div>
+      <label class="l" data-ro="Cât de activ ești?" data-en="How active are you?"></label>
+      <div class="chips act">
+        <label><input type="radio" name="act" value="s" /><span data-ro="Sedentar<small>birou, fără antrenamente</small>" data-en="Sedentary<small>desk job, no training</small>"></span></label>
+        <label><input type="radio" name="act" value="l" /><span data-ro="Ușor activ<small>1–3 antrenamente / săpt.</small>" data-en="Lightly active<small>1–3 workouts / week</small>"></span></label>
+        <label><input type="radio" name="act" value="m" /><span data-ro="Activ<small>3–5 antrenamente / săpt.</small>" data-en="Active<small>3–5 workouts / week</small>"></span></label>
+        <label><input type="radio" name="act" value="h" /><span data-ro="Foarte activ<small>6+ antrenamente, fotbal</small>" data-en="Very active<small>6+ workouts, football</small>"></span></label>
+      </div>
+      <label class="l" data-ro="Scopul tău" data-en="Your goal"></label>
+      <div class="chips">
+        <label><input type="radio" name="goal" value="cut" /><span data-ro="Slăbire" data-en="Lose fat"></span></label>
+        <label><input type="radio" name="goal" value="keep" /><span data-ro="Menținere" data-en="Maintain"></span></label>
+        <label><input type="radio" name="goal" value="gain" /><span data-ro="Masă musculară" data-en="Build muscle"></span></label>
+      </div>
+      <button type="submit" data-ro="Calculează" data-en="Calculate"></button>
+      <div class="msg err" id="m1"></div>
+    </form>
+
+    <section class="card hide" id="out">
+      <h2 data-ro="Rezultatul tău" data-en="Your result"></h2>
+      <div class="res">
+        <div class="it"><div><b data-ro="Metabolism bazal" data-en="Basal metabolism"></b><small data-ro="ce consumă corpul tău în repaus complet" data-en="what your body burns at complete rest"></small></div><div class="v" id="bmr"></div></div>
+        <div class="it"><div><b data-ro="Consum zilnic" data-en="Daily expenditure"></b><small data-ro="cu antrenamentele și activitatea ta" data-en="with your training and daily activity"></small></div><div class="v" id="tdee"></div></div>
+        <div class="it main"><div><b data-ro="Pentru scopul tău" data-en="For your goal"></b><small id="goalD"></small></div><div class="v" id="kcal"></div></div>
+      </div>
+      <p class="explain" id="expl"></p>
+      <div class="warn hide" id="jr" data-ro="Ai sub 18 ani: valorile sunt doar orientative, iar deficitul e mai mic. Vorbește cu antrenorul sau cu medicul înainte să schimbi ce mănânci." data-en="You are under 18: these values are a guide only and the deficit is smaller. Talk to your coach or a doctor before changing what you eat."></div>
+    </section>
+
+    <form class="card hide" id="mail" novalidate>
+      <h2 data-ro="Vrei și macronutrienții?" data-en="Want your macronutrients too?"></h2>
+      <p class="lead" style="font-size:15px;margin:0" data-ro="Îți trimitem pe email planul complet: proteine, carbohidrați și grăsimi pe zi, proteine pe masă, apă, cât ar trebui să se schimbe greutatea pe săptămână și 3 reguli ca să meargă." data-en="We email you the full plan: protein, carbs and fat per day, protein per meal, water, how your weight should change per week and 3 rules that make it work."></p>
+      <div class="blur"><div><b>000 g</b><span data-ro="proteine" data-en="protein"></span></div><div><b>000 g</b><span data-ro="carbo" data-en="carbs"></span></div><div><b>00 g</b><span data-ro="grăsimi" data-en="fat"></span></div></div>
+      <label class="l" for="email">Email</label>
+      <input id="email" type="email" maxlength="254" autocomplete="email" />
+      <label class="check"><input type="checkbox" id="consent" /><span data-ro="Vreau planul pe email, împreună cu oferta ASFitness din acea perioadă. Datele le folosim doar pentru asta (<a href='../confidentialitate.html'>confidențialitate</a>)." data-en="Send me the plan by email, together with the current ASFitness offer. We use the data only for this (<a href='../confidentialitate.html?lang=en'>privacy</a>)."></span></label>
+      <label class="check"><input type="checkbox" id="mkt" /><span data-ro="Opțional: vreau să primesc și noutăți și oferte ASFitness. Te poți dezabona oricând." data-en="Optional: I also want ASFitness news and offers. You can unsubscribe at any time."></span></label>
+      <button type="submit" id="go" data-ro="Trimite-mi planul" data-en="Send me the plan"></button>
+      <div class="msg" id="m2"></div>
+      <div class="offer" id="offer"><b id="offT"></b><p id="offP"></p></div>
+    </form>
+
+    <p class="src" data-ro="Cum calculăm: metabolism bazal Mifflin–St Jeor (1990) × factor de activitate (FAO/WHO); slăbire ≈ 0,75% din greutate pe săptămână, cel mult 25% sub consum; proteine după ISSN (2017); grăsimi ≥ 25% din calorii; apă ≈ 35 ml/kg (EFSA). Sunt estimări, nu sfat medical. Dacă ai o afecțiune, ești însărcinată sau ai sub 18 ani, cere părerea medicului." data-en="How we calculate: Mifflin–St Jeor basal metabolism (1990) × activity factor (FAO/WHO); fat loss ≈ 0.75% of body weight per week, at most 25% below expenditure; protein per ISSN (2017); fat ≥ 25% of calories; water ≈ 35 ml/kg (EFSA). These are estimates, not medical advice. If you have a condition, are pregnant or under 18, ask your doctor."></p>
+    <footer>© 2025–2026 ASFitness Performance · <a href="../">asfitness.ro</a> · <a href="../confidentialitate.html">Confidențialitate</a> · contact@asfitness.ro</footer>
+  </div>
+  <script>
+    (() => {
+      const FN = 'https://vrrnqkgukcdnykeobglj.supabase.co/functions/v1/calculator-email';
+      const SB = 'https://vrrnqkgukcdnykeobglj.supabase.co', SBK = 'sb_publishable_hi4OatsEILAoiIBSQzpNjg_jQbj4dUq';
+      const qs = new URLSearchParams(location.search);
+      let L = 'ro';
+      try { L = qs.get('lang') || localStorage.getItem('asf.lang') || ((navigator.language || 'ro').toLowerCase().startsWith('ro') ? 'ro' : 'en'); } catch (e) {}
+      if (L !== 'en') L = 'ro';
+      const T = {
+        ro: { need: 'Completează toate câmpurile (vârstă 14–90, greutate 35–250 kg, înălțime 130–230 cm).', email: 'Scrie un email valid.', consent: 'Bifează prima căsuță ca să-ți putem trimite planul.', sending: 'Se trimite…', ok: 'Gata! Verifică emailul (și folderul Spam / Promoții).', limit: 'Ți-am trimis deja planul în ultimele 24 de ore. Verifică emailul.', busy: 'Azi au cerut planul foarte mulți oameni. Încearcă din nou mâine.', err: 'N-a mers. Încearcă din nou sau scrie-ne la contact@asfitness.ro.',
+              goal: { cut: 'deficit moderat, ca să pierzi grăsime, nu mușchi', keep: 'ca să-ți păstrezi greutatea', gain: 'surplus mic, ca să construiești mușchi' },
+              expl: (r, g) => g === 'cut' ? `Cu ${K(r)} kcal pe zi ar trebui să slăbești cam ${String(Math.abs(r.weeklyKg)).replace('.', ',')} kg pe săptămână. Mai repede de atât pierzi și mușchi.` : g === 'gain' ? `Cu ${K(r)} kcal pe zi și antrenament de forță, crești cam ${String(r.weeklyKg).replace('.', ',')} kg pe săptămână, mai mult mușchi decât grăsime.` : `Cu ${K(r)} kcal pe zi greutatea ar trebui să rămână stabilă. Cântărește-te dimineața și urmărește media săptămânii.` },
+        en: { need: 'Fill in every field (age 14–90, weight 35–250 kg, height 130–230 cm).', email: 'Enter a valid email.', consent: 'Tick the first box so we can send you the plan.', sending: 'Sending…', ok: 'Done! Check your email (and the Spam / Promotions folder).', limit: 'We already sent you the plan in the last 24 hours. Check your email.', busy: 'Lots of people asked today. Please try again tomorrow.', err: 'Something went wrong. Try again or write to contact@asfitness.ro.',
+              goal: { cut: 'a moderate deficit to lose fat, not muscle', keep: 'to keep your weight', gain: 'a small surplus to build muscle' },
+              expl: (r, g) => g === 'cut' ? `At ${K(r)} kcal a day you should lose about ${Math.abs(r.weeklyKg)} kg per week. Faster than that and you lose muscle too.` : g === 'gain' ? `At ${K(r)} kcal a day with strength training you gain about ${r.weeklyKg} kg per week, more muscle than fat.` : `At ${K(r)} kcal a day your weight should stay stable. Weigh yourself in the morning and watch the weekly average.` },
+      };
+      const $ = (id) => document.getElementById(id);
+      const val = (n) => document.querySelector(`input[name=${n}]:checked`)?.value;
+      const fmt = (n) => n.toLocaleString(L === 'en' ? 'en-US' : 'ro-RO');
+      const K = (r) => fmt(r.kcal);
+      let inputs = null, result = null, spots = 100;
+
+      function apply() {
+        document.documentElement.lang = L;
+        document.querySelectorAll('[data-ro]').forEach((el) => (el.innerHTML = el.dataset[L] || el.dataset.ro));
+        document.querySelectorAll('.lang a').forEach((a) => a.classList.toggle('on', a.dataset.l === L));
+        document.title = L === 'en' ? 'Calorie & macro calculator · ASFitness' : 'Calculator calorii și macronutrienți · ASFitness';
+        const o = ASFCalc.offer(Date.now(), spots, L);
+        $('offT').textContent = o.title; $('offP').textContent = o.text;
+        if (result) show();
+      }
+      function show() {
+        $('bmr').textContent = fmt(result.bmr) + ' kcal';
+        $('tdee').textContent = fmt(result.tdee) + ' kcal';
+        $('kcal').textContent = fmt(result.kcal) + ' kcal';
+        $('goalD').textContent = T[L].goal[inputs.goal];
+        $('expl').textContent = T[L].expl(result, inputs.goal);
+        $('jr').classList.toggle('hide', !result.junior);
+      }
+      document.querySelectorAll('.lang a').forEach((a) => a.addEventListener('click', () => { L = a.dataset.l; try { localStorage.setItem('asf.lang', L); } catch (e) {} apply(); }));
+      if (qs.get('unsub')) $('unsub').classList.remove('hide');
+      fetch(SB + '/rest/v1/rpc/founder_spots_left', { method: 'POST', headers: { apikey: SBK, 'Content-Type': 'application/json' }, body: '{}' })
+        .then((r) => (r.ok ? r.json() : 100)).then((n) => { spots = Number(n) || 0; apply(); }).catch(() => {});
+
+      $('f').addEventListener('submit', (e) => {
+        e.preventDefault();
+        inputs = { sex: val('sex'), age: Number($('age').value), kg: Number(String($('kg').value).replace(',', '.')), cm: Number($('cm').value), act: val('act'), goal: val('goal') };
+        result = ASFCalc.calc(inputs);
+        if (!result) { $('m1').textContent = T[L].need; return; }
+        $('m1').textContent = '';
+        show();
+        $('out').classList.remove('hide'); $('mail').classList.remove('hide');
+        $('out').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        try { window.umami && window.umami.track('calc_result', { goal: inputs.goal, act: inputs.act }); } catch (err) {}
+      });
+
+      $('mail').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const m = $('m2'), email = $('email').value.trim().toLowerCase();
+        const say = (t, ok) => { m.textContent = t; m.className = 'msg ' + (ok ? 'ok' : 'err'); };
+        if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return say(T[L].email);
+        if (!$('consent').checked) return say(T[L].consent);
+        $('go').disabled = true; say(T[L].sending, true);
+        let res = {};
+        try {
+          const r = await fetch(FN, { method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email, lang: L, inputs, consent: true, marketing: $('mkt').checked, source: (qs.get('utm_source') || 'site').slice(0, 60) }) });
+          res = await r.json().catch(() => ({}));
+        } catch (err) { res = {}; }
+        $('go').disabled = false;
+        if (res.ok) { say(T[L].ok, true); $('go').classList.add('hide'); try { window.umami && window.umami.track('calc_email', { goal: inputs.goal, mkt: $('mkt').checked }); } catch (err) {} }
+        else say(T[L][res.error] || T[L].err);
+      });
+      apply();
+    })();
+  </script>
+</body>
+</html>
