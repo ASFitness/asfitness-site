@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Exo+2:ital,wght@1,900&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
-  <script src="calc.js"></script>
+  <script src="calc.js?v=2"></script>
   <style>
     :root { --bg: #07060B; --card: #120F1C; --border: rgba(255,255,255,.09); --violet: #7C3AED; --violet-l: #A78BFA; --lav: #C4B5FD; --lav2: #EDE9FE; --text: #fff; --muted: #A6A2B8; }
     * { box-sizing: border-box; }
@@ -70,7 +70,8 @@
     .offer p { margin: 6px 0 0; color: var(--lav2); font-size: 14px; }
     .src { color: var(--muted); font-size: 12px; }
     footer { color: var(--muted); font-size: 13px; padding: 20px 0 40px; border-top: 1px solid var(--border); }
-    @media (max-width: 620px) { .row { grid-template-columns: 1fr 1fr; } .res .it .v { font-size: 26px; } .res .it.main .v { font-size: 34px; } }
+    @media (max-width: 620px) { .row { grid-template-columns: 1fr 1fr; } .res .it { flex-direction: column; align-items: flex-start; gap: 6px; } .res .it .v { font-size: 30px; } .res .it.main .v { font-size: 40px; } }
+    .res .it small.diff { display: block; margin-top: 4px; color: var(--lav2); font-weight: 700; }
   </style>
 </head>
 <body>
@@ -121,9 +122,10 @@
       <div class="res">
         <div class="it"><div><b data-ro="Metabolism bazal" data-en="Basal metabolism"></b><small data-ro="ce consumă corpul tău în repaus complet" data-en="what your body burns at complete rest"></small></div><div class="v" id="bmr"></div></div>
         <div class="it"><div><b data-ro="Consum zilnic" data-en="Daily expenditure"></b><small data-ro="cu antrenamentele și activitatea ta" data-en="with your training and daily activity"></small></div><div class="v" id="tdee"></div></div>
-        <div class="it main"><div><b data-ro="Pentru scopul tău" data-en="For your goal"></b><small id="goalD"></small></div><div class="v" id="kcal"></div></div>
+        <div class="it main"><div><b data-ro="Pentru scopul tău" data-en="For your goal"></b><small id="goalD"></small><small class="diff" id="diff"></small></div><div class="v" id="kcal"></div></div>
       </div>
       <p class="explain" id="expl"></p>
+      <div class="warn hide" id="low" data-ro="Caloriile ies mici pentru tine, pentru că mișcarea zilnică e puțină. Nu coborî mai jos de atât: crește mișcarea (pași, antrenamente) și cere sfatul unui specialist." data-en="The calories come out low for you because there is little daily movement. Do not go lower: move more (steps, workouts) and ask a specialist."></div>
       <div class="warn hide" id="jr" data-ro="Ai sub 18 ani: valorile sunt doar orientative, iar deficitul e mai mic. Vorbește cu antrenorul sau cu medicul înainte să schimbi ce mănânci." data-en="You are under 18: these values are a guide only and the deficit is smaller. Talk to your coach or a doctor before changing what you eat."></div>
     </section>
 
@@ -179,6 +181,8 @@
         $('tdee').textContent = fmt(result.tdee) + ' kcal';
         $('kcal').textContent = fmt(result.kcal) + ' kcal';
         $('goalD').textContent = T[L].goal[inputs.goal];
+        $('diff').textContent = result.diff ? `${result.diff > 0 ? '+' : '−'}${fmt(Math.abs(result.diff))} kcal ${L === 'en' ? 'vs daily expenditure' : 'față de consumul zilnic'}` : '';
+        $('low').classList.toggle('hide', !result.low);
         $('expl').textContent = T[L].expl(result, inputs.goal);
         $('jr').classList.toggle('hide', !result.junior);
       }

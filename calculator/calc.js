@@ -21,18 +21,27 @@
     var junior = age < 18;
     var kcal = tdee;
     if (i.goal === 'cut') {
-      var deficit = Math.min((kg * 0.0075 * 7700) / 7, tdee * (junior ? 0.1 : 0.25));
-      kcal = Math.max(tdee - deficit, i.sex === 'f' ? 1300 : 1600, bmr);
+      // deficit: 0,75% din greutate pe săptămână, între 10% și 25% din consum (la juniori fix 10%). Minimul absolut
+      // (1300 femei / 1600 bărbați) nu poate trece peste 90% din consum, ca slăbirea să însemne MEREU un deficit real.
+      var deficit = junior ? tdee * 0.1 : Math.min(Math.max((kg * 0.0075 * 7700) / 7, tdee * 0.1), tdee * 0.25);
+      var floor = Math.min(i.sex === 'f' ? 1300 : 1600, tdee * 0.9);
+      kcal = Math.max(tdee - deficit, floor);
     } else if (i.goal === 'gain') {
       kcal = tdee * 1.1;
     }
     kcal = r10(kcal);
     var protein = Math.round(PROT[i.goal] * refKg);
     var fat = Math.round(Math.max(0.8 * refKg, (0.25 * kcal) / 9));
+    // carbohidrații = restul; dacă rămân prea puțini (sub 1,5 g/kg, max 130 g), coborâm întâi grăsimile spre 0,6 g/kg,
+    // apoi proteinele spre 1,4 g/kg (tot în intervalul ISSN), ca suma macro să fie mereu egală cu caloriile
+    var minC = Math.min(130, 1.5 * refKg);
+    var room = function () { return kcal - protein * 4 - fat * 9 - minC * 4; };
+    if (room() < 0) fat = Math.max(Math.round(0.6 * refKg), fat + Math.ceil(room() / 9));
+    if (room() < 0) protein = Math.max(Math.round(1.4 * refKg), protein + Math.ceil(room() / 4));
     var carbs = Math.max(0, Math.round((kcal - protein * 4 - fat * 9) / 4));
-    var weekly = i.goal === 'cut' ? -(kcal < tdee ? ((tdee - kcal) * 7) / 7700 : 0) : i.goal === 'gain' ? kg * 0.0035 : 0;
+    var weekly = i.goal === 'cut' ? -((tdee - kcal) * 7) / 7700 : i.goal === 'gain' ? kg * 0.0035 : 0;
     return {
-      bmr: r10(bmr), tdee: r10(tdee), kcal: kcal, protein: protein, fat: fat, carbs: carbs,
+      bmr: r10(bmr), tdee: r10(tdee), kcal: kcal, diff: kcal - r10(tdee), low: kcal < (i.sex === 'f' ? 1300 : 1600), protein: protein, fat: fat, carbs: carbs,
       proteinMeal: Math.round(protein / 4), water: Math.round(kg * 0.035 * 10) / 10,
       weeklyKg: Math.round(weekly * 100) / 100, bmi: Math.round(bmi * 10) / 10, junior: junior, refKg: Math.round(refKg),
     };
