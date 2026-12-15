@@ -1,5 +1,5 @@
 // ASFitness · CALCULATORUL DE CALORII — aceleași formule ca aplicația (profil Fitness / Hybrid).
-// CALC-START — GENERAT de asfitness-app/scripts/build-calculator.mjs (2026-12-15 12:14) din codul aplicației. NU edita aici.
+// CALC-START — GENERAT de asfitness-app/scripts/build-calculator.mjs (2026-12-15 14:45) din codul aplicației. NU edita aici.
 (function (root) {
 // ── src/nutrition/hydration.ts ──
 // HIDRATARE — ținta zilei și testul de transpirație (owner 1 nov 2026). Fără importuri din React Native.

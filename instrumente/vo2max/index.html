@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Calculator VO2max: Cooper, Yo-Yo, 30-15 IFT, VAMEVAL · ASFitness</title>
+  <meta name="description" content="Calculator VO2max gratuit pentru sportivi și pentru toată lumea: testul Cooper, Yo-Yo IR1 și IR2, VAMEVAL, 30-15 IFT, Rockport, step test. Rezultatul comparat cu oameni de același sex și aceeași vârstă." />
+  <meta name="theme-color" content="#07060B" />
+  <link rel="canonical" href="https://asfitness.ro/instrumente/vo2max/" />
+  <link rel="icon" href="../../img/icon-512.png" />
+  <meta property="og:title" content="Cât de bună e condiția ta aerobă? · ASFitness" />
+  <meta property="og:description" content="Calculator VO2max: 9 teste de teren, clasificare pe vârstă și sex." />
+  <meta property="og:image" content="https://asfitness.ro/img/icon-512.png" />
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="96fd8a49-ad70-41f5-98e1-012f7d01f280" data-domains="asfitness.ro,www.asfitness.ro"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Exo+2:ital,wght@1,900&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+  <script src="aerobic.js?v=1"></script>
+  <style>
+    :root { --bg: #07060B; --card: #120F1C; --border: rgba(255,255,255,.09); --violet: #7C3AED; --violet-l: #A78BFA; --lav: #C4B5FD; --lav2: #EDE9FE; --text: #fff; --muted: #A6A2B8; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; background: var(--bg); color: var(--text); font-family: 'DM Sans', system-ui, sans-serif; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+    body::before { content: ''; position: fixed; inset: 0; z-index: -1; background: radial-gradient(60% 45% at 50% 0%, rgba(124,58,237,.35), transparent 70%), radial-gradient(40% 40% at 100% 100%, rgba(76,29,149,.25), transparent 70%); }
+    a { color: var(--lav); }
+    .wrap { max-width: 760px; margin: 0 auto; padding: 0 18px; }
+    header { display: flex; align-items: center; justify-content: space-between; padding: 18px 0; }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: #fff; }
+    .brand img { width: 36px; height: 36px; border-radius: 50%; }
+    .brand b { font: 900 italic 20px/1 'Exo 2', sans-serif; letter-spacing: 2px; }
+    .lang a { color: var(--muted); text-decoration: none; font-weight: 700; font-size: 14px; margin-left: 12px; cursor: pointer; }
+    .lang a.on { color: var(--violet-l); }
+    .kicker { font: 700 12px/1 'DM Sans'; letter-spacing: .28em; color: var(--violet-l); text-transform: uppercase; margin-top: 28px; }
+    h1 { font: 900 clamp(44px, 9vw, 80px)/.9 'Barlow Condensed', sans-serif; text-transform: uppercase; margin: 12px 0 14px; }
+    h1 em { font-style: normal; background: linear-gradient(100deg,#8B5CF6,#EDE9FE 55%,#7C3AED); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .lead { color: var(--muted); font-size: 17px; max-width: 620px; }
+    .card { background: var(--card); border: 1px solid rgba(167,139,250,.3); border-radius: 20px; padding: 22px; margin: 26px 0; }
+    .card h2 { font: 800 28px/1 'Barlow Condensed'; text-transform: uppercase; margin: 0 0 6px; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    label.l { display: block; font-weight: 700; font-size: 14px; margin: 16px 0 6px; }
+    input[type=email], input[type=number], select { width: 100%; padding: 13px 14px; border-radius: 12px; border: 1px solid rgba(255,255,255,.14); background: rgba(255,255,255,.04); color: #fff; font: 16px 'DM Sans'; }
+    select option { background: #120F1C; }
+    .unit { position: relative; } .unit span { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: 14px; pointer-events: none; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chips label { position: relative; margin: 0; font-weight: 500; font-size: 15px; padding: 10px 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,.14); cursor: pointer; }
+    .chips input { position: absolute; opacity: 0; pointer-events: none; }
+    .chips label:has(input:checked) { background: var(--violet); border-color: var(--violet); }
+    .seg { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 5px; border-radius: 999px; background: rgba(255,255,255,.04); border: 1px solid var(--border); margin-top: 18px; }
+    .seg label { text-align: center; padding: 11px; border-radius: 999px; cursor: pointer; font-weight: 700; position: relative; }
+    .seg input { position: absolute; opacity: 0; pointer-events: none; }
+    .seg label:has(input:checked) { background: var(--violet); }
+    .how { margin-top: 12px; padding: 14px; border-radius: 14px; background: rgba(255,255,255,.03); border: 1px solid var(--border); font-size: 15px; }
+    .how small { display: block; color: var(--muted); margin-top: 6px; font-size: 13px; }
+    button { width: 100%; margin-top: 20px; padding: 16px; border: 0; border-radius: 999px; background: linear-gradient(100deg,#6D28D9,#8B5CF6); color: #fff; font: 700 17px 'DM Sans'; cursor: pointer; box-shadow: 0 12px 40px rgba(124,58,237,.45); }
+    button:disabled { opacity: .6; }
+    .msg { margin-top: 14px; font-weight: 700; } .msg.ok { color: #C4B5FD; } .msg.err { color: #FCA5A5; }
+    .hide { display: none !important; }
+    .check { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; color: var(--muted); margin-top: 12px; cursor: pointer; }
+    .check input { margin-top: 3px; width: 18px; height: 18px; accent-color: var(--violet); flex: none; }
+    .safety { margin-top: 18px; padding: 14px; border-radius: 14px; border: 1px solid rgba(252,165,165,.35); background: rgba(252,165,165,.06); font-size: 14px; color: #FDE2E2; }
+    .safety b { display: block; margin-bottom: 4px; color: #fff; }
+    .big { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; padding: 16px; border-radius: 16px; background: linear-gradient(160deg, rgba(109,40,217,.35), rgba(18,15,28,.6)); border: 1px solid rgba(167,139,250,.5); }
+    .big small { display: block; color: var(--lav2); font-weight: 700; letter-spacing: .12em; text-transform: uppercase; font-size: 12px; }
+    .big .v { font: 800 54px/1 'Barlow Condensed'; color: #fff; white-space: nowrap; }
+    .big .v span { font-size: 18px; color: var(--lav); margin-left: 4px; }
+    .tag { display: inline-block; margin-top: 6px; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; background: rgba(255,255,255,.08); color: var(--lav2); }
+    .bar { position: relative; display: grid; grid-template-columns: 20fr 20fr 20fr 20fr 10fr 10fr; gap: 3px; margin: 22px 0 6px; }
+    .bar i { height: 10px; border-radius: 4px; background: rgba(167,139,250,.18); }
+    .bar i.on { background: var(--violet-l); }
+    .bar b { position: absolute; top: -6px; width: 4px; height: 22px; border-radius: 2px; background: #fff; box-shadow: 0 0 0 3px rgba(124,58,237,.6); transform: translateX(-2px); }
+    .bl { display: grid; grid-template-columns: 20fr 20fr 20fr 20fr 10fr 10fr; gap: 3px; font-size: 11px; color: var(--muted); }
+    .bl span.on { color: #fff; font-weight: 700; }
+    .it { display: flex; justify-content: space-between; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--border); }
+    .it b { font-size: 15px; } .it small { display: block; color: var(--muted); font-size: 13px; }
+    .it .v { font: 800 24px/1 'Barlow Condensed'; white-space: nowrap; }
+    .warn { margin-top: 12px; padding: 12px; border-radius: 12px; background: rgba(167,139,250,.1); border: 1px solid rgba(167,139,250,.3); color: var(--lav2); font-size: 14px; }
+    details { margin-top: 14px; color: var(--muted); font-size: 14px; } summary { cursor: pointer; color: var(--lav); font-weight: 700; }
+    .cta { margin-top: 16px; padding: 16px; border-radius: 16px; background: linear-gradient(160deg, rgba(76,29,149,.45), rgba(18,15,28,.6)); border: 1px solid rgba(124,58,237,.6); }
+    .cta b { display: block; font: 800 22px/1.1 'Barlow Condensed'; text-transform: uppercase; }
+    .cta p { margin: 6px 0 0; color: var(--lav2); font-size: 14px; }
+    .cta a { display: inline-block; margin-top: 10px; font-weight: 700; }
+    .src { color: var(--muted); font-size: 12px; }
+    footer { color: var(--muted); font-size: 13px; padding: 20px 0 40px; border-top: 1px solid var(--border); }
+    @media (max-width: 620px) { .big { flex-direction: column; align-items: flex-start; } .big .v { font-size: 48px; } .it { flex-direction: column; gap: 4px; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="../../"><img src="../../img/icon-512.png" alt="" /><b>ASFITNESS</b></a>
+      <div class="lang"><a data-l="ro" class="on">RO</a><a data-l="en">EN</a></div>
+    </header>
+    <div class="kicker" data-ro="Instrument gratuit · teste de teren" data-en="Free tool · field tests"></div>
+    <h1 data-ro="Calculează-ți <em>VO2max</em>" data-en="Calculate your <em>VO2max</em>"></h1>
+    <p class="lead" data-ro="VO2max arată cât oxigen poate folosi corpul tău la efort maxim: motorul condiției tale aerobe. Alegi testul pe care l-ai făcut, scrii rezultatul și afli VO2max estimat, plus cum stai față de oamenii de același sex și aceeași vârstă." data-en="VO2max shows how much oxygen your body can use at maximal effort: the engine of your aerobic fitness. Pick the test you did, enter your result and get your estimated VO2max, plus how you compare with people of your sex and age."></p>
+
+    <form class="card" id="f" novalidate>
+      <h2 data-ro="Testul tău" data-en="Your test"></h2>
+      <div class="seg">
+        <label><input type="radio" name="group" value="athlete" checked /><span data-ro="Sportivi" data-en="Athletes"></span></label>
+        <label><input type="radio" name="group" value="general" /><span data-ro="Toată lumea" data-en="Everyone"></span></label>
+      </div>
+      <label class="l" for="test" data-ro="Ce test ai făcut?" data-en="Which test did you do?"></label>
+      <select id="test"></select>
+      <div class="how"><span id="how"></span><small id="note"></small></div>
+
+      <label class="l" data-ro="Sex" data-en="Sex"></label>
+      <div class="chips">
+        <label><input type="radio" name="sex" value="m" /><span data-ro="Bărbat" data-en="Male"></span></label>
+        <label><input type="radio" name="sex" value="f" /><span data-ro="Femeie" data-en="Female"></span></label>
+      </div>
+      <div class="row">
+        <div><label class="l" for="age" data-ro="Vârstă" data-en="Age"></label><div class="unit"><input id="age" type="number" inputmode="numeric" min="14" max="90" /><span data-ro="ani" data-en="yrs"></span></div></div>
+        <div id="kgBox"><label class="l" for="kg"><span data-ro="Greutate" data-en="Weight"></span> <small id="kgOpt" style="font-weight:400;color:var(--muted)"></small></label><div class="unit"><input id="kg" type="number" inputmode="decimal" min="35" max="250" step="0.1" /><span>kg</span></div></div>
+      </div>
+      <div id="fields"></div>
+
+      <div class="safety">
+        <b data-ro="Înainte de un test de efort" data-en="Before an exercise test"></b>
+        <span data-ro="Nu face un test maxim dacă ai dureri în piept, ai leșinat la efort, ești bolnav acum sau medicul ți-a interzis efortul. Oprește-te imediat dacă ai durere în piept, amețeală sau o sufocare neobișnuită. Dacă ai peste 40 de ani și nu faci sport, sau ai o boală de inimă, tensiune ori diabet, cere întâi avizul medicului (chestionarul PAR-Q+)." data-en="Do not do a maximal test if you have chest pain, have fainted during exercise, are ill right now or a doctor has told you not to exercise. Stop at once with chest pain, dizziness or unusual breathlessness. If you are over 40 and inactive, or have heart disease, high blood pressure or diabetes, get medical clearance first (PAR-Q+ questionnaire)."></span>
+        <label class="check"><input type="checkbox" id="ready" /><span data-ro="Am citit și testul a fost potrivit pentru mine." data-en="I have read this and the test was appropriate for me."></span></label>
+      </div>
+      <button type="submit" data-ro="Calculează" data-en="Calculate"></button>
+      <div class="msg err" id="m1"></div>
+    </form>
+
+    <section class="card hide" id="out">
+      <h2 data-ro="Rezultatul tău" data-en="Your result"></h2>
+      <div class="big">
+        <div><small id="kindT"></small><span class="tag" id="testT"></span></div>
+        <div class="v"><span id="vo2" style="font-size:inherit;color:#fff;margin:0"></span><span>ml/kg/min</span></div>
+      </div>
+      <div class="bar" id="bar"><i></i><i></i><i></i><i></i><i></i><i></i><b id="pin"></b></div>
+      <div class="bl" id="bl"></div>
+      <p id="cmp" style="margin:12px 0 4px;font-weight:700"></p>
+      <div id="extra"></div>
+      <div id="warns"></div>
+      <details><summary data-ro="Formula și studiul" data-en="Equation and study"></summary><p id="formula"></p><p id="source"></p><p data-ro="Clasificarea: tabelele FRIEND (Kaminsky și colab., Mayo Clinic Proceedings 2022), din peste 16.000 de teste de laborator pe bandă la adulți sănătoși de 20–89 de ani. Un VO2max estimat pe teren se compară orientativ." data-en="Classification: FRIEND tables (Kaminsky et al., Mayo Clinic Proceedings 2022), from over 16,000 laboratory treadmill tests in healthy adults aged 20–89. A field estimate is compared as a guide."></p></details>
+      <div class="cta">
+        <b data-ro="Refă testul peste 6–8 săptămâni" data-en="Repeat the test in 6–8 weeks"></b>
+        <p data-ro="În aplicația ASFitness antrenorul îți salvează fiecare test, vezi graficul de progres și cât ai crescut față de testul anterior de același tip." data-en="In the ASFitness app your coach saves every test, and you see your progress chart and how much you improved since the last test of the same kind."></p>
+        <a href="../../" data-ro="Află despre aplicație →" data-en="About the app →"></a>
+      </div>
+    </section>
+
+    <form class="card hide" id="mail" novalidate>
+      <h2 data-ro="Vrei rezultatul pe email?" data-en="Want your result by email?"></h2>
+      <p class="lead" style="font-size:15px;margin:0" data-ro="Îți trimitem rezultatul, ce înseamnă și cum să-ți crești VO2max în următoarele 8 săptămâni, ca să ai cu ce compara la testul următor." data-en="We email you the result, what it means and how to raise your VO2max over the next 8 weeks, so you can compare at your next test."></p>
+      <label class="l" for="email">Email</label>
+      <input id="email" type="email" maxlength="254" autocomplete="email" />
+      <label class="check"><input type="checkbox" id="consent" /><span data-ro="Vreau rezultatul pe email, împreună cu oferta ASFitness din acea perioadă. Datele le folosim doar pentru asta (<a href='../../confidentialitate.html'>confidențialitate</a>)." data-en="Send me the result by email, together with the current ASFitness offer. We use the data only for this (<a href='../../confidentialitate.html?lang=en'>privacy</a>)."></span></label>
+      <label class="check"><input type="checkbox" id="mkt" /><span data-ro="Opțional: vreau să primesc și noutăți și oferte ASFitness. Te poți dezabona oricând." data-en="Optional: I also want ASFitness news and offers. You can unsubscribe at any time."></span></label>
+      <button type="submit" id="go" data-ro="Trimite-mi rezultatul" data-en="Send me the result"></button>
+      <div class="msg" id="m2"></div>
+    </form>
+
+    <p class="src" data-ro="Calculatorul folosește aceleași formule ca aplicația ASFitness, fiecare verificată cu studiul original (Cooper 1968; Bangsbo 2008; Léger 1984; Buchheit 2008; Kline 1987; Ebbeling 1991; McArdle 1972). Rezultatele de teren sunt estimări, nu o măsurare de laborator și nu un aviz medical." data-en="The calculator uses the same formulas as the ASFitness app, each checked against its original study (Cooper 1968; Bangsbo 2008; Léger 1984; Buchheit 2008; Kline 1987; Ebbeling 1991; McArdle 1972). Field results are estimates, not a laboratory measurement nor medical clearance."></p>
+    <footer>© 2025–2026 ASFitness Performance · <a href="../../">asfitness.ro</a> · <a href="../../calculator/">Calculator caloric</a> · <a href="../../confidentialitate.html">Confidențialitate</a> · contact@asfitness.ro</footer>
+  </div>
+  <script>
+    (() => {
+      const A = window.ASFAerobic;
+      const FN = 'https://vrrnqkgukcdnykeobglj.supabase.co/functions/v1/calculator-email';
+      const qs = new URLSearchParams(location.search);
+      let L = 'ro';
+      try { L = qs.get('lang') || localStorage.getItem('asf.lang') || ((navigator.language || 'ro').toLowerCase().startsWith('ro') ? 'ro' : 'en'); } catch (e) {}
+      if (L !== 'en') L = 'ro';
+      const T = {
+        ro: { need: 'Completează câmpurile marcate (sex, vârstă 14–90 și rezultatul testului în limitele normale).', ready: 'Bifează căsuța de siguranță ca să vezi rezultatul.', est: 'VO2max estimat', meas: 'VO2max măsurat în laborator', opt: '(opțional)', email: 'Scrie un email valid.', consent: 'Bifează prima căsuță ca să-ți putem trimite rezultatul.', sending: 'Se trimite…', ok: 'Gata! Verifică emailul (și folderul Spam / Promoții).', limit: 'Ți-am trimis deja un email în ultimele 24 de ore.', busy: 'Azi au cerut foarte mulți oameni. Încearcă din nou mâine.', err: 'N-a mers. Încearcă din nou sau scrie-ne la contact@asfitness.ro.',
+              cmp: (r, sex) => `${r.above90 ? 'Peste 90%' : r.below10 ? 'Sub 10%' : `Mai bine decât ${r.pct}%`} dintre ${sex === 'm' ? 'bărbații' : 'femeile'} de ${r.decade}–${r.decade + 9} ani · ${A.BANDS.find((b) => b.id === r.band).label.ro}`,
+              med: (r) => `Media (mediana) la vârsta ta: ${num(r.median)} ml/kg/min.`,
+              mas: 'Viteza aerobă maximă (VAM / MAS)', masD: 'o folosești ca să dozezi alergările (ex. 15 s la 110% VAM, 15 s pauză)',
+              vift: 'VIFT (30-15)', viftD: 'viteza din testul intermitent; nu e același lucru cu VAM',
+              abs: 'VO2max absolut', absD: 'litri de oxigen pe minut, pentru greutatea ta',
+              foot: 'Fotbaliști de elită (jucători de câmp): de regulă 50–75 ml/kg/min (Stølen 2005).',
+              w: { yoyo_women: 'Formula Yo-Yo a fost făcută pe bărbați: la femei rezultatul e orientativ. Compară-te mai ales cu propriile teste.', age_outside: 'Vârsta ta e în afara grupei din studiul original, așa că estimarea e mai puțin sigură.', ift_adult: 'Formula 30-15 a fost făcută pe sportivi tineri: la adulți rezultatul e orientativ.', under20: 'Ai sub 20 de ani: te comparăm cu grupa 20–29, pentru că tabelele încep de la 20 de ani.' } },
+        en: { need: 'Fill in the marked fields (sex, age 14–90 and a test result within normal limits).', ready: 'Tick the safety box to see your result.', est: 'Estimated VO2max', meas: 'Laboratory-measured VO2max', opt: '(optional)', email: 'Enter a valid email.', consent: 'Tick the first box so we can send you the result.', sending: 'Sending…', ok: 'Done! Check your email (and the Spam / Promotions folder).', limit: 'We already sent you an email in the last 24 hours.', busy: 'Lots of people asked today. Please try again tomorrow.', err: 'Something went wrong. Try again or write to contact@asfitness.ro.',
+              cmp: (r, sex) => `${r.above90 ? 'Above 90%' : r.below10 ? 'Below 10%' : `Better than ${r.pct}%`} of ${sex === 'm' ? 'men' : 'women'} aged ${r.decade}–${r.decade + 9} · ${A.BANDS.find((b) => b.id === r.band).label.en}`,
+              med: (r) => `Median for your age: ${num(r.median)} ml/kg/min.`,
+              mas: 'Maximal aerobic speed (MAS)', masD: 'use it to prescribe running (e.g. 15 s at 110% MAS, 15 s rest)',
+              vift: 'VIFT (30-15)', viftD: 'speed from the intermittent test; not the same as MAS',
+              abs: 'Absolute VO2max', absD: 'litres of oxygen per minute, for your body weight',
+              foot: 'Elite football players (outfield): usually 50–75 ml/kg/min (Stølen 2005).',
+              w: { yoyo_women: 'The Yo-Yo equation was derived in men: for women the result is a guide. Compare mostly with your own tests.', age_outside: 'Your age is outside the original study group, so the estimate is less certain.', ift_adult: 'The 30-15 equation was derived in young athletes: in adults the result is a guide.', under20: 'You are under 20: we compare you with the 20–29 group, as the tables start at 20.' } },
+      };
+      const $ = (id) => document.getElementById(id);
+      const val = (n) => document.querySelector(`input[name=${n}]:checked`)?.value;
+      const num = (n, d = 1) => (L === 'en' ? Number(n).toFixed(d) : Number(n).toFixed(d).replace('.', ','));
+      const parse = (s) => { s = String(s ?? '').replace(',', '.').trim(); return s === '' ? undefined : Number(s); };
+      let inputs = null, result = null;
+
+      const proto = () => A.PROTOCOLS.find((p) => p.id === $('test').value);
+      function fillTests() {
+        const g = val('group'), cur = $('test').value;
+        $('test').innerHTML = A.PROTOCOLS.filter((p) => p.groups.includes(g)).map((p) => `<option value="${p.id}">${p.name[L]}</option>`).join('');
+        if ([...$('test').options].some((o) => o.value === cur)) $('test').value = cur;
+        renderFields();
+      }
+      function renderFields() {
+        const p = proto(), keep = {};
+        document.querySelectorAll('#fields input').forEach((i) => (keep[i.id] = i.value));
+        $('how').textContent = p.how[L]; $('note').textContent = p.note[L];
+        const needsKg = p.fields.includes('kg');
+        $('kgOpt').textContent = needsKg ? '' : T[L].opt;
+        const own = p.fields.filter((f) => f !== 'kg');
+        const box = (f) => { const F = A.FIELD_LIMITS[f]; return `<div><label class="l" for="x_${f}">${F.label[L]}</label><div class="unit"><input id="x_${f}" type="number" inputmode="decimal" min="${f === 'distance' ? 40 : F.min}" max="${F.max}" step="${F.step}" value="${keep['x_' + f] ?? ''}" /><span>${F.unit}</span></div></div>`; };
+        let html = '';
+        if (own.includes('min')) html += `<div class="row">${box('min')}${box('sec')}</div>`;
+        const rest = own.filter((f) => f !== 'min' && f !== 'sec');
+        for (let i = 0; i < rest.length; i += 2) html += `<div class="row">${box(rest[i])}${rest[i + 1] ? box(rest[i + 1]) : '<div></div>'}</div>`;
+        $('fields').innerHTML = html;
+      }
+      function apply() {
+        document.documentElement.lang = L;
+        document.querySelectorAll('[data-ro]').forEach((el) => (el.innerHTML = el.dataset[L] || el.dataset.ro));
+        document.querySelectorAll('.lang a').forEach((a) => a.classList.toggle('on', a.dataset.l === L));
+        document.title = L === 'en' ? 'VO2max calculator: Cooper, Yo-Yo, 30-15 IFT, VAMEVAL · ASFitness' : 'Calculator VO2max: Cooper, Yo-Yo, 30-15 IFT, VAMEVAL · ASFitness';
+        fillTests();
+        if (result) show();
+      }
+      function show() {
+        const p = A.PROTOCOLS.find((x) => x.id === result.protocol), r = result, t = T[L];
+        $('kindT').textContent = r.kind === 'measured' ? t.meas : t.est;
+        $('testT').textContent = p.name[L];
+        $('vo2').textContent = num(r.vo2);
+        const bi = A.BANDS.findIndex((b) => b.id === r.band);
+        document.querySelectorAll('#bar i').forEach((el, k) => el.classList.toggle('on', k === bi));
+        $('pin').style.left = Math.min(99, Math.max(1, r.pct)) + '%';
+        $('bl').innerHTML = A.BANDS.map((b, k) => `<span class="${k === bi ? 'on' : ''}">${b.label[L]}</span>`).join('');
+        $('cmp').textContent = t.cmp(r, inputs.sex);
+        const it = (k, d, v) => `<div class="it"><div><b>${k}</b><small>${d}</small></div><div class="v">${v}</div></div>`;
+        $('extra').innerHTML = `<p class="src" style="margin:0 0 6px">${t.med(r)}</p>`
+          + (r.mas ? it(t.mas, t.masD, num(r.mas) + ' km/h') : '')
+          + (r.vift ? it(t.vift, t.viftD, num(r.vift) + ' km/h') : '')
+          + (r.absL ? it(t.abs, t.absD, num(r.absL, 2) + ' l/min') : '')
+          + (val('group') === 'athlete' ? `<p class="src" style="margin-top:10px">${t.foot}</p>` : '');
+        $('warns').innerHTML = r.warnings.filter((w) => t.w[w]).map((w) => `<div class="warn">${t.w[w]}</div>`).join('');
+        $('formula').textContent = p.formula; $('source').textContent = p.source;
+      }
+      document.querySelectorAll('.lang a').forEach((a) => a.addEventListener('click', () => { L = a.dataset.l; try { localStorage.setItem('asf.lang', L); } catch (e) {} apply(); }));
+      document.querySelectorAll('input[name=group]').forEach((i) => i.addEventListener('change', fillTests));
+      $('test').addEventListener('change', renderFields);
+
+      $('f').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const p = proto();
+        inputs = { protocol: p.id, sex: val('sex'), age: parse($('age').value), kg: parse($('kg').value) };
+        p.fields.filter((f) => f !== 'kg').forEach((f) => (inputs[f] = parse($('x_' + f).value)));
+        const r = A.calc(inputs);
+        const fail = (t) => { $('m1').textContent = t; result = null; $('out').classList.add('hide'); $('mail').classList.add('hide'); };
+        if (!r.ok) return fail(T[L].need);
+        if (!$('ready').checked) return fail(T[L].ready);
+        $('m1').textContent = '';
+        result = r; show();
+        $('out').classList.remove('hide'); $('mail').classList.remove('hide');
+        $('out').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        try { window.umami && window.umami.track('vo2_result', { test: p.id, group: val('group') }); } catch (err) {}
+      });
+
+      $('mail').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const m = $('m2'), email = $('email').value.trim().toLowerCase();
+        const say = (t, ok) => { m.textContent = t; m.className = 'msg ' + (ok ? 'ok' : 'err'); };
+        if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return say(T[L].email);
+        if (!$('consent').checked) return say(T[L].consent);
+        $('go').disabled = true; say(T[L].sending, true);
+        let res = {};
+        try {
+          const r = await fetch(FN, { method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ tool: 'vo2', email, lang: L, inputs, group: val('group'), consent: true, marketing: $('mkt').checked, source: (qs.get('utm_source') || 'site').slice(0, 60) }) });
+          res = await r.json().catch(() => ({}));
+        } catch (err) { res = {}; }
+        $('go').disabled = false;
+        if (res.ok) { say(T[L].ok, true); $('go').classList.add('hide'); try { window.umami && window.umami.track('vo2_email', { test: inputs.protocol }); } catch (err) {} }
+        else say(T[L][res.error] || T[L].err);
+      });
+      apply();
+    })();
+  </script>
+</body>
+</html>
