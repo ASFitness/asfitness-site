@@ -189,6 +189,13 @@
     .tag { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: 1px; padding: 4px 11px; border-radius: 999px; background: rgba(124,58,237,.28); color: var(--lav2); }
 
     /* banda finală */
+    /* calculatorul de pe prima pagină (stă în zona .nx, care are alte stiluri pentru .cta / .kicker) */
+    .calc-home { padding: 56px 0 24px; }
+    .ccta { border-radius: 30px; padding: 56px 26px; text-align: center; position: relative; overflow: hidden; background: radial-gradient(ellipse at 50% 0%, #8B5CF6 0%, transparent 60%), linear-gradient(160deg, #4C1D95, #2E1065 60%, #0F0A1F); border: 1px solid rgba(196,181,253,.25); }
+    .ccta h2 { font-style: italic; font-weight: 900; }
+    .ccta p { color: var(--lav2); font-size: 18px; margin: 14px auto 0; max-width: 560px; }
+    .ccta .btns { justify-content: center; }
+    .ccta .btn.primary { background: #fff; color: #2E1065; box-shadow: 0 12px 34px rgba(0,0,0,.3); }
     .cta { border-radius: 30px; padding: 60px 26px; text-align: center; position: relative; overflow: hidden; background: radial-gradient(ellipse at 50% 0%, #8B5CF6 0%, transparent 60%), linear-gradient(160deg, #4C1D95, #2E1065 60%, #0F0A1F); border: 1px solid rgba(196,181,253,.25); }
     .cta h2 { font-style: italic; font-weight: 900; }
     .cta p { color: var(--lav2); font-size: 18px; margin: 14px auto 0; max-width: 560px; }
@@ -732,6 +739,20 @@ html[lang=en] .nx .lab.hot .k::after { content: ''; }
   <small id="ph_dsm"></small>
 </dialog>
 
+</div>
+<!-- 2b. CALCULATORUL (owner 15 dec: fix înainte de scanare) -->
+    <section id="calculator" class="calc-home">
+      <div class="wrap">
+        <div class="ccta reveal">
+          <div class="kicker" data-t="calc_kicker">Gratuit · 1 minut</div>
+          <h2 data-t="calc_title">Câte calorii îți trebuie?</h2>
+          <p data-t="calc_p">Metabolismul tău bazal, cât consumi într-o zi și câte calorii îți trebuie ca să slăbești, să te menții sau să faci masă musculară. Primești și macronutrienții pe email.</p>
+          <div class="btns"><a class="btn primary" href="calculator/?utm_source=site&amp;utm_medium=home" data-umami-event="calc_open"><span data-t="calc_btn">Calculează acum</span></a></div>
+        </div>
+      </div>
+    </section>
+<div class="nx">
+
 <!-- 3. SCANAREA ATLETULUI -->
 <section class="intro">
   <div class="kicker" data-t="nx_sk">Scanare ASF</div>
@@ -1053,17 +1074,6 @@ html[lang=en] .nx .lab.hot .k::after { content: ''; }
             </ul>
             <a class="btn" href="https://wa.me/40786775538?text=Salut%21%20Am%20o%20sal%C4%83%20/%20un%20club%20%C8%99i%20vreau%20un%20parteneriat%20ASFitness." data-wa-gym data-umami-event="partner_gym" target="_blank" rel="noopener"><span data-t="b2b2btn">Hai să vorbim</span></a>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="calculator" style="padding-top: 40px">
-      <div class="wrap">
-        <div class="cta reveal">
-          <div class="kicker" data-t="calc_kicker">Gratuit · 1 minut</div>
-          <h2 data-t="calc_title">Câte calorii îți trebuie?</h2>
-          <p data-t="calc_p">Metabolismul tău bazal, cât consumi într-o zi și câte calorii îți trebuie ca să slăbești, să te menții sau să faci masă musculară. Primești și macronutrienții pe email.</p>
-          <div class="btns"><a class="btn primary" href="calculator/?utm_source=site&amp;utm_medium=home" data-umami-event="calc_open"><span data-t="calc_btn">Calculează acum</span></a></div>
         </div>
       </div>
     </section>
