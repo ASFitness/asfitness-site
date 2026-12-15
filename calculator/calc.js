@@ -1,5 +1,5 @@
 // ASFitness · CALCULATORUL DE CALORII — aceleași formule ca aplicația (profil Fitness / Hybrid).
-// CALC-START — GENERAT de asfitness-app/scripts/build-calculator.mjs (2026-12-15 12:02) din codul aplicației. NU edita aici.
+// CALC-START — GENERAT de asfitness-app/scripts/build-calculator.mjs (2026-12-15 12:14) din codul aplicației. NU edita aici.
 (function (root) {
 // ── src/nutrition/hydration.ts ──
 // HIDRATARE — ținta zilei și testul de transpirație (owner 1 nov 2026). Fără importuri din React Native.
@@ -228,6 +228,7 @@ function siteCalc(i) {
         level: i.level,
         bodyFatPct: fatPct,
     });
+    const bmi = Math.round((kg / ((cm / 100) * (cm / 100))) * 10) / 10;
     const water = hydrationTarget(kg, [], null).baseMl / 1000;
     // ritmul: definire = deficitul real (7.700 kcal ≈ 1 kg); masă = mijlocul țintei din aplicație (+0,25–0,5% / săpt.)
     const weekly = i.goal === 'cut' ? (r.delta * 7) / 7700 : i.goal === 'mass' ? kg * 0.00375 : 0;
@@ -244,6 +245,8 @@ function siteCalc(i) {
         water: Math.round(water * 10) / 10,
         weeklyKg: Math.round(weekly * 100) / 100,
         junior: age < 18,
+        bmi,
+        bmiCat: bmi < 18.5 ? 'sub' : bmi < 25 ? 'ok' : bmi < 30 ? 'over' : 'obese',
     };
 }
 // OFERTA din email și de pe pagină se schimbă SINGURĂ după dată (ora României):

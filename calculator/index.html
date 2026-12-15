@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Calculator calorii și macronutrienți · ASFitness</title>
-  <meta name="description" content="Află gratuit câte calorii îți trebuie pe zi: metabolism bazal, consum zilnic și calorii pentru slăbire, menținere sau masă musculară. Formule științifice, explicate simplu." />
+  <title>Calculator necesar caloric, BMR și IMC · ASFitness</title>
+  <meta name="description" content="Calculator gratuit de necesar caloric: câte calorii îți trebuie pe zi ca să slăbești, să-ți menții greutatea sau să faci masă musculară, plus metabolismul bazal (BMR), consumul zilnic (TDEE), IMC și macronutrienți." />
   <meta name="theme-color" content="#07060B" />
   <link rel="canonical" href="https://asfitness.ro/calculator/" />
   <link rel="icon" href="../img/icon-512.png" />
@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Exo+2:ital,wght@1,900&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
-  <script src="calc.js?v=4"></script>
+  <script src="calc.js?v=5"></script>
   <style>
     :root { --bg: #07060B; --card: #120F1C; --border: rgba(255,255,255,.09); --violet: #7C3AED; --violet-l: #A78BFA; --lav: #C4B5FD; --lav2: #EDE9FE; --text: #fff; --muted: #A6A2B8; }
     * { box-sizing: border-box; }
@@ -81,8 +81,8 @@
       <div class="lang"><a data-l="ro" class="on">RO</a><a data-l="en">EN</a></div>
     </header>
     <div class="kicker" data-ro="Calculator gratuit · 1 minut" data-en="Free calculator · 1 minute"></div>
-    <h1 data-ro="Câte <em>calorii</em> îți trebuie?" data-en="How many <em>calories</em> do you need?"></h1>
-    <p class="lead" data-ro="Metabolismul tău bazal, cât consumi într-o zi și câte calorii îți trebuie ca să slăbești, să te menții sau să faci masă musculară. Cu formule folosite de nutriționiștii sportivi, explicate simplu." data-en="Your basal metabolism, how much you burn in a day and how many calories you need to lose fat, maintain or build muscle. Using formulas sports nutritionists use, explained simply."></p>
+    <h1 data-ro="Calculează-ți <em>necesarul caloric</em>" data-en="Calculate your <em>calorie needs</em>"></h1>
+    <p class="lead" data-ro="Completează datele de mai jos și afli câte calorii îți trebuie zilnic ca să slăbești, să-ți menții greutatea sau să construiești masă musculară. Îți calculăm și metabolismul bazal (BMR), consumul zilnic total (TDEE) și indicele de masă corporală (IMC), cu aceleași formule ca în aplicația ASFitness." data-en="Fill in your details below to find out how many calories you need each day to lose fat, keep your weight or build muscle. We also calculate your basal metabolic rate (BMR), total daily energy expenditure (TDEE) and body mass index (BMI), with the same formulas as the ASFitness app."></p>
     <div class="msg ok hide" id="unsub" data-ro="Te-ai dezabonat. Nu mai primești emailuri de la calculator." data-en="You are unsubscribed. You will not get more calculator emails."></div>
 
     <form class="card" id="f" novalidate>
@@ -133,8 +133,9 @@
     <section class="card hide" id="out">
       <h2 data-ro="Rezultatul tău" data-en="Your result"></h2>
       <div class="res">
-        <div class="it"><div><b data-ro="Metabolism bazal" data-en="Basal metabolism"></b><small data-ro="ce consumă corpul tău în repaus complet" data-en="what your body burns at complete rest"></small></div><div class="v" id="bmr"></div></div>
-        <div class="it"><div><b data-ro="Consum zilnic" data-en="Daily expenditure"></b><small data-ro="cu antrenamentele și activitatea ta" data-en="with your training and daily activity"></small></div><div class="v" id="tdee"></div></div>
+        <div class="it"><div><b data-ro="Metabolism bazal (BMR)" data-en="Basal metabolic rate (BMR)"></b><small data-ro="ce consumă corpul tău în repaus complet" data-en="what your body burns at complete rest"></small></div><div class="v" id="bmr"></div></div>
+        <div class="it"><div><b data-ro="Consum zilnic (TDEE)" data-en="Daily expenditure (TDEE)"></b><small data-ro="cu antrenamentele și activitatea ta" data-en="with your training and daily activity"></small></div><div class="v" id="tdee"></div></div>
+        <div class="it"><div><b data-ro="Indice de masă corporală (IMC)" data-en="Body mass index (BMI)"></b><small id="bmiD"></small></div><div class="v" id="bmi"></div></div>
         <div class="it main"><div><b data-ro="Pentru scopul tău" data-en="For your goal"></b><small id="goalD"></small><small class="diff" id="diff"></small></div><div class="v" id="kcal"></div></div>
       </div>
       <p class="explain" id="expl"></p>
@@ -167,9 +168,11 @@
       if (L !== 'en') L = 'ro';
       const T = {
         ro: { need: 'Completează toate câmpurile (vârstă 14–90, greutate 35–250 kg, înălțime 130–230 cm; grăsimea, dacă o scrii, între 3 și 60%).', email: 'Scrie un email valid.', consent: 'Bifează prima căsuță ca să-ți putem trimite planul.', sending: 'Se trimite…', ok: 'Gata! Verifică emailul (și folderul Spam / Promoții).', limit: 'Ți-am trimis deja planul în ultimele 24 de ore. Verifică emailul.', busy: 'Azi au cerut planul foarte mulți oameni. Încearcă din nou mâine.', err: 'N-a mers. Încearcă din nou sau scrie-ne la contact@asfitness.ro.',
+              bmiCat: { sub: 'subponderal (sub 18,5)', ok: 'greutate normală (18,5–24,9)', over: 'supraponderal (25–29,9)', obese: 'obezitate (30 sau peste)' }, bmiJr: 'sub 18 ani, IMC se citește pe curbele de creștere, nu pe aceste praguri',
               goal: { cut: 'deficit moderat, ca să pierzi grăsime, nu mușchi', health: 'ca să-ți păstrezi greutatea', strength: 'ca să-ți păstrezi greutatea și să crești în forță', mass: 'surplus controlat, ca să construiești mușchi' },
               expl: (r, g) => g === 'cut' ? `Cu ${K(r)} kcal pe zi ar trebui să slăbești cam ${String(Math.abs(r.weeklyKg)).replace('.', ',')} kg pe săptămână. Mai repede de atât pierzi și mușchi.` : g === 'mass' ? `Cu ${K(r)} kcal pe zi și antrenament de forță, crești cam ${String(r.weeklyKg).replace('.', ',')} kg pe săptămână, mai mult mușchi decât grăsime.` : `Cu ${K(r)} kcal pe zi greutatea ar trebui să rămână stabilă. Cântărește-te dimineața și urmărește media săptămânii.` },
         en: { need: 'Fill in every field (age 14–90, weight 35–250 kg, height 130–230 cm; body fat, if you enter it, 3–60%).', email: 'Enter a valid email.', consent: 'Tick the first box so we can send you the plan.', sending: 'Sending…', ok: 'Done! Check your email (and the Spam / Promotions folder).', limit: 'We already sent you the plan in the last 24 hours. Check your email.', busy: 'Lots of people asked today. Please try again tomorrow.', err: 'Something went wrong. Try again or write to contact@asfitness.ro.',
+              bmiCat: { sub: 'underweight (below 18.5)', ok: 'normal weight (18.5–24.9)', over: 'overweight (25–29.9)', obese: 'obesity (30 or more)' }, bmiJr: 'under 18, BMI is read on growth charts, not these cut-offs',
               goal: { cut: 'a moderate deficit to lose fat, not muscle', health: 'to keep your weight', strength: 'to keep your weight and get stronger', mass: 'a controlled surplus to build muscle' },
               expl: (r, g) => g === 'cut' ? `At ${K(r)} kcal a day you should lose about ${Math.abs(r.weeklyKg)} kg per week. Faster than that and you lose muscle too.` : g === 'mass' ? `At ${K(r)} kcal a day with strength training you gain about ${r.weeklyKg} kg per week, more muscle than fat.` : `At ${K(r)} kcal a day your weight should stay stable. Weigh yourself in the morning and watch the weekly average.` },
       };
@@ -183,7 +186,7 @@
         document.documentElement.lang = L;
         document.querySelectorAll('[data-ro]').forEach((el) => (el.innerHTML = el.dataset[L] || el.dataset.ro));
         document.querySelectorAll('.lang a').forEach((a) => a.classList.toggle('on', a.dataset.l === L));
-        document.title = L === 'en' ? 'Calorie & macro calculator · ASFitness' : 'Calculator calorii și macronutrienți · ASFitness';
+        document.title = L === 'en' ? 'Calorie needs, BMR & BMI calculator · ASFitness' : 'Calculator necesar caloric, BMR și IMC · ASFitness';
         const o = ASFCalc.offer(Date.now(), spots, L);
         $('offT').textContent = o.title; $('offP').textContent = o.text;
         if (result) show();
@@ -192,6 +195,8 @@
         $('bmr').textContent = fmt(result.bmr) + ' kcal';
         $('tdee').textContent = fmt(result.tdee) + ' kcal';
         $('kcal').textContent = fmt(result.kcal) + ' kcal';
+        $('bmi').textContent = String(result.bmi).replace('.', L === 'en' ? '.' : ',');
+        $('bmiD').textContent = result.junior ? T[L].bmiJr : T[L].bmiCat[result.bmiCat];
         $('goalD').textContent = T[L].goal[inputs.goal];
         $('diff').textContent = result.diff ? `${result.diff > 0 ? '+' : '−'}${fmt(Math.abs(result.diff))} kcal ${L === 'en' ? 'vs daily expenditure' : 'față de consumul zilnic'}` : '';
         $('expl').textContent = T[L].expl(result, inputs.goal);
