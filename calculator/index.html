@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Exo+2:ital,wght@1,900&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
-  <script src="calc.js?v=2"></script>
+  <script src="calc.js?v=3"></script>
   <style>
     :root { --bg: #07060B; --card: #120F1C; --border: rgba(255,255,255,.09); --violet: #7C3AED; --violet-l: #A78BFA; --lav: #C4B5FD; --lav2: #EDE9FE; --text: #fff; --muted: #A6A2B8; }
     * { box-sizing: border-box; }
@@ -45,7 +45,7 @@
     .chips input { position: absolute; opacity: 0; pointer-events: none; }
     .chips label:has(input:checked) { background: var(--violet); border-color: var(--violet); }
     .chips label:has(input:checked) small { color: var(--lav2); }
-    .act label { border-radius: 14px; flex: 1 1 150px; }
+    .days label { min-width: 46px; text-align: center; }
     button { width: 100%; margin-top: 20px; padding: 16px; border: 0; border-radius: 999px; background: linear-gradient(100deg,#6D28D9,#8B5CF6); color: #fff; font: 700 17px 'DM Sans'; cursor: pointer; box-shadow: 0 12px 40px rgba(124,58,237,.45); }
     button:disabled { opacity: .6; }
     .msg { margin-top: 14px; font-weight: 700; } .msg.ok { color: #C4B5FD; } .msg.err { color: #FCA5A5; }
@@ -100,19 +100,32 @@
         <div><label class="l" for="cm" data-ro="Înălțime" data-en="Height"></label><div class="unit"><input id="cm" type="number" inputmode="numeric" min="130" max="230" /><span>cm</span></div></div>
         <div></div>
       </div>
-      <label class="l" data-ro="Cât de activ ești?" data-en="How active are you?"></label>
-      <div class="chips act">
-        <label><input type="radio" name="act" value="s" /><span data-ro="Sedentar<small>birou, fără antrenamente</small>" data-en="Sedentary<small>desk job, no training</small>"></span></label>
-        <label><input type="radio" name="act" value="l" /><span data-ro="Ușor activ<small>1–3 antrenamente / săpt.</small>" data-en="Lightly active<small>1–3 workouts / week</small>"></span></label>
-        <label><input type="radio" name="act" value="m" /><span data-ro="Activ<small>3–5 antrenamente / săpt.</small>" data-en="Active<small>3–5 workouts / week</small>"></span></label>
-        <label><input type="radio" name="act" value="h" /><span data-ro="Foarte activ<small>6+ antrenamente, fotbal</small>" data-en="Very active<small>6+ workouts, football</small>"></span></label>
+      <label class="l" data-ro="Câte antrenamente faci pe săptămână?" data-en="How many workouts do you do per week?"></label>
+      <div class="chips days">
+        <label><input type="radio" name="days" value="0" /><span>0</span></label>
+        <label><input type="radio" name="days" value="1" /><span>1</span></label>
+        <label><input type="radio" name="days" value="2" /><span>2</span></label>
+        <label><input type="radio" name="days" value="3" /><span>3</span></label>
+        <label><input type="radio" name="days" value="4" /><span>4</span></label>
+        <label><input type="radio" name="days" value="5" /><span>5</span></label>
+        <label><input type="radio" name="days" value="6" /><span>6</span></label>
+        <label><input type="radio" name="days" value="7" /><span>7</span></label>
       </div>
       <label class="l" data-ro="Scopul tău" data-en="Your goal"></label>
       <div class="chips">
-        <label><input type="radio" name="goal" value="cut" /><span data-ro="Slăbire" data-en="Lose fat"></span></label>
-        <label><input type="radio" name="goal" value="keep" /><span data-ro="Menținere" data-en="Maintain"></span></label>
-        <label><input type="radio" name="goal" value="gain" /><span data-ro="Masă musculară" data-en="Build muscle"></span></label>
+        <label><input type="radio" name="goal" value="cut" /><span data-ro="Slăbire (definire)" data-en="Lose fat"></span></label>
+        <label><input type="radio" name="goal" value="health" /><span data-ro="Formă și sănătate" data-en="Fitness &amp; health"></span></label>
+        <label><input type="radio" name="goal" value="mass" /><span data-ro="Masă musculară" data-en="Build muscle"></span></label>
+        <label><input type="radio" name="goal" value="strength" /><span data-ro="Forță" data-en="Strength"></span></label>
       </div>
+      <label class="l" data-ro="De cât timp te antrenezi?" data-en="How long have you been training?"></label>
+      <div class="chips">
+        <label><input type="radio" name="level" value="beginner" /><span data-ro="Sub 1 an" data-en="Under 1 year"></span></label>
+        <label><input type="radio" name="level" value="intermediate" /><span data-ro="1–3 ani" data-en="1–3 years"></span></label>
+        <label><input type="radio" name="level" value="advanced" /><span data-ro="Peste 3 ani" data-en="Over 3 years"></span></label>
+      </div>
+      <label class="l" for="bf"><span data-ro="% grăsime corporală" data-en="Body fat %"></span> <small style="font-weight:400;color:var(--muted)" data-ro="(opțional, dacă îl știi de la cântar)" data-en="(optional, if your scale shows it)"></small></label>
+      <div class="unit" style="max-width:50%"><input id="bf" type="number" inputmode="decimal" min="3" max="60" step="0.1" /><span>%</span></div>
       <button type="submit" data-ro="Calculează" data-en="Calculate"></button>
       <div class="msg err" id="m1"></div>
     </form>
@@ -125,7 +138,6 @@
         <div class="it main"><div><b data-ro="Pentru scopul tău" data-en="For your goal"></b><small id="goalD"></small><small class="diff" id="diff"></small></div><div class="v" id="kcal"></div></div>
       </div>
       <p class="explain" id="expl"></p>
-      <div class="warn hide" id="low" data-ro="Caloriile ies mici pentru tine, pentru că mișcarea zilnică e puțină. Nu coborî mai jos de atât: crește mișcarea (pași, antrenamente) și cere sfatul unui specialist." data-en="The calories come out low for you because there is little daily movement. Do not go lower: move more (steps, workouts) and ask a specialist."></div>
       <div class="warn hide" id="jr" data-ro="Ai sub 18 ani: valorile sunt doar orientative, iar deficitul e mai mic. Vorbește cu antrenorul sau cu medicul înainte să schimbi ce mănânci." data-en="You are under 18: these values are a guide only and the deficit is smaller. Talk to your coach or a doctor before changing what you eat."></div>
     </section>
 
@@ -142,7 +154,7 @@
       <div class="offer" id="offer"><b id="offT"></b><p id="offP"></p></div>
     </form>
 
-    <p class="src" data-ro="Cum calculăm: metabolism bazal Mifflin–St Jeor (1990) × factor de activitate (FAO/WHO); slăbire ≈ 0,75% din greutate pe săptămână, cel mult 25% sub consum; proteine după ISSN (2017); grăsimi ≥ 25% din calorii; apă ≈ 35 ml/kg (EFSA). Sunt estimări, nu sfat medical. Dacă ai o afecțiune, ești însărcinată sau ai sub 18 ani, cere părerea medicului." data-en="How we calculate: Mifflin–St Jeor basal metabolism (1990) × activity factor (FAO/WHO); fat loss ≈ 0.75% of body weight per week, at most 25% below expenditure; protein per ISSN (2017); fat ≥ 25% of calories; water ≈ 35 ml/kg (EFSA). These are estimates, not medical advice. If you have a condition, are pregnant or under 18, ask your doctor."></p>
+    <p class="src" data-ro="Calculatorul folosește exact formulele din aplicația ASFitness (profil Fitness / Hybrid): metabolism bazal Mifflin–St Jeor (1990) × factor de activitate după antrenamentele pe săptămână; definire ≈ 0,75% din greutate pe săptămână, cel mult 25% sub consum (Helms 2014); masă +10–15% (Iraki 2019); proteine 1,6–2,4 g/kg (Morton 2018, Helms 2014), pe masa slabă dacă știi % grăsime; apă ≈ 30 ml/kg (EFSA). Sunt estimări, nu sfat medical. Dacă ai o afecțiune, ești însărcinată sau ai sub 18 ani, cere părerea medicului." data-en="The calculator uses exactly the formulas of the ASFitness app (Fitness / Hybrid profile): Mifflin–St Jeor basal metabolism (1990) × an activity factor from your weekly workouts; fat loss ≈ 0.75% of body weight per week, at most 25% below expenditure (Helms 2014); muscle gain +10–15% (Iraki 2019); protein 1.6–2.4 g/kg (Morton 2018, Helms 2014), on lean mass if you know your body fat %; water ≈ 30 ml/kg (EFSA). These are estimates, not medical advice. If you have a condition, are pregnant or under 18, ask your doctor."></p>
     <footer>© 2025–2026 ASFitness Performance · <a href="../">asfitness.ro</a> · <a href="../confidentialitate.html">Confidențialitate</a> · contact@asfitness.ro</footer>
   </div>
   <script>
@@ -154,12 +166,12 @@
       try { L = qs.get('lang') || localStorage.getItem('asf.lang') || ((navigator.language || 'ro').toLowerCase().startsWith('ro') ? 'ro' : 'en'); } catch (e) {}
       if (L !== 'en') L = 'ro';
       const T = {
-        ro: { need: 'Completează toate câmpurile (vârstă 14–90, greutate 35–250 kg, înălțime 130–230 cm).', email: 'Scrie un email valid.', consent: 'Bifează prima căsuță ca să-ți putem trimite planul.', sending: 'Se trimite…', ok: 'Gata! Verifică emailul (și folderul Spam / Promoții).', limit: 'Ți-am trimis deja planul în ultimele 24 de ore. Verifică emailul.', busy: 'Azi au cerut planul foarte mulți oameni. Încearcă din nou mâine.', err: 'N-a mers. Încearcă din nou sau scrie-ne la contact@asfitness.ro.',
-              goal: { cut: 'deficit moderat, ca să pierzi grăsime, nu mușchi', keep: 'ca să-ți păstrezi greutatea', gain: 'surplus mic, ca să construiești mușchi' },
-              expl: (r, g) => g === 'cut' ? `Cu ${K(r)} kcal pe zi ar trebui să slăbești cam ${String(Math.abs(r.weeklyKg)).replace('.', ',')} kg pe săptămână. Mai repede de atât pierzi și mușchi.` : g === 'gain' ? `Cu ${K(r)} kcal pe zi și antrenament de forță, crești cam ${String(r.weeklyKg).replace('.', ',')} kg pe săptămână, mai mult mușchi decât grăsime.` : `Cu ${K(r)} kcal pe zi greutatea ar trebui să rămână stabilă. Cântărește-te dimineața și urmărește media săptămânii.` },
-        en: { need: 'Fill in every field (age 14–90, weight 35–250 kg, height 130–230 cm).', email: 'Enter a valid email.', consent: 'Tick the first box so we can send you the plan.', sending: 'Sending…', ok: 'Done! Check your email (and the Spam / Promotions folder).', limit: 'We already sent you the plan in the last 24 hours. Check your email.', busy: 'Lots of people asked today. Please try again tomorrow.', err: 'Something went wrong. Try again or write to contact@asfitness.ro.',
-              goal: { cut: 'a moderate deficit to lose fat, not muscle', keep: 'to keep your weight', gain: 'a small surplus to build muscle' },
-              expl: (r, g) => g === 'cut' ? `At ${K(r)} kcal a day you should lose about ${Math.abs(r.weeklyKg)} kg per week. Faster than that and you lose muscle too.` : g === 'gain' ? `At ${K(r)} kcal a day with strength training you gain about ${r.weeklyKg} kg per week, more muscle than fat.` : `At ${K(r)} kcal a day your weight should stay stable. Weigh yourself in the morning and watch the weekly average.` },
+        ro: { need: 'Completează toate câmpurile (vârstă 14–90, greutate 35–250 kg, înălțime 130–230 cm; grăsimea, dacă o scrii, între 3 și 60%).', email: 'Scrie un email valid.', consent: 'Bifează prima căsuță ca să-ți putem trimite planul.', sending: 'Se trimite…', ok: 'Gata! Verifică emailul (și folderul Spam / Promoții).', limit: 'Ți-am trimis deja planul în ultimele 24 de ore. Verifică emailul.', busy: 'Azi au cerut planul foarte mulți oameni. Încearcă din nou mâine.', err: 'N-a mers. Încearcă din nou sau scrie-ne la contact@asfitness.ro.',
+              goal: { cut: 'deficit moderat, ca să pierzi grăsime, nu mușchi', health: 'ca să-ți păstrezi greutatea', strength: 'ca să-ți păstrezi greutatea și să crești în forță', mass: 'surplus controlat, ca să construiești mușchi' },
+              expl: (r, g) => g === 'cut' ? `Cu ${K(r)} kcal pe zi ar trebui să slăbești cam ${String(Math.abs(r.weeklyKg)).replace('.', ',')} kg pe săptămână. Mai repede de atât pierzi și mușchi.` : g === 'mass' ? `Cu ${K(r)} kcal pe zi și antrenament de forță, crești cam ${String(r.weeklyKg).replace('.', ',')} kg pe săptămână, mai mult mușchi decât grăsime.` : `Cu ${K(r)} kcal pe zi greutatea ar trebui să rămână stabilă. Cântărește-te dimineața și urmărește media săptămânii.` },
+        en: { need: 'Fill in every field (age 14–90, weight 35–250 kg, height 130–230 cm; body fat, if you enter it, 3–60%).', email: 'Enter a valid email.', consent: 'Tick the first box so we can send you the plan.', sending: 'Sending…', ok: 'Done! Check your email (and the Spam / Promotions folder).', limit: 'We already sent you the plan in the last 24 hours. Check your email.', busy: 'Lots of people asked today. Please try again tomorrow.', err: 'Something went wrong. Try again or write to contact@asfitness.ro.',
+              goal: { cut: 'a moderate deficit to lose fat, not muscle', health: 'to keep your weight', strength: 'to keep your weight and get stronger', mass: 'a controlled surplus to build muscle' },
+              expl: (r, g) => g === 'cut' ? `At ${K(r)} kcal a day you should lose about ${Math.abs(r.weeklyKg)} kg per week. Faster than that and you lose muscle too.` : g === 'mass' ? `At ${K(r)} kcal a day with strength training you gain about ${r.weeklyKg} kg per week, more muscle than fat.` : `At ${K(r)} kcal a day your weight should stay stable. Weigh yourself in the morning and watch the weekly average.` },
       };
       const $ = (id) => document.getElementById(id);
       const val = (n) => document.querySelector(`input[name=${n}]:checked`)?.value;
@@ -182,7 +194,6 @@
         $('kcal').textContent = fmt(result.kcal) + ' kcal';
         $('goalD').textContent = T[L].goal[inputs.goal];
         $('diff').textContent = result.diff ? `${result.diff > 0 ? '+' : '−'}${fmt(Math.abs(result.diff))} kcal ${L === 'en' ? 'vs daily expenditure' : 'față de consumul zilnic'}` : '';
-        $('low').classList.toggle('hide', !result.low);
         $('expl').textContent = T[L].expl(result, inputs.goal);
         $('jr').classList.toggle('hide', !result.junior);
       }
@@ -193,14 +204,15 @@
 
       $('f').addEventListener('submit', (e) => {
         e.preventDefault();
-        inputs = { sex: val('sex'), age: Number($('age').value), kg: Number(String($('kg').value).replace(',', '.')), cm: Number($('cm').value), act: val('act'), goal: val('goal') };
+        const bf = String($('bf').value).replace(',', '.').trim();
+        inputs = { sex: val('sex'), age: Number($('age').value), kg: Number(String($('kg').value).replace(',', '.')), cm: Number($('cm').value), days: Number(val('days') ?? NaN), goal: val('goal'), level: val('level'), fat: bf ? Number(bf) : null };
         result = ASFCalc.calc(inputs);
         if (!result) { $('m1').textContent = T[L].need; return; }
         $('m1').textContent = '';
         show();
         $('out').classList.remove('hide'); $('mail').classList.remove('hide');
         $('out').scrollIntoView({ behavior: 'smooth', block: 'start' });
-        try { window.umami && window.umami.track('calc_result', { goal: inputs.goal, act: inputs.act }); } catch (err) {}
+        try { window.umami && window.umami.track('calc_result', { goal: inputs.goal, days: inputs.days }); } catch (err) {}
       });
 
       $('mail').addEventListener('submit', async (e) => {
