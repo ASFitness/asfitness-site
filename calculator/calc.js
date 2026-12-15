@@ -1,5 +1,5 @@
 // ASFitness · CALCULATORUL DE CALORII — aceleași formule ca aplicația (profil Fitness / Hybrid).
-// CALC-START — GENERAT de asfitness-app/scripts/build-calculator.mjs (2026-12-15 11:56) din codul aplicației. NU edita aici.
+// CALC-START — GENERAT de asfitness-app/scripts/build-calculator.mjs (2026-12-15 12:02) din codul aplicației. NU edita aici.
 (function (root) {
 // ── src/nutrition/hydration.ts ──
 // HIDRATARE — ținta zilei și testul de transpirație (owner 1 nov 2026). Fără importuri din React Native.
@@ -88,6 +88,13 @@ function bmr({ weightKg, heightCm, age, sex }) {
     const base = 10 * weightKg + 6.25 * h - 5 * a;
     return base + (sex === 'male' ? 5 : sex === 'female' ? -161 : -78);
 }
+/** Greutatea pentru proteine / grăsimi: peste IMC 30 = greutatea la IMC 25 (fără înălțime: greutatea reală). */
+function refWeightKg(weightKg, heightCm) {
+    if (!heightCm)
+        return weightKg;
+    const m = heightCm / 100;
+    return weightKg / (m * m) > 30 ? Math.round(25 * m * m * 10) / 10 : weightKg;
+}
 /** Factorul de activitate după zilele de antrenament [ACT]. */
 function activityFactor(days) {
     if (!days || days <= 0)
@@ -120,12 +127,25 @@ function fitnessTargets(i) {
     }
     const kcal = maintenance + delta;
     // proteine (g/kg corp); la definire, dacă știm % grăsime, 2,7 g/kg masă slabă (mijlocul 2,3–3,1 [HELMS])
+    // IMC peste 30 (owner 15 dec 2026): g/kg pe toată greutatea dă prea multe proteine (ex. 105 kg → 252 g); folosim
+    // greutatea de referință = greutatea la IMC 25 pentru înălțimea lui [JAGER] (ISSN 2017: la obezitate, pe masa slabă /
+    // greutatea ajustată). La IMC ≤ 30 nu se schimbă nimic.
+    const ref = refWeightKg(i.weightKg, i.heightCm);
     const lean = i.bodyFatPct ? i.weightKg * (1 - i.bodyFatPct / 100) : null;
-    const proteinG = goal === 'cut' || goal === 'contest'
-        ? Math.round(lean ? lean * 2.7 : i.weightKg * 2.4)
-        : Math.round(i.weightKg * (goal === 'mass' ? 2.0 : goal === 'strength' ? 1.8 : 1.6));
+    let proteinG = goal === 'cut' || goal === 'contest'
+        ? Math.round(lean ? lean * 2.7 : ref * 2.4)
+        : Math.round(ref * (goal === 'mass' ? 2.0 : goal === 'strength' ? 1.8 : 1.6));
     // grăsimi: masă / menținere 1 g/kg [IRAKI]; definire 25% din calorii [HELMS]
-    const fatG = goal === 'cut' || goal === 'contest' ? Math.round((kcal * 0.25) / 9) : Math.round(i.weightKg * 1.0);
+    let fatG = goal === 'cut' || goal === 'contest' ? Math.round((kcal * 0.25) / 9) : Math.round(ref * 1.0);
+    // carbohidrații = restul. Să nu ajungă aproape de 0 (și suma macro să fie mereu = caloriile): minim 1,5 g/kg de
+    // referință (cel mult 130 g); dacă nu rămân, coborâm întâi grăsimile spre 0,6 g/kg [IRAKI 0,5–1,5], apoi proteinele
+    // spre 1,6 g/kg [MORTON].
+    const minCarbs = Math.min(130, 1.5 * ref);
+    const short = () => kcal - proteinG * 4 - fatG * 9 - minCarbs * 4;
+    if (short() < 0)
+        fatG = Math.max(Math.round(0.6 * ref), fatG + Math.floor(short() / 9));
+    if (short() < 0)
+        proteinG = Math.max(Math.round(1.6 * ref), proteinG + Math.floor(short() / 4));
     const carbsG = Math.max(0, Math.round((kcal - proteinG * 4 - fatG * 9) / 4));
     const fiberG = Math.min(FIBER_MAX_G, Math.round((kcal / 1000) * FIBER_G_PER_1000_KCAL));
     const kind = 'moderate'; // pentru biblioteca de mese (la Fitness nu există zile de meci)
@@ -141,7 +161,7 @@ function fitnessTargets(i) {
         fatShare: (fatG * 9) / kcal,
         fiberG,
         kcal,
-        proteinPerMealG: Math.round(i.weightKg * 0.4), // [IRAKI] 0,40–0,55 g/kg pe masă
+        proteinPerMealG: Math.round(ref * 0.4), // [IRAKI] 0,40–0,55 g/kg pe masă
         goal,
         bmr: Math.round(b),
         maintenance,
